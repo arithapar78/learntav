@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Privacy policy for the EcoPrompt browser extension by LearnTAV: what stays on your device and what anonymous usage data the Prompt Optimizer sends.">
+    <meta name="description" content="Privacy policy for the EcoPrompt Chrome extension and desktop app by LearnTAV: what stays on your device, what anonymous token counts are sent, when, and how to turn it off.">
 
-    <title>EcoPrompt Extension Privacy Policy | LearnTAV</title>
+    <title>EcoPrompt Privacy Policy | LearnTAV</title>
     <link rel="canonical" href="https://learntav.com/ai-tools/power-tracker/privacy.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://learntav.com/ai-tools/power-tracker/privacy.html">
-    <meta property="og:title" content="EcoPrompt Extension Privacy Policy | LearnTAV">
-    <meta property="og:description" content="Privacy policy for the EcoPrompt browser extension by LearnTAV: what stays on your device and what anonymous usage data the Prompt Optimizer sends.">
+    <meta property="og:title" content="EcoPrompt Privacy Policy | LearnTAV">
+    <meta property="og:description" content="Privacy policy for the EcoPrompt Chrome extension and desktop app by LearnTAV.">
     <meta property="og:image" content="https://learntav.com/assets/images/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -39,10 +39,10 @@
     <section class="page-header">
         <div class="container">
             <div class="page-header-content">
-                <span class="section-tag">EcoPrompt Extension</span>
+                <span class="section-tag">EcoPrompt</span>
                 <h1 class="page-title">EcoPrompt Privacy Policy</h1>
                 <p class="page-description">
-                    How the EcoPrompt browser extension handles your data.
+                    How the EcoPrompt Chrome extension and desktop app handle your data.
                 </p>
             </div>
         </div>
@@ -52,16 +52,26 @@
         <div class="container">
             <div class="legal-content">
                 <p class="legal-updated">
-                    This policy covers the <strong>EcoPrompt browser extension</strong> only. For the
-                    LearnTAV website, see our <a href="../../legal/privacy/index.html">main privacy policy</a>.
+                    This policy covers the <strong>EcoPrompt Chrome extension</strong> and the
+                    <strong>EcoPrompt desktop app</strong>, both made by LearnTAV. For the LearnTAV website, see our
+                    <a href="../../legal/privacy/index.html">main privacy policy</a>.
                 </p>
 
                 <p class="legal-updated">
-                    Last updated: November 11, 2026. This description is based on the extension&rsquo;s source code
-                    (version 10.1.2). If you run a different version, behavior may differ.
+                    Last updated: December 1, 2026. This description is based on the source code of the Chrome extension
+                    (version 10.1.2) and the desktop app (version 0.3.0 and later). If you run a different version, behavior may differ.
                 </p>
 
-                <h2>What stays on your device</h2>
+                <h2>The short version</h2>
+                <ul>
+                    <li>Your prompt text, clipboard text, app names, window titles, URLs and file names are never sent to us.</li>
+                    <li>Both products can send anonymous <strong>numbers</strong> (token and character counts, and a few labels) when you optimize a prompt. The Chrome extension does this by default. The desktop app does it only after you opt in.</li>
+                    <li>Energy, water and carbon figures are estimates computed on your device from a simple model. They are not measurements.</li>
+                </ul>
+
+                <h2 id="extension">Chrome extension</h2>
+
+                <h3>What stays on your device</h3>
                 <p>
                     To estimate energy use, a content script runs on web pages you visit (all http and https pages
                     except the Chrome Web Store, Google account sign-in pages and Stripe checkout pages) and reads
@@ -78,7 +88,7 @@
                     history.
                 </p>
 
-                <h2>What is sent to a server</h2>
+                <h3>What is sent to a server</h3>
                 <p>
                     Prompt optimization itself runs inside the extension, and your prompt text is not transmitted.
                     However, each time you use the Prompt Optimizer, the extension sends an anonymous usage record to a
@@ -87,37 +97,99 @@
                 <ul>
                     <li>the random anonymous ID created by the extension, and an event ID</li>
                     <li>the date and time of the event</li>
-                    <li>token counts and character counts before and after optimization, and the amount saved</li>
-                    <li>the optimization mode, a source label and the extension version</li>
+                    <li>token counts before and after optimization, tokens saved and the percentage reduction (token counts are estimated from the length of the text)</li>
+                    <li>character counts before and after optimization, and characters saved</li>
+                    <li>the optimization mode, a platform label, a source label and the extension version</li>
                 </ul>
                 <p>
-                    It does not include your prompt text, the pages you visit, or your name or email address. These
-                    records are used to understand how the optimizer is used.
+                    It does not include your prompt text, the pages you visit, or your name or email address. The
+                    service adds the time it received the record and keeps running daily and monthly totals per
+                    anonymous ID. These records are used to understand how the optimizer is used.
                 </p>
 
-                <h2>Your choices</h2>
+                <h3>Your choices</h3>
                 <p>
                     In this version, the usage upload is switched on by default when you first open the extension, and
                     the extension does not currently offer a setting to turn it off. You can stop it by not using the
                     Prompt Optimizer or by uninstalling the extension. If this changes, this policy will be updated.
                 </p>
 
+                <h2 id="desktop">Desktop app (Mac and Windows)</h2>
+
+                <h3>What stays on your device</h3>
+                <p>
+                    Your prompts, the text you copy, and your energy history are processed and stored only on your
+                    computer. Prompt optimization runs inside the app. The app estimates power use from your computer&rsquo;s
+                    CPU load and the names of running processes, which it only uses on your computer to group apps; process
+                    names are not sent anywhere. If you turn on the optional floating widget, the app reads the text box
+                    you have focused only when you open the widget, and it never reads password fields.
+                </p>
+
+                <h3>Anonymous usage counts (opt in)</h3>
+                <p>
+                    Usage counts are <strong>off until you choose</strong>. The app asks you once. If you opt in, the
+                    app sends one anonymous record <strong>only when you click Insert on an optimized result</strong>, in the
+                    floating widget or the menu bar panel. Nothing is sent when you just optimize, view history or
+                    leave the app running. Each record contains only:
+                </p>
+                <ul>
+                    <li>a random anonymous ID (not linked to your name, email or device identifiers)</li>
+                    <li>the date and time</li>
+                    <li>original and optimized token counts and character counts, tokens saved and the percentage reduction (token counts are estimates)</li>
+                    <li>the optimization level</li>
+                    <li>the platform (desktop-mac, desktop-windows or desktop-linux) and the source (widget or menubar)</li>
+                    <li>the action, and whether the result was inserted or copied</li>
+                    <li>the app version</li>
+                </ul>
+                <p>
+                    <strong>Never sent:</strong> prompt text, clipboard text, the names of apps you use, window titles,
+                    web addresses (URLs) or file names. Records go to the same LearnTAV-operated Google Cloud / Firebase
+                    service as the extension&rsquo;s.
+                </p>
+
+                <h3>Turning it off, and resetting your ID</h3>
+                <p>
+                    You can turn usage counts off at any time in the app&rsquo;s <strong>Settings</strong>. Turning it off
+                    stops all future records. Settings also has <strong>Reset anonymous ID</strong>, which replaces your
+                    random ID with a new one so later records are not linked to earlier ones. Resetting does not delete
+                    records already sent; to ask for that, see &ldquo;Retention and deletion&rdquo; below.
+                </p>
+
+                <h3>Update checks</h3>
+                <p>
+                    The app makes one other kind of request: when you click <strong>Check for updates</strong> (or
+                    weekly, if you turn on automatic checks in Settings) it fetches a small file named
+                    <code>latest.json</code> from our GitHub releases to see whether a newer version exists. If you then click <strong>Install and restart</strong>, the app
+                    also downloads the update file from GitHub. These requests
+                    carry no prompt data. As with any web request, GitHub can see your IP address. This website also
+                    asks GitHub for the latest release to build the download buttons.
+                </p>
+
                 <h2>Retention and deletion</h2>
                 <p>
-                    Uploaded usage records are not currently subject to an automated deletion schedule, and there is no
-                    self-service way to delete them. If you have questions or want to ask about your data, contact us
-                    at the address below.
+                    Uploaded usage records are kept until you ask us to delete them. There is no automated deletion
+                    schedule, and no self-service way to delete them. Because records are tied only to a random ID, we
+                    need that ID to find them: in the extension it is stored in Chrome storage, and in the desktop app
+                    you can reset it (resetting does not remove old records). To ask for deletion, email
+                    <a href="mailto:hello@learntav.com">hello@learntav.com</a> with the anonymous ID if you have it.
                 </p>
 
                 <h2>Sharing</h2>
                 <p>
-                    We do not sell this data. It is processed by Google Cloud as our hosting provider.
+                    We do not sell this data. It is processed for us by Google (Google Cloud / Firebase) as our hosting
+                    and database provider. As with any web request, Google Cloud may process technical data such as an
+                    IP address while serving it. The records above do not include an IP address.
                 </p>
 
                 <h2>Cost</h2>
                 <p>
-                    The extension contains no paid features and does not call paid AI services. Energy, water and
+                    Neither product has paid features, and neither calls paid AI services. Energy, water and
                     carbon figures are estimates from a simple model and published research, not measurements.
+                </p>
+
+                <h2>Changes</h2>
+                <p>
+                    If we change what is collected, we will update this page and the date above.
                 </p>
 
                 <h2>Questions</h2>
