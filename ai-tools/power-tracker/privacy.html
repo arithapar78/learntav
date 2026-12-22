@@ -59,13 +59,13 @@
 
                 <p class="legal-updated">
                     Last updated: December 22, 2026. This description is based on the source code of the Chrome extension
-                    (version 10.1.2) and the desktop app (version 0.4.0). If you run a different version, behavior may differ.
+                    (version 10.2.0) and the desktop app (version 0.4.0). If you run a different version, behavior may differ.
                 </p>
 
                 <h2>The short version</h2>
                 <ul>
                     <li>Your prompt text, clipboard text, app names, window titles, URLs and file names are never sent to us.</li>
-                    <li>Both products can send anonymous <strong>numbers</strong> (token and character counts, and a few labels) when you optimize a prompt. The Chrome extension does this by default. The desktop app does it only after you opt in.</li>
+                    <li>Both products can send anonymous <strong>numbers</strong> (token and character counts, and a few labels) when you optimize a prompt. Both do it only after you opt in.</li>
                     <li>Energy, water and carbon figures are estimates computed on your device from a simple model. They are not measurements.</li>
                 </ul>
 
@@ -91,15 +91,16 @@
                 <h3>What is sent to a server</h3>
                 <p>
                     Prompt optimization itself runs inside the extension, and your prompt text is not transmitted.
-                    However, each time you use the Prompt Optimizer, the extension sends an anonymous usage record to a
-                    LearnTAV-operated cloud service (Google Cloud / Firebase). The record contains:
+                    Usage counts are <strong>off unless you turn them on</strong> with &ldquo;Share anonymous token counts&rdquo; in
+                    the extension&rsquo;s settings (About tab). While it is on, each time you use the Prompt Optimizer the extension sends an
+                    anonymous usage record to a LearnTAV-operated cloud service (Google Cloud / Firebase). The record contains:
                 </p>
                 <ul>
                     <li>the random anonymous ID created by the extension, and an event ID</li>
                     <li>the date and time of the event</li>
                     <li>token counts before and after optimization, tokens saved and the percentage reduction (token counts are estimated from the length of the text)</li>
                     <li>character counts before and after optimization, and characters saved</li>
-                    <li>the optimization mode, a platform label, a source label and the extension version</li>
+                    <li>the optimization mode, a platform label, a source label, the extension version and a version number for the token counter</li>
                 </ul>
                 <p>
                     It does not include your prompt text, the pages you visit, or your name or email address. The
@@ -109,9 +110,14 @@
 
                 <h3>Your choices</h3>
                 <p>
-                    In this version, the usage upload is switched on by default when you first open the extension, and
-                    the extension does not currently offer a setting to turn it off. You can stop it by not using the
-                    Prompt Optimizer or by uninstalling the extension. If this changes, this policy will be updated.
+                    You can turn sharing on or off at any time in the extension&rsquo;s settings. Turning it off stops all future
+                    records. The extension keeps the same counts for your last 1,000 optimizations in your browser whether or not
+                    you share them; uninstalling the extension deletes them.
+                </p>
+                <p>
+                    Versions before 10.2.0 sent these records by default and had no setting to turn that off. Version 10.2.0
+                    ignores that old default, so nothing is sent after you update unless you turn sharing on yourself.
+                    Chrome normally updates extensions by itself; you can see your version at <code>chrome://extensions</code>.
                 </p>
 
                 <h2 id="desktop">Desktop app (Mac and Windows)</h2>
