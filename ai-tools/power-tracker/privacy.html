@@ -58,8 +58,8 @@
                 </p>
 
                 <p class="legal-updated">
-                    Last updated: December 1, 2026. This description is based on the source code of the Chrome extension
-                    (version 10.1.2) and the desktop app (version 0.3.0 and later). If you run a different version, behavior may differ.
+                    Last updated: December 22, 2026. This description is based on the source code of the Chrome extension
+                    (version 10.1.2) and the desktop app (version 0.4.0). If you run a different version, behavior may differ.
                 </p>
 
                 <h2>The short version</h2>
@@ -122,24 +122,34 @@
                     computer. Prompt optimization runs inside the app. The app estimates power use from your computer&rsquo;s
                     CPU load and the names of running processes, which it only uses on your computer to group apps; process
                     names are not sent anywhere. If you turn on the optional floating widget, the app reads the text box
-                    you have focused only when you open the widget, and it never reads password fields.
+                    you have focused only when you open the widget, or when you click Insert (to check that the text arrived).
+                    It never reads password fields, and what it reads stays on your computer.
                 </p>
 
                 <h3>Anonymous usage counts (opt in)</h3>
                 <p>
-                    Usage counts are <strong>off until you choose</strong>. The app asks you once. If you opt in, the
-                    app sends one anonymous record <strong>only when you click Insert on an optimized result</strong>, in the
-                    floating widget or the menu bar panel. Nothing is sent when you just optimize, view history or
-                    leave the app running. Each record contains only:
+                    Usage counts are <strong>off until you choose</strong>. The app asks you once. If you
+                    said yes in a version before 0.4.0, it asks again, because more is counted now, and sends nothing until you answer. If you opt in, the
+                    app makes one anonymous record when you:
+                </p>
+                <ul>
+                    <li>click <strong>Optimize in the main window</strong>, or</li>
+                    <li>click <strong>Insert</strong> on an optimized result in the floating widget or the menu bar panel.</li>
+                </ul>
+                <p>
+                    The same prompt counts once until you restart the app. Nothing is recorded when you click Optimize in
+                    the widget or the menu bar panel, click Copy, use the quick optimize hotkey, view your history or leave the app
+                    running. If a record can&rsquo;t be sent, for example because you are offline, the app keeps it on your
+                    computer and tries again later. Versions before 0.4.0 made a record only on Insert. Each record contains only:
                 </p>
                 <ul>
                     <li>a random anonymous ID (not linked to your name, email or device identifiers)</li>
                     <li>the date and time</li>
                     <li>original and optimized token counts and character counts, tokens saved and the percentage reduction (token counts are estimates)</li>
                     <li>the optimization level</li>
-                    <li>the platform (desktop-mac, desktop-windows or desktop-linux) and the source (widget or menubar)</li>
-                    <li>the action, and whether the result was inserted or copied</li>
-                    <li>the app version</li>
+                    <li>the platform (desktop-mac, desktop-windows or desktop-linux) and where you did it (main window, widget or menu bar panel)</li>
+                    <li>the action (optimize or insert), and for an insert, whether the result was inserted or copied</li>
+                    <li>the app version, a version number for the token counter, and a random ID for the record itself</li>
                 </ul>
                 <p>
                     <strong>Never sent:</strong> prompt text, clipboard text, the names of apps you use, window titles,
