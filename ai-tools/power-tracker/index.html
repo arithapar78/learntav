@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="EcoPrompt - a Chrome extension and a Mac and Windows desktop app that estimate the energy used by your browsing, apps and AI prompts, with a prompt optimizer.">
-    <title>EcoPrompt - LearnTAV</title>
+    <meta name="description" content="EcoPrompt makes AI prompts shorter and estimates the energy you use. Free, as a Chrome extension or a desktop app for Mac and Windows. Compare them side by side.">
+    <title>EcoPrompt: Chrome extension and desktop app - LearnTAV</title>
     <link rel="canonical" href="https://learntav.com/ai-tools/power-tracker/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://learntav.com/ai-tools/power-tracker/">
-    <meta property="og:title" content="EcoPrompt - LearnTAV">
-    <meta property="og:description" content="EcoPrompt - a Chrome extension and a Mac and Windows desktop app that estimate the energy used by your browsing, apps and AI prompts, with a prompt optimizer.">
+    <meta property="og:title" content="EcoPrompt: Chrome extension and desktop app - LearnTAV">
+    <meta property="og:description" content="EcoPrompt makes AI prompts shorter and estimates the energy you use. Free, as a Chrome extension or a desktop app for Mac and Windows. Compare them side by side.">
     <meta property="og:image" content="https://learntav.com/assets/images/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -64,35 +64,137 @@
     </section>
     <script src="../../assets/js/ecoprompt-savings.js"></script>
 
-    <!-- Hero Section -->
-    <section class="hero" style="background: var(--brand-fill-gradient); min-height: auto; padding: calc(72px + var(--space-16)) 0 var(--space-16);">
+    <!-- Chrome extension or desktop app, side by side. The extension facts describe the version in
+         the Chrome Web Store (10.1.2); update them when the store has a newer one. -->
+    <section class="eco-choose" id="compare">
         <div class="container">
-            <div class="hero-content">
-                <div class="hero-badge" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3);">
-                    <span class="badge-dot" style="background: #fff;"></span>
-                    Chrome extension &middot; Mac &amp; Windows app
-                </div>
-                <h1 class="hero-title" style="color: #fff;">
-                    EcoPrompt
-                    <span class="hero-title-gradient" style="background: linear-gradient(135deg, #fff, rgba(255,255,255,0.8)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Estimate Your AI Energy Use</span>
-                </h1>
-                <p class="hero-description" style="color: #ffffff;">
-                    See estimates of the energy used by the pages you visit. Optimize AI prompts for efficiency. Figures are estimates from a model, not hardware measurements.
-                    Use it in Chrome, or get the desktop app for Mac and Windows.
-                </p>
-                <div class="hero-actions">
-                    <a href="https://chromewebstore.google.com/detail/ecoprompt/plmljdpofjiehkgfchbadaidahedooid" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg">
-                        Add to Chrome - Free
-                        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
+            <div class="section-header">
+                <h1 class="section-title">EcoPrompt</h1>
+                <p class="section-description">We write long messages to AI, and every extra word takes a little more energy to read. EcoPrompt trims the extra words. Pick where you want it: in Chrome, or everywhere on your computer.</p>
+            </div>
+            <div class="eco-vs">
+                <article class="eco-side" aria-labelledby="vs-extension">
+                    <header>
+                        <h2 id="vs-extension">Chrome extension</h2>
+                        <p>Best if you mostly use AI in your browser.</p>
+                    </header>
+                    <ul class="eco-perks">
+                        <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>Shorten a prompt</strong> from the EcoPrompt button in your toolbar.</span></li>
+                        <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>See energy by website,</strong> including AI sites like ChatGPT and Claude.</span></li>
+                        <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>Look back</strong> at your estimates in simple charts.</span></li>
+                        <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>Quick to add.</strong> It lives in Chrome, so there is no separate app to install.</span></li>
+                    </ul>
+                    <p class="eco-know"><strong>Good to know:</strong> each time you optimize, the current version (10.1.2) sends anonymous counts, never your text. It has no off switch yet.</p>
+                    <div class="eco-side-cta">
+                        <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ecoprompt/plmljdpofjiehkgfchbadaidahedooid" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
+                        <a class="text-link" href="#extension">How to set it up</a>
+                    </div>
+                </article>
+                <span class="eco-or" aria-hidden="true">vs</span>
+                <article class="eco-side" aria-labelledby="vs-desktop">
+                    <header>
+                        <h2 id="vs-desktop">Desktop app</h2>
+                        <p>Best if you use AI in lots of apps, on Mac or Windows.</p>
+                    </header>
+                    <ul class="eco-perks">
+                        <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>Shorten a prompt in any app.</strong> Copy it, press one hotkey, paste it back.</span></li>
+                        <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>A button where you type.</strong> It appears next to your text box, so you can optimize and insert in place.</span></li>
+                        <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>See energy app by app,</strong> for your whole computer and not only your browser.</span></li>
+                        <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>Always close by,</strong> in your menu bar or system tray.</span></li>
+                    </ul>
+                    <p class="eco-know"><strong>Good to know:</strong> it sends anonymous counts only if you say yes. Your computer shows a warning the first time you open it, and <a href="#install">these steps</a> get you past it.</p>
+                    <div class="eco-side-cta">
+                        <a class="btn btn-primary btn-lg" href="#download">Get the desktop app</a>
+                        <a class="text-link" href="#desktop">See what it does</a>
+                    </div>
+                </article>
+            </div>
+            <p class="dl-note">Both are free, need no account, and shorten your prompts on your own computer. You can use both. Energy figures are estimates, not measurements.</p>
+        </div>
+    </section>
+
+    <!-- Desktop app. Screenshots: 0.4.0, sample prompt -->
+    <section class="programs" id="desktop">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Desktop app</span>
+                <h2 class="section-title">What the desktop app does</h2>
+            </div>
+            <div id="screenshots">
+            <div class="eco-shots">
+                <figure class="eco-shot">
+                    <img src="../../assets/images/ecoprompt/desktop-optimizer.webp" width="1040" height="624" alt="EcoPrompt Desktop shortening a prompt about solar panels from 42 tokens to 23." decoding="async">
+                    <figcaption>The main window. The solid bar is what was kept, the striped part is what was cut.</figcaption>
+                </figure>
+                <figure class="eco-shot eco-shot-narrow">
+                    <img src="../../assets/images/ecoprompt/widget.webp" width="392" height="392" alt="The floating widget with the same prompt, showing 19 fewer tokens and Copy and Insert buttons." decoding="async">
+                    <figcaption>The floating widget, next to the box you are typing in.</figcaption>
+                </figure>
+            </div>
+            <p class="dl-note">Sample prompt. Savings depend on how you write. Token, electricity and water figures are estimates.</p>
+            </div>
+            <div class="features-grid dl-features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                         </svg>
-                    </a>
-                    <a href="#download" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.5); color: #fff;">
-                        Get the desktop app
-                    </a>
-                    <a href="#features" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.5); color: #fff;">
-                        Learn More
-                    </a>
+                    </div>
+                    <h3 class="feature-title">Prompt optimizer</h3>
+                    <p class="feature-description">Paste a prompt and get a shorter one back, with the tokens, energy, water and CO&#8322; saved.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Quick optimize hotkey</h3>
+                    <p class="feature-description">Copy text in any app, press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> on Mac or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> on Windows, then paste. A small note shows how many tokens you saved, and you can undo for 30 seconds. It only uses the clipboard, so it needs no special permissions. You can change the shortcut in Settings.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="3" y1="9" x2="21" y2="9"/>
+                            <line x1="9" y1="21" x2="9" y2="9"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Energy monitor</h3>
+                    <p class="feature-description">Lives in your menu bar or system tray and estimates your computer&rsquo;s power use, app by app, with AI apps and browsers grouped. It keeps a 24-hour history on your computer. It is an estimate based on CPU use, not a power meter.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 8v8M8 12h8"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Floating widget</h3>
+                    <p class="feature-description">A small button appears next to the text box you are typing in, in apps like ChatGPT, Claude, Slack or your browser. Click it, optimize your prompt, and insert it back with one click. On a Mac you first allow it in System Settings, because that is how it finds the text box. It never shows on password fields, and you can turn it off in Settings. Windows support is new and still being tested.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="8" x2="21" y2="8"/><rect x="12" y="11" width="6" height="5"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Menu bar optimizer</h3>
+                    <p class="feature-description">Click the EcoPrompt icon in the menu bar or system tray to drop down a small optimizer. <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> on Mac or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> on Windows opens the same panel, and you can change that shortcut in Settings.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Small window</h3>
+                    <p class="feature-description">Shrink the main window to a small one that stays on top, so the optimizer sits beside whatever you are working on. One click brings it back to full size.</p>
                 </div>
             </div>
         </div>
@@ -100,12 +202,12 @@
 
     <!-- Desktop app download. Behaviour (coming soon / live / OS detection) is controlled by
          assets/js/ecoprompt-download.js. Real links here so it works without JavaScript. -->
-    <section class="programs" id="download">
+    <section class="features" id="download">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Desktop app</span>
-                <h2 class="section-title">EcoPrompt for Mac and Windows</h2>
-                <p class="section-description" id="dl-lead">Optimize prompts in any app with a hotkey, and see an estimate of your computer&rsquo;s energy use, app by app. No account needed. Your prompts and energy history stay on your computer. Anonymous usage counts are sent only if you opt in. <a href="privacy.html#desktop">Details</a>.</p>
+                <span class="section-tag">Download</span>
+                <h2 class="section-title">Get the desktop app</h2>
+                <p class="section-description" id="dl-lead">Installers for Mac and Windows are hosted on GitHub.</p>
             </div>
 
             <div class="dl-soon" id="dl-soon" hidden>
@@ -137,163 +239,99 @@
                         </details>
                     </div>
                 </div>
-                <p class="dl-note">These builds are not code-signed yet, so your computer shows a warning the first time you open the app. <a href="desktop/index.html#install">See the install steps</a>.</p>
-            </div>
-            <p class="dl-note"><a href="desktop/index.html">More about the desktop app</a>: features, requirements and privacy.</p>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Features</span>
-                <h2 class="section-title">Chrome extension: everything you need to track AI energy</h2>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature">
-                    <div class="feature-icon">
-                        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Live Estimates</h3>
-                    <p class="feature-description">See estimated energy as you browse. The dashboard updates live.</p>
-                </div>
-
-                <div class="feature">
-                    <div class="feature-icon">
-                        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                            <path d="M2 12h20"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Usage Tracking</h3>
-                    <p class="feature-description">Monitor your AI energy usage patterns and understand the impact over time.</p>
-                </div>
-
-                <div class="feature">
-                    <div class="feature-icon">
-                        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Prompt Optimization</h3>
-                    <p class="feature-description">Get suggestions to make your AI prompts more efficient and effective.</p>
-                </div>
-
-                <div class="feature">
-                    <div class="feature-icon">
-                        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                            <line x1="3" y1="9" x2="21" y2="9"/>
-                            <line x1="9" y1="21" x2="9" y2="9"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Energy History</h3>
-                    <p class="feature-description">Review your estimated energy over time in the extension's history charts.</p>
-                </div>
+                <p class="dl-note">These builds are not code-signed yet, so your computer shows a warning the first time you open the app. <a href="#install">See the install steps</a>.</p>
             </div>
         </div>
     </section>
 
-    <!-- How It Works -->
-    <section class="features">
+    <!-- Install steps -->
+    <section class="programs" id="install">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Chrome extension setup</span>
-                <h2 class="section-title">Get started in minutes</h2>
+                <span class="section-tag">Install</span>
+                <h2 class="section-title">Installing the desktop app: expect one warning</h2>
+                <p class="section-description">The warning appears because we have not yet paid Apple and Microsoft for the certificates that remove it. You only do this once.</p>
             </div>
+            <div class="dl-steps">
+                <div>
+                    <h3>On a Mac</h3>
+                    <ol>
+                        <li>Open the downloaded <strong>.dmg</strong> and drag <strong>EcoPrompt</strong> into <strong>Applications</strong>.</li>
+                        <li>Open <strong>EcoPrompt</strong> from Applications. macOS will say it &ldquo;could not verify&rdquo; the app and offer only <strong>Done</strong> and <strong>Move to Trash</strong>. Click <strong>Done</strong>. Do not move it to the Trash.</li>
+                        <li>Open <strong>System Settings &rarr; Privacy &amp; Security</strong>, scroll down to the message about EcoPrompt, and click <strong>Open Anyway</strong>. Enter your password, then click <strong>Open</strong>.</li>
+                        <li><strong>Prefer Terminal?</strong> Run <code>xattr -cr /Applications/EcoPrompt.app</code> once, then open the app normally.</li>
+                        <li>EcoPrompt appears in the menu bar at the top right of your screen. Closing its window keeps it running there. If you can&rsquo;t see the icon (a crowded menu bar can hide it behind the camera notch), open EcoPrompt again from Applications and its window comes back.</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3>On Windows</h3>
+                    <ol>
+                        <li>Run the downloaded <strong>-setup.exe</strong>.</li>
+                        <li>If <strong>Windows protected your PC</strong> appears, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+                        <li>Follow the installer.</li>
+                        <li>EcoPrompt appears in the system tray at the bottom right. You may need to click the small arrow to see it.</li>
+                    </ol>
+                </div>
+            </div>
+            <p class="dl-note">Want to check your download? Compare its SHA-256 checksum with the one shown above (or in <code>SHA256SUMS.txt</code> on the release). The <a href="https://github.com/arithapar78/ecoprompt/blob/main/desktop/docs/INSTALL-UNSIGNED.md" target="_blank" rel="noopener noreferrer">full install guide</a> has the commands and a fix for the Mac message &ldquo;is damaged&rdquo;.</p>
+            <h3 class="dl-reqs-title" id="requirements">What you need</h3>
+            <ul class="dl-reqs">
+                <li><strong>Mac:</strong> macOS 10.13 or later, Apple Silicon or Intel.</li>
+                <li><strong>Windows:</strong> Windows 10 or 11, 64-bit. Needs Microsoft Edge WebView2, which is already included in Windows 11 and recent Windows 10 updates (the installer adds it if missing).</li>
+                <li><strong>Disk space:</strong> about 30 MB.</li>
+                <li><strong>Energy figures:</strong> estimates from CPU use. On a Mac laptop running on battery, the app also shows the battery&rsquo;s measured draw next to its estimate.</li>
+            </ul>
+        </div>
+    </section>
 
-            <div class="features-grid">
+    <!-- Chrome extension setup -->
+    <section class="features" id="extension">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Chrome extension</span>
+                <h2 class="section-title">Set up the extension in three steps</h2>
+            </div>
+            <div class="features-grid eco-three">
                 <div class="feature">
                     <div class="feature-icon">1</div>
-                    <h3 class="feature-title">Install Extension</h3>
-                    <p class="feature-description">Add EcoPrompt to Chrome from the Web Store. Takes 30 seconds.</p>
+                    <h3 class="feature-title">Add it to Chrome</h3>
+                    <p class="feature-description"><a class="text-link" href="https://chromewebstore.google.com/detail/ecoprompt/plmljdpofjiehkgfchbadaidahedooid" target="_blank" rel="noopener noreferrer">Open EcoPrompt in the Chrome Web Store</a> and click Add to Chrome.</p>
                 </div>
-
                 <div class="feature">
                     <div class="feature-icon">2</div>
-                    <h3 class="feature-title">Pin the Extension</h3>
-                    <p class="feature-description">Click the puzzle icon in the top right corner of your screen. Find EcoPrompt and click the pin icon to keep it visible.</p>
+                    <h3 class="feature-title">Pin it</h3>
+                    <p class="feature-description">Click the puzzle icon at the top right of Chrome, find EcoPrompt and click the pin, so it stays in view.</p>
                 </div>
-
                 <div class="feature">
                     <div class="feature-icon">3</div>
-                    <h3 class="feature-title">Browse Normally</h3>
-                    <p class="feature-description">Use ChatGPT, Claude, and other AI tools as usual.</p>
-                </div>
-
-                <div class="feature">
-                    <div class="feature-icon">4</div>
-                    <h3 class="feature-title">View Dashboard</h3>
-                    <p class="feature-description">Click the icon to see your live energy estimates and open the Optimizer.</p>
-                </div>
-
-                <div class="feature">
-                    <div class="feature-icon">5</div>
-                    <h3 class="feature-title">Optimize Prompts</h3>
-                    <p class="feature-description">Use the Optimizer to write more efficient prompts.</p>
+                    <h3 class="feature-title">Use it</h3>
+                    <p class="feature-description">Browse as usual. Click the EcoPrompt icon to see your energy estimates, or to paste a prompt and make it shorter.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Privacy, cost and method (verified against extension source v10.1.2) -->
+    <!-- Privacy (checked against extension 10.1.2 and desktop 0.4.0) -->
     <section class="programs" id="privacy">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Transparency</span>
-                <h2 class="section-title">What the Chrome extension does with your data</h2>
-                <p class="section-description">Based on the extension&rsquo;s source code (version 10.1.2). Read the <a href="privacy.html">full EcoPrompt privacy policy</a>. The desktop app is different: it keeps your prompts and energy history on your computer, and sends anonymous token counts only if you opt in (see <a href="privacy.html#desktop">the desktop section of the policy</a>).</p>
+                <span class="section-tag">Privacy</span>
+                <h2 class="section-title">Your prompts stay on your computer</h2>
+                <p class="section-description">Neither one sends us your prompts, the sites you visit or the apps you use. What they can send is anonymous counts: numbers such as how many tokens were saved, the date and time, a random ID and a few labels. The <a href="privacy.html">full privacy policy</a> lists every item.</p>
             </div>
-            <div class="features-grid">
-                <div class="feature">
-                    <h3 class="feature-title">Stays on your device</h3>
-                    <p class="feature-description">Energy estimates, the sites you&rsquo;ve visited (by hostname) and your history are stored in your browser. Prompt optimization runs in the extension, and your prompt text is not sent anywhere.</p>
+            <div class="dl-steps">
+                <div>
+                    <h3>Chrome extension</h3>
+                    <p>In version 10.1.2, the one in the Chrome Web Store, counts are sent each time you use the optimizer. There is no setting to turn that off. Uninstalling the extension stops it.</p>
+                    <p>Your energy history and the names of the sites in it are stored in your browser and are not sent.</p>
                 </div>
-                <div class="feature">
-                    <h3 class="feature-title">What is sent</h3>
-                    <p class="feature-description">When you use the Prompt Optimizer, the extension sends an anonymous usage record: a random ID, a timestamp, token and character counts, the optimization mode, a platform and source label, and the extension version. It does not include your prompt text or the pages you visit.</p>
-                </div>
-                <div class="feature">
-                    <h3 class="feature-title">No off switch yet</h3>
-                    <p class="feature-description">In this version that usage upload is on by default and there is no setting in the extension to turn it off. Uninstalling the extension stops it.</p>
-                </div>
-                <div class="feature">
-                    <h3 class="feature-title">Cost</h3>
-                    <p class="feature-description">The extension has no paid features or usage limits in its code, and it doesn&rsquo;t call any paid AI service.</p>
+                <div>
+                    <h3>Desktop app</h3>
+                    <p>Counts are off until you say yes. Then they are sent when you click Optimize in the main window, or Insert in the widget or menu bar panel. You can turn this off at any time in Settings.</p>
+                    <p>The only other requests go to GitHub: to look for a new version when you ask, or weekly if you turn that on, and to download an update if you click Install.</p>
                 </div>
             </div>
-            <p class="small muted" style="max-width: 760px; margin: var(--space-8) auto 0; text-align:center">
-                Energy, water and carbon figures are estimates from a simple model, not measurements. AI figures use data from the research paper
-                <a href="https://arxiv.org/abs/2505.09598" target="_blank" rel="noopener noreferrer">&ldquo;How Hungry is AI?&rdquo;</a> (Jegham et al.).
-            </p>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta">
-        <div class="container">
-            <div class="cta-content">
-                <h2 class="cta-title">Ready to see your AI energy estimates?</h2>
-                <p class="cta-description">
-                    Learn about your AI energy footprint.
-                </p>
-                <div class="cta-actions">
-                    <a href="https://chromewebstore.google.com/detail/ecoprompt/plmljdpofjiehkgfchbadaidahedooid" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg">
-                        Add to Chrome - Free
-                        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                    </a>
-                    <a href="#download" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.5); color: #fff;">
-                        Get the desktop app
-                    </a>
-                </div>
-            </div>
+            <p class="dl-note">This page also contacts GitHub for the latest download, and EcoPrompt&rsquo;s server for the totals at the top. Energy, water and carbon figures are estimates from a simple model, not measurements. AI figures use data from the research paper <a href="https://arxiv.org/abs/2505.09598" target="_blank" rel="noopener noreferrer">&ldquo;How Hungry is AI?&rdquo;</a> (Jegham et al.).</p>
         </div>
     </section>
     </main>

@@ -8,8 +8,6 @@
     padding: calc(72px + var(--space-8)) 0 var(--space-8);
 }
 .eco-savings[hidden] { display: none; }
-/* The panel already clears the fixed site header, so the hero below it doesn't have to. */
-.eco-savings:not([hidden]) ~ .hero { padding-top: var(--space-16) !important; }
 
 .eco-savings-panel {
     display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--space-6); align-items: center;

@@ -1,5 +1,4 @@
-/* EcoPrompt Desktop download cards. Shared by the main EcoPrompt page and the
-   desktop page. Colors come from the shared theme tokens (light + dark). */
+/* The EcoPrompt page: side-by-side panel, screenshots, download cards and install steps. Colors come from the shared theme tokens (light + dark). */
 
 .dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); max-width: 820px; margin: 0 auto; }
 .dl-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); background: var(--surface-raised); border: 1px solid var(--border-card); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
@@ -37,4 +36,50 @@
 @media (max-width: 800px) {
     .eco-shots { grid-template-columns: 1fr; }
     .eco-shot-narrow { max-width: 360px; margin: 0 auto; }
+}
+
+/* Chrome extension vs desktop app. Leaf corners, like the savings panel above it. */
+.eco-choose { padding: calc(72px + var(--space-12)) 0 var(--space-12); }
+/* The savings panel already clears the fixed site header. */
+.eco-savings:not([hidden]) ~ .eco-choose { padding-top: var(--space-4); }
+.eco-vs { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-8); }
+.eco-side { display: grid; grid-row: 1 / span 4; grid-template-rows: subgrid; row-gap: var(--space-5, 1.25rem); padding: 32px; background: var(--surface-raised); border: 1px solid var(--border-card); border-radius: 40px 6px 40px 6px; box-shadow: var(--shadow-card); }
+.eco-side h2 { margin: 0; font-size: var(--font-size-2xl); color: var(--text-primary); }
+.eco-side p { margin: 0; color: var(--text-secondary); }
+.eco-perks { display: grid; align-content: start; gap: var(--space-3); margin: 0; padding: 0; list-style: none; color: var(--text-secondary); }
+.eco-perks li { display: flex; gap: var(--space-3); }
+.eco-perks svg { flex: none; margin-top: 3px; color: #178a4d; }
+.eco-perks strong, .eco-know strong { color: var(--text-primary); }
+.eco-side .eco-know { padding-top: var(--space-4); border-top: 1px solid var(--border-subtle); font-size: var(--font-size-sm); }
+.eco-side-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5, 1.25rem); }
+.eco-or { position: absolute; top: 44px; left: 50%; z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; margin-left: -26px; border-radius: 18px 4px 18px 4px; background: #123a2b; color: #f1f7ee; font-weight: 700; }
+[data-theme="dark"] .eco-perks svg { color: #8fd68f; }
+
+.eco-savings-note a, .eco-know a, .dl-note a, .section-description a { color: var(--text-link); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Desktop features, install steps, requirements */
+.dl-features { grid-template-columns: repeat(2, 1fr); margin-top: var(--space-12); }
+.dl-features .feature { text-align: left; }
+.dl-features .feature-icon { margin-left: 0; }
+.dl-features kbd { font: inherit; font-weight: 600; padding: 0 var(--space-1); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); white-space: nowrap; }
+.eco-three { grid-template-columns: repeat(3, 1fr); }
+
+.dl-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-8); max-width: 920px; margin: 0 auto; }
+.dl-steps h3 { margin: 0 0 var(--space-3); color: var(--text-primary); }
+.dl-steps p { margin: 0 0 var(--space-3); color: var(--text-secondary); }
+.dl-steps ol { margin: 0; padding-left: var(--space-6); list-style: decimal; color: var(--text-secondary); }
+.dl-steps li { margin-bottom: var(--space-2); }
+.dl-steps li strong { color: var(--text-primary); }
+
+.dl-reqs-title { max-width: 720px; margin: var(--space-12) auto var(--space-2); color: var(--text-primary); }
+.dl-reqs { max-width: 720px; margin: 0 auto; padding: 0; list-style: none; color: var(--text-secondary); }
+.dl-reqs li { padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+.dl-reqs li:last-child { border-bottom: 0; }
+.dl-reqs strong { color: var(--text-primary); }
+
+@media (max-width: 800px) {
+    .dl-features, .dl-steps, .eco-three { grid-template-columns: 1fr; }
+    .eco-vs { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+    .eco-side { grid-row: auto; grid-template-rows: none; padding: 24px; }
+    .eco-or { position: static; margin: 0 auto; }
 }
