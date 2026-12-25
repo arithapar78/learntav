@@ -132,7 +132,25 @@ home += f'''
         </div>
     </section>
 
-    <section class="section section-sunken" aria-labelledby="paths-title">
+    <section class="section section-sunken" aria-labelledby="desktop-title" id="ecoprompt-desktop">
+        <div class="container desktop-promo">
+            <div class="reveal">
+                <p class="eyebrow">EcoPrompt for Mac and Windows</p>
+                <h2 class="h2" id="desktop-title">Shorter prompts, in any app.</h2>
+                <p>Copy a prompt, press one hotkey, and paste back a shorter version. EcoPrompt Desktop also estimates how much power your computer and AI apps are using. It&rsquo;s free, and your prompts stay on your computer.</p>
+                <div class="btn-row">
+                    <a class="btn btn-primary" href="ai-tools/power-tracker/desktop/index.html#download">Get the desktop app {ICON['arrow']}</a>
+                    <a class="btn btn-outline" href="ai-tools/power-tracker/desktop/index.html">See what it does</a>
+                </div>
+            </div>
+            <figure class="reveal">
+                <img src="assets/images/ecoprompt/desktop-optimizer.webp" width="1040" height="624" alt="EcoPrompt Desktop shortening a sample prompt from 42 tokens to 23." loading="lazy" decoding="async">
+                <figcaption class="small muted">Sample prompt. Token, electricity and water figures are estimates.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="paths-title">
         <div class="container">
             <div class="section-head reveal">
                 <p class="eyebrow">Choose your path</p>
