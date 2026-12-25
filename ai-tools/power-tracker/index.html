@@ -28,6 +28,7 @@
 
     <link rel="stylesheet" href="../../assets/css/modern.css">
     <link rel="stylesheet" href="../../assets/css/ecoprompt-download.css">
+    <link rel="stylesheet" href="../../assets/css/ecoprompt-savings.css">
 </head>
 <body>
     <!-- Header + mobile menu injected by assets/js/layout.js -->
@@ -35,6 +36,33 @@
     <script>LearnTAVLayout.mount();</script>
 
     <main id="main">
+
+    <!-- What EcoPrompt has saved so far. Live combined totals, filled in by
+         assets/js/ecoprompt-savings.js, which hides this section if they can't be loaded. -->
+    <section class="eco-savings" id="eco-savings" aria-label="What EcoPrompt has saved so far" hidden>
+        <div class="container">
+            <div class="eco-savings-panel">
+                <div>
+                    <p class="eco-savings-lead">So far, EcoPrompt has trimmed about
+                        <span class="eco-savings-total" data-eco="saved">&hellip;</span>
+                        tokens from people&rsquo;s AI prompts.</p>
+                    <div class="eco-savings-trim" data-eco="trim" aria-hidden="true"></div>
+                    <div class="eco-savings-legend"><span data-eco="kept">&nbsp;</span><span data-eco="cut"></span></div>
+                    <dl class="eco-savings-facts">
+                        <div><dt>prompts optimized</dt><dd data-eco="prompts">&hellip;</dd></div>
+                        <div><dt data-eco="energy-note">of electricity saved</dt><dd data-eco="energy">&hellip;</dd></div>
+                        <div><dt data-eco="water-note">of water saved</dt><dd data-eco="water">&hellip;</dd></div>
+                    </dl>
+                </div>
+                <figure class="eco-savings-plant">
+                    <svg data-eco="plant" viewBox="0 0 320 300" aria-hidden="true" focusable="false"></svg>
+                    <figcaption data-eco="goal"></figcaption>
+                </figure>
+            </div>
+            <p class="eco-savings-note">Tokens are the small pieces of text an AI reads. Token, electricity and water figures are estimates, not measurements, and some older counts used a rougher method that may read high. Totals combine anonymous counts from the Chrome extension and the desktop app, never prompt text. <a href="privacy.html#public-totals">How this works</a>.</p>
+        </div>
+    </section>
+    <script src="../../assets/js/ecoprompt-savings.js"></script>
 
     <!-- Hero Section -->
     <section class="hero" style="background: var(--brand-fill-gradient); min-height: auto; padding: calc(72px + var(--space-16)) 0 var(--space-16);">

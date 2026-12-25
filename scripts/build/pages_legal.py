@@ -6,7 +6,7 @@ from lib import *
 UPDATED = 'November 11, 2026'
 
 
-def page(path, title, desc, h1, sub, body):
+def page(path, title, desc, h1, sub, body, updated=UPDATED):
     h = head(f'{title} | LearnTAV', desc, path, 2)
     h += f'''
     <section class="page-header">
@@ -22,7 +22,7 @@ def page(path, title, desc, h1, sub, body):
     <section class="programs">
         <div class="container">
             <div class="legal-content">
-                <div class="legal-updated"><strong>Last updated:</strong> {UPDATED}</div>
+                <div class="legal-updated"><strong>Last updated:</strong> {updated}</div>
 {body}
             </div>
         </div>
@@ -54,7 +54,7 @@ PRIVACY = '''
                 <p>We do not sell your personal information. We use these services to operate the website:</p>
                 <ul>
                     <li><strong>Formspree</strong> receives enrollment inquiries and forwards them to our email inbox.</li>
-                    <li><strong>Google</strong> provides Google Forms (some sign-up and contact forms) and Google Fonts (the website loads its typeface from Google, which means Google receives your IP address and browser details).</li>
+                    <li><strong>Google</strong> provides Google Forms (some sign-up and contact forms) and Google Fonts (the website loads its typeface from Google, which means Google receives your IP address and browser details). The EcoPrompt page also loads EcoPrompt&rsquo;s combined savings totals from our service on Google Cloud.</li>
                     <li>Our <strong>hosting provider</strong> serves the website.</li>
                 </ul>
                 <p>We may also disclose information when required by law.</p>
@@ -135,7 +135,7 @@ TERMS = '''
                 <p>Email <a href="mailto:hello@learntav.com">hello@learntav.com</a>.</p>
 '''
 
-page('legal/privacy/', 'Privacy Policy', 'How LearnTAV handles information collected through learntav.com.', 'Privacy Policy', 'What we collect through this website and how we use it.', PRIVACY)
+page('legal/privacy/', 'Privacy Policy', 'How LearnTAV handles information collected through learntav.com.', 'Privacy Policy', 'What we collect through this website and how we use it.', PRIVACY, updated='December 25, 2026')
 page('legal/cookies/', 'Cookie Policy', 'LearnTAV does not set cookies of its own and currently uses no analytics or advertising cookies.', 'Cookie Policy', 'How this website uses cookies and browser storage.', COOKIES)
 page('legal/terms/', 'Terms of Service', 'Terms for using the LearnTAV website, courses and products.', 'Terms of Service', 'Terms for using LearnTAV services.', TERMS)
 print('legal ok')
