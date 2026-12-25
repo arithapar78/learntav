@@ -66,6 +66,8 @@
         setText('sub-water', ml >= S.ML_PER_CUP ? 'About ' + S.count(S.short(ml / S.ML_PER_CUP), 'cup') : '');
 
         // An older server answer has no groups yet; the charts then say there is nothing to show.
+        // With few people using EcoPrompt, no single day may qualify; the card comes back by itself.
+        $('dailyCard').classList.toggle('ea-hidden', !(t.days || []).length);
         renderColumns('chartDailyTrend', fillDays(t.days || []), { name: dayName, axisName: dayName, every: 5, unit: 'Day' });
         renderColumns('chartMonthlyTrend', fillMonths(t.months || []), { name: monthName, axisName: monthShort, every: 2, unit: 'Month' });
         renderSplit('chartPlatform', t.platforms || [], PLATFORMS);
