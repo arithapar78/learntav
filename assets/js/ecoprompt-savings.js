@@ -1,7 +1,7 @@
 // The savings panel at the top of the EcoPrompt page: all-time combined totals from
 // EcoPrompt's public getPublicTotals function (functions/public-totals.js in the
 // ecoprompt repo). No key, and nothing per person comes back. If the totals can't be
-// loaded, or are still zero, the panel hides and the page starts with the hero.
+// loaded, or are still zero, the panel hides and the page starts with the side-by-side panel.
 //
 // Load it right after the panel: it un-hides it before the first paint, so the page
 // doesn't jump. Without JavaScript the panel stays hidden.

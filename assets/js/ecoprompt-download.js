@@ -1,9 +1,8 @@
-// EcoPrompt Desktop download buttons. Shared by the main EcoPrompt page
-// (ai-tools/power-tracker/) and the desktop page (.../desktop/). One switch
-// controls both pages: COMING_SOON below.
+// EcoPrompt Desktop download buttons. Used by the EcoPrompt page
+// (ai-tools/power-tracker/).
 //
 // Expects this markup on the page: #dl-live (with #dl-grid > .dl-card[data-os])
-// and #dl-soon; #dl-lead is optional. See ai-tools/power-tracker/desktop/index.html.
+// and #dl-soon; #dl-lead is optional. See ai-tools/power-tracker/index.html.
 (function () {
     'use strict';
 

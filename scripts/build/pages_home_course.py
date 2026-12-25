@@ -139,8 +139,7 @@ home += f'''
                 <h2 class="h2" id="desktop-title">Shorter prompts, in any app.</h2>
                 <p>Copy a prompt, press one hotkey, and paste back a shorter version. EcoPrompt Desktop also estimates how much power your computer and AI apps are using. It&rsquo;s free, and your prompts stay on your computer.</p>
                 <div class="btn-row">
-                    <a class="btn btn-primary" href="ai-tools/power-tracker/desktop/index.html#download">Get the desktop app {ICON['arrow']}</a>
-                    <a class="btn btn-outline" href="ai-tools/power-tracker/desktop/index.html">See what it does</a>
+                    <a class="btn btn-primary" href="ai-tools/power-tracker/index.html">Get the desktop app {ICON['arrow']}</a>
                 </div>
             </div>
             <figure class="reveal">
