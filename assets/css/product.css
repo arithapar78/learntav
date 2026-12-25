@@ -41,6 +41,8 @@
 .small { font-size: var(--body-sm-size); }
 .stack > * + * { margin-top: var(--space-4); }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.text-link { color: var(--text-link); text-decoration: underline; }
+.text-link:hover { color: var(--text-link-hover); }
 .link-arrow { font-weight: var(--ui-weight-strong); color: var(--text-link); display: inline-flex; gap: var(--space-2); align-items: center; min-height: 44px; }
 .link-arrow:hover { color: var(--text-link-hover); text-decoration: underline; }
 
@@ -304,9 +306,16 @@ fieldset { border: 0; min-inline-size: 0; }
 .form-status h3 { font-size: var(--body-lg-size); margin-bottom: var(--space-2); color: inherit; }
 .form-status .btn-row { margin-top: var(--space-4); }
 
+/* EcoPrompt Desktop band on the home page */
+.desktop-promo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-12); align-items: center; }
+.desktop-promo .btn-row { margin-top: var(--space-6); }
+.desktop-promo figure { margin: 0; }
+.desktop-promo img { display: block; width: 100%; height: auto; border: 1px solid var(--border-card); border-radius: 22px 4px 22px 4px; box-shadow: var(--shadow-card); }
+.desktop-promo figcaption { margin-top: var(--space-3); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-    .hero-split-grid, .flagship, .proof, .enroll-layout { grid-template-columns: 1fr; }
+    .hero-split-grid, .flagship, .proof, .enroll-layout, .desktop-promo { grid-template-columns: 1fr; }
     .grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .grid-3, .steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .order-summary { position: static; }

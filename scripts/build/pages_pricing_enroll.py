@@ -57,7 +57,7 @@ p += f'''
         <div class="container">
             <div class="grid-2">
                 <div class="card reveal"><h2 class="h3" id="custom-title">Custom builds &amp; consulting</h2><p>Need a prototype or focused guidance on using AI in your work? Every project is different, so we scope it with you first. We don&rsquo;t publish fixed prices for this work.</p><a class="btn btn-outline" href="../consulting/app-builds/index.html">Request a Quote {ICON['arrow']}</a></div>
-                <div class="card reveal"><h2 class="h3">Free resources</h2><p>Not ready to enrol? Start with our free guides, the tool directory and EcoPrompt, our free Chrome extension.</p><a class="btn btn-outline" href="../resources/index.html">Browse free resources {ICON['arrow']}</a></div>
+                <div class="card reveal"><h2 class="h3">Free resources</h2><p>Not ready to enrol? Start with our free guides, the tool directory and EcoPrompt, our free <a class="text-link" href="../ai-tools/power-tracker/index.html">Chrome extension</a> and <a class="text-link" href="../ai-tools/power-tracker/desktop/index.html">desktop app</a>.</p><a class="btn btn-outline" href="../resources/index.html">Browse free resources {ICON['arrow']}</a></div>
             </div>
         </div>
     </section>

@@ -31,14 +31,18 @@
     "detailPath": "ai-tools/power-tracker/",
     "primaryCta": "Explore EcoPrompt",
     "secondaryCta": {
-      "label": "Use EcoPrompt",
+      "label": "Add to Chrome",
       "url": "https://chromewebstore.google.com/detail/ecoprompt/plmljdpofjiehkgfchbadaidahedooid",
       "external": true
+    },
+    "extraCta": {
+      "label": "Get the desktop app",
+      "url": "ai-tools/power-tracker/desktop/index.html"
     },
     "visual": {
       "type": "icon",
       "src": "assets/images/ecoprompt-icon.png",
-      "alt": "EcoPrompt extension icon",
+      "alt": "EcoPrompt icon",
       "width": 128,
       "height": 128,
       "chips": [

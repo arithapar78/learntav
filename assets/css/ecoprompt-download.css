@@ -26,3 +26,15 @@
 @media (max-width: 800px) {
     .dl-grid { grid-template-columns: 1fr; }
 }
+
+/* App screenshots */
+.eco-shots { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; }
+.eco-shot { margin: 0; }
+.eco-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border-card); border-radius: 22px 4px 22px 4px; box-shadow: var(--shadow-card); }
+.eco-shot-narrow img { border: 0; box-shadow: none; }
+.eco-shot figcaption { margin-top: var(--space-3); text-align: center; font-size: var(--font-size-sm); color: var(--text-secondary); }
+
+@media (max-width: 800px) {
+    .eco-shots { grid-template-columns: 1fr; }
+    .eco-shot-narrow { max-width: 360px; margin: 0 auto; }
+}
