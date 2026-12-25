@@ -58,14 +58,15 @@
                 </p>
 
                 <p class="legal-updated">
-                    Last updated: December 22, 2026. This description is based on the source code of the Chrome extension
-                    (versions 10.1.2 and 10.2.0) and the desktop app (version 0.4.0). If you run a different version, behavior may differ.
+                    Last updated: December 24, 2026. This description is based on the source code of the Chrome extension
+                    (versions 10.1.2 and 10.3.0) and the desktop app (version 0.4.0). If you run a different version, behavior may differ.
                 </p>
 
                 <h2>The short version</h2>
                 <ul>
                     <li>Your prompt text, clipboard text, app names, window titles, URLs and file names are never sent to us.</li>
-                    <li>Both products can send anonymous <strong>numbers</strong> (token and character counts, and a few labels) when you optimize a prompt. The desktop app, and the Chrome extension from version 10.2.0, do this only after you opt in. Chrome extension versions before 10.2.0 do it by default.</li>
+                    <li>Both products can send anonymous <strong>numbers</strong> (token and character counts, and a few labels) when you optimize a prompt. The desktop app, and the Chrome extension from version 10.3.0, do this only after you opt in. Chrome extension versions before 10.3.0 do it by default.</li>
+                    <li>The floating button in both products reads the text box you are using only when you open it or use its buttons. That text stays on your computer.</li>
                     <li>Energy, water and carbon figures are estimates computed on your device from a simple model. They are not measurements.</li>
                 </ul>
 
@@ -75,51 +76,92 @@
                     Chrome normally updates extensions by itself.
                 </p>
 
-                <h3 id="extension-10-2">Version 10.2.0 and later</h3>
+                <h3 id="extension-10-3">Version 10.3.0 and later</h3>
+
+                <p><strong>The floating button</strong></p>
                 <p>
-                    <strong>Energy estimates are off until you say yes.</strong> The extension asks you once. Until you turn
-                    them on, it measures nothing on the pages you visit and records nothing about them. You can change your answer at
-                    any time in the extension&rsquo;s settings, under About. The prompt optimizer works either way.
+                    When you click into a text box on a web page, the extension shows a small EcoPrompt button next to it. This is on
+                    when you install the extension. You can switch it off in the extension&rsquo;s settings, under Floating widget.
                 </p>
-                <p>When energy estimates are on, the extension looks at:</p>
+                <p>To decide where to show the button, the extension checks what kind of box you are in, not what you wrote. It reads the text in the box only when you:</p>
+                <ul>
+                    <li>open the panel with the EcoPrompt button, so your prompt is already filled in</li>
+                    <li>click &ldquo;Add the text from my text box &amp; optimize&rdquo;</li>
+                    <li>insert the shorter prompt, to check that it arrived</li>
+                </ul>
+                <p>
+                    That text is shortened inside the extension. It is not saved and is <strong>never sent</strong> to us. When you
+                    insert the result, it goes into the web page, just as if you had typed it there.
+                </p>
+                <p>
+                    The button does not appear on password, email or read-only boxes, on boxes the page marks as search, payment card or
+                    one-time code, or on boxes inside a page embedded in another page. A website can label its boxes wrongly, so if
+                    the button ever shows up on a sensitive box, don&rsquo;t open it there. The extension does not run on
+                    the Chrome Web Store, Google account sign-in pages or Stripe checkout pages.
+                </p>
+
+                <p><strong>Energy estimates are off until you say yes</strong></p>
+                <p>
+                    The extension asks you once. Until you turn them on, it does not measure the pages you visit or record
+                    anything about them. You can change your answer at any time in the extension&rsquo;s settings, under Energy. The prompt
+                    optimizer works either way. When energy estimates are on, the extension looks at:
+                </p>
                 <ul>
                     <li>the address and title of the page you are on, to name the site and recognize AI tools</li>
                     <li>how large and busy the page you are viewing is: the number of elements, how quickly it changes, how much data it has transferred, and whether it contains video or a canvas</li>
                 </ul>
                 <p>
-                    It does not read your messages or the text of the pages you view, and it does not run on the Chrome Web Store, Google account
-                    sign-in pages or Stripe checkout pages. For the page you are using, it keeps the site name (for example
+                    Energy estimates do not use your messages or the text of the page. For the page you are using, the extension keeps the site name (for example
                     &ldquo;github.com&rdquo;), the time and the estimated watts: about 24 hours of samples, plus daily totals for 30 days. This is stored only
                     in your browser and is <strong>never sent</strong> to us or anyone else. Turning estimates off stops new
-                    records. <strong>Clear History</strong> in the extension&rsquo;s settings deletes the ones already saved.
+                    records. <strong>Clear history</strong> on the Energy tab deletes the ones already saved.
                 </p>
+
+                <p><strong>Anonymous token counts are off until you say yes</strong></p>
                 <p>
-                    <strong>Anonymous token counts are off unless you turn them on</strong> with &ldquo;Share anonymous token
-                    counts&rdquo; in the extension&rsquo;s settings, under About. While that is on, each time you click Optimize the extension
-                    sends one record to a LearnTAV-operated cloud service (Google Cloud / Firebase). The record contains only:
+                    The extension asks you once, and you can change your answer at any time in its settings, under Anonymous token counts.
+                    The default from earlier versions is ignored: after you update, nothing is sent unless you say yes. While sharing
+                    is on, the extension makes one record when you:
+                </p>
+                <ul>
+                    <li>click <strong>Optimize</strong> in the extension&rsquo;s own window or page, or</li>
+                    <li>click <strong>Insert</strong> in the floating panel. If the web page refuses the text, the extension copies it for you instead, and that counts too.</li>
+                </ul>
+                <p>
+                    Clicking Optimize or Copy in the floating panel sends nothing. The same prompt counts once until you restart your browser.
+                    Records go to a LearnTAV-operated cloud service (Google Cloud / Firebase). Each record contains only:
                 </p>
                 <ul>
                     <li>a random user ID created by the extension, and an event ID</li>
                     <li>the date and time</li>
                     <li>token counts before and after, tokens saved and the percentage saved (token counts are estimates)</li>
                     <li>character counts before and after, and characters saved</li>
-                    <li>the optimization mode, a platform label, a source label, the token counter version and the extension version</li>
+                    <li>the optimization level, and a label that says &ldquo;EcoPrompt&rdquo;</li>
+                    <li>whether you used the extension&rsquo;s own page or the floating panel, whether you optimized or inserted, and for an insert, whether the text was inserted or copied</li>
+                    <li>the token counter version and the extension version</li>
                 </ul>
                 <p>
-                    It never contains your prompt text, the sites you visit, your name or your email address. Prompts are
-                    optimized inside the extension. The service adds the time it received the record and keeps running daily and
-                    monthly totals per random ID. We use these records only to understand how much the optimizer saves.
-                    You can turn sharing off at any time, which stops all future records. The default from earlier versions is ignored:
-                    after you update, nothing is sent unless you turn sharing on yourself.
+                    It never contains your prompt text, the sites you visit, your name or your email address. The service adds the
+                    time it received the record and keeps running daily and monthly totals per random ID. We use these records only to
+                    understand how much the optimizer saves.
                 </p>
                 <p>
-                    Your display preferences, the random ID and the same counts for your last 1,000 optimizations are also stored in
-                    your browser, whether or not you share them. Uninstalling the extension deletes everything it stored in your browser.
+                    If a record can&rsquo;t be sent, for example because you are offline, it waits in your browser and the extension
+                    tries again later. At most 500 records wait. Turning sharing off stops all future records and deletes the waiting ones.
+                    <strong>Reset anonymous ID</strong> in settings replaces your random ID, but does not delete records already sent.
                 </p>
+
+                <p><strong>What else is kept in your browser</strong></p>
+                <ul>
+                    <li>your settings and display preferences</li>
+                    <li>a running total of tokens saved and prompts counted, whether or not you share. Earlier versions kept the counts for each of your last 1,000 optimizations. The first new prompt you count replaces that list with the total.</li>
+                    <li>scrambled fingerprints (hashes) of up to 500 prompts already counted, so the same prompt isn&rsquo;t counted twice. They are never sent and are gone when you close your browser.</li>
+                </ul>
+                <p>Uninstalling the extension deletes everything it stored in your browser.</p>
                 <p>
                     <strong>Permissions.</strong> The extension asks for <code>tabs</code> (to name the site you are on),
                     <code>storage</code> (to save your history and settings) and <code>alarms</code> (to save that history once a
-                    minute). It also needs access to the pages you visit for the page measurements above, and to our cloud service
+                    minute, and to retry counts that couldn&rsquo;t be sent). It also needs access to the pages you visit for the floating button and the page measurements above, and to our cloud service
                     for the counts you choose to share.
                 </p>
                 <p>
@@ -128,7 +170,7 @@
                     including the Limited Use requirements.
                 </p>
 
-                <h3 id="extension-10-1">Versions before 10.2.0</h3>
+                <h3 id="extension-10-1">Versions before 10.3.0</h3>
                 <p><strong>What stays on your device</strong></p>
                 <p>
                     To estimate energy use, a content script runs on web pages you visit (all http and https pages
@@ -169,7 +211,7 @@
                 <p>
                     In these versions, the usage upload is switched on by default when you first open the extension, and
                     the extension does not offer a setting to turn it off. You can stop it by not using the
-                    Prompt Optimizer, by updating to version 10.2.0 or later once Chrome offers it, or by uninstalling the extension.
+                    Prompt Optimizer, by updating to version 10.3.0 or later once Chrome offers it, or by uninstalling the extension.
                 </p>
 
                 <h2 id="desktop">Desktop app (Mac and Windows)</h2>

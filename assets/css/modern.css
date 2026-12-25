@@ -2080,3 +2080,11 @@ ul, ol {
         padding-left: var(--space-10);
     }
 }
+
+/* Policy pages: the reset removes list bullets and paragraph gaps, so long text runs together. */
+.legal-content p,
+.legal-content ul { margin: 0 0 1rem; }
+.legal-content ul { list-style: disc; padding-left: 1.4rem; }
+.legal-content li { margin-bottom: 0.35rem; }
+.legal-content h2 { margin: 2.5rem 0 0.75rem; }
+.legal-content h3 { margin: 1.75rem 0 0.5rem; }
