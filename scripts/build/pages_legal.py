@@ -54,7 +54,7 @@ PRIVACY = '''
                 <p>We do not sell your personal information. We use these services to operate the website:</p>
                 <ul>
                     <li><strong>Formspree</strong> receives enrollment inquiries and forwards them to our email inbox.</li>
-                    <li><strong>Google</strong> provides Google Forms (some sign-up and contact forms) and Google Fonts (the website loads its typeface from Google, which means Google receives your IP address and browser details). The EcoPrompt page also loads EcoPrompt&rsquo;s combined savings totals from our service on Google Cloud.</li>
+                    <li><strong>Google</strong> provides Google Forms (some sign-up and contact forms) and Google Fonts (the website loads its typeface from Google, which means Google receives your IP address and browser details). The EcoPrompt pages also load EcoPrompt&rsquo;s combined savings numbers from our service on Google Cloud.</li>
                     <li>Our <strong>hosting provider</strong> serves the website.</li>
                 </ul>
                 <p>We may also disclose information when required by law.</p>
