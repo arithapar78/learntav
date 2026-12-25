@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="What EcoPrompt has saved so far, day by day and month by month: tokens trimmed from AI prompts, with estimates of the electricity and water saved.">
+    <title>EcoPrompt Analytics - LearnTAV</title>
+    <link rel="canonical" href="https://learntav.com/ai-tools/power-tracker/analytics/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://learntav.com/ai-tools/power-tracker/analytics/">
+    <meta property="og:title" content="EcoPrompt Analytics - LearnTAV">
+    <meta property="og:description" content="What EcoPrompt has saved so far, day by day and month by month: tokens trimmed from AI prompts, with estimates of the electricity and water saved.">
+    <meta property="og:image" content="https://learntav.com/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../../../assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="../../../assets/images/favicon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <!-- Shared layout: resolves theme pre-paint, renders header/footer -->
+    <script src="../../../assets/js/layout.js"></script>
+
+    <link rel="stylesheet" href="../../../assets/css/modern.css">
+    <link rel="stylesheet" href="../../../assets/css/ecoprompt-analytics.css">
+</head>
+<body>
+    <!-- Header + mobile menu injected by assets/js/layout.js -->
+    <div id="site-header"></div>
+    <script>LearnTAVLayout.mount();</script>
+
+    <!-- Filled in by assets/js/ecoprompt-analytics.js. The public version of admin-dashboard/
+         in the ecoprompt repo. -->
+    <main id="main" class="eco-dash">
+        <div class="ea-wrap">
+            <div class="ea-title-row">
+                <div>
+                    <h1>What we saved</h1>
+                    <p class="ea-lede">Anonymous counts from the Chrome extension and the desktop app, added together. Never prompt text.</p>
+                </div>
+                <p><a href="../index.html">Back to EcoPrompt</a></p>
+            </div>
+
+            <noscript><p class="ea-error-banner">This page needs JavaScript to load the numbers.</p></noscript>
+            <p id="errorBanner" class="ea-error-banner ea-hidden" role="alert">The numbers couldn&rsquo;t be loaded. Please try again in a minute.</p>
+
+            <section class="ea-hero" aria-label="Tokens saved">
+                <div class="ea-hero-main">
+                    <span class="ea-label">Tokens saved (estimate)</span>
+                    <span class="ea-hero-value" id="val-tokensSaved">&mdash;</span>
+                    <span class="ea-hero-sub" id="sub-headline">Loading&hellip;</span>
+                    <div class="ea-hero-trim ea-hidden" id="heroDetail">
+                        <div class="ea-trim" id="heroTrim"></div>
+                        <div class="ea-trim-legend">
+                            <span><b id="val-optimizedTokens"></b> tokens kept</span>
+                            <span><b id="val-cutTokens"></b> cut</span>
+                        </div>
+                        <p class="ea-hero-sub">From <b id="val-originalTokens"></b> tokens people originally wrote</p>
+                    </div>
+                </div>
+                <figure class="ea-hero-plant">
+                    <svg id="plant" viewBox="0 0 320 300" aria-hidden="true" focusable="false"></svg>
+                    <figcaption id="plantCaption"></figcaption>
+                </figure>
+            </section>
+
+            <section class="ea-tiles" aria-label="All-time numbers">
+                <div class="ea-card ea-tile"><span class="ea-label">Prompts optimized</span><span class="ea-value" id="val-prompts">&mdash;</span></div>
+                <div class="ea-card ea-tile"><span class="ea-label">Saved per prompt</span><span class="ea-value" id="val-perPrompt">&mdash;</span><span class="ea-note">tokens, on average</span></div>
+                <div class="ea-card ea-tile"><span class="ea-label">Average reduction</span><span class="ea-value" id="val-reduction">&mdash;</span></div>
+                <div class="ea-card ea-tile"><span class="ea-label">Energy saved (est.)</span><span class="ea-value" id="val-energy">&mdash;</span><span class="ea-note" id="sub-energy"></span></div>
+                <div class="ea-card ea-tile"><span class="ea-label">Water saved (est.)</span><span class="ea-value" id="val-water">&mdash;</span><span class="ea-note" id="sub-water"></span></div>
+            </section>
+
+            <section class="ea-card ea-hidden" id="dailyCard">
+                <div class="ea-card-head"><h2>Day by day</h2><span class="ea-note">Tokens saved, last 31 days</span></div>
+                <div id="chartDailyTrend"></div>
+            </section>
+
+            <section class="ea-three">
+                <div class="ea-card">
+                    <div class="ea-card-head"><h2>Month by month</h2><span class="ea-note">Tokens saved, last 12 months</span></div>
+                    <div id="chartMonthlyTrend"></div>
+                </div>
+                <div class="ea-card">
+                    <div class="ea-card-head"><h2>Where it happens</h2><span class="ea-note">Only where 3 people or more saved tokens</span></div>
+                    <div id="chartPlatform"></div>
+                    <h3>Insert or Optimize</h3>
+                    <div id="chartAction"></div>
+                </div>
+            </section>
+
+            <footer class="ea-note">
+                <p>To protect people&rsquo;s privacy, a day, month, app or button is shown only when at least 3 people saved tokens with it. That is why some spots are empty and the charts can add up to less than the total.</p>
+                <p>Every token, energy and water figure is an estimate, not a measurement. Some older counts used a rougher method that may read high. Days use UTC time, and new counts can take an hour or two to appear.</p>
+                <p><a href="../privacy.html#public-totals">How this works and what we collect</a></p>
+            </footer>
+            <div id="tip" class="ea-tip ea-hidden" aria-hidden="true"></div>
+        </div>
+    </main>
+
+    <!-- Footer injected by assets/js/layout.js -->
+    <div id="site-footer">
+        <noscript>
+            <p>
+                <a href="../../../contact/index.html">Contact</a> &middot;
+                <a href="../../../legal/privacy/index.html">Privacy</a> &middot;
+                <a href="https://www.instagram.com/learntav_llc/" rel="noopener noreferrer">Instagram (@learntav_llc)</a> &middot;
+                <a href="https://www.facebook.com/profile.php?id=61593091894765" rel="noopener noreferrer">Facebook (LearnTAV)</a> &middot;
+                <a href="https://www.youtube.com/channel/UC9ksUX7uSH0yPYjETWThdGA" rel="noopener noreferrer">YouTube (learntavOFFICIAL)</a>
+            </p>
+        </noscript>
+    </div>
+    <script>LearnTAVLayout.mount();</script>
+
+
+    <script src="../../../assets/js/ecoprompt-stats.js"></script>
+    <script src="../../../assets/js/ecoprompt-analytics.js"></script>
+    <script src="../../../assets/js/modern.js"></script>
+</body>
+</html>

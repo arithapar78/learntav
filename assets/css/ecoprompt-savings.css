@@ -35,6 +35,7 @@
 .eco-savings .leaf { fill: var(--eco-ink-2); fill-opacity: .13; }
 .eco-savings .leaf.lit { fill: url(#ecoLeafFill); fill-opacity: 1; }
 
+.eco-savings-more { margin: var(--space-5) 0 0; text-align: center; }
 .eco-savings-note { max-width: 760px; margin: var(--space-4) auto 0; text-align: center; font-size: var(--font-size-sm); color: var(--text-secondary); }
 
 @media (max-width: 800px) {
