@@ -7,7 +7,8 @@
 window.EcoStats = (function () {
     'use strict';
 
-    var ENDPOINT = 'https://us-east1-ecoprompt-analytics.cloudfunctions.net/getPublicTotals';
+    // Browsers keep an answer for an hour. Raise v when the function's answer gets new fields.
+    var ENDPOINT = 'https://us-east1-ecoprompt-analytics.cloudfunctions.net/getPublicTotals?v=2';
     var TIMEOUT_MS = 10000;     // the function can need a few seconds to wake up
     var LED_BULB_W = 6;         // same bulb as the extension and desktop app
     var ML_PER_CUP = 237;       // US cup
