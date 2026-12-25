@@ -43,8 +43,8 @@
       "type": "icon",
       "src": "assets/images/ecoprompt-icon.png",
       "alt": "EcoPrompt icon",
-      "width": 256,
-      "height": 256,
+      "width": 128,
+      "height": 128,
       "chips": [
         "Dashboard",
         "Prompt Optimizer",
