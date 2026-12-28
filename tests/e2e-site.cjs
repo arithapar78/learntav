@@ -79,7 +79,7 @@ async function fill(p){
 
   console.log('7. analytics stays disabled');
   c=await b.newContext(); p=await c.newPage(); const gt=[]; p.on('request',r=>{ if(/googletagmanager|google-analytics|doubleclick/.test(r.url())) gt.push(r.url()); });
-  for (const u of ['/','/education/vibe-coding-101/','/products/trophy-case/','/enroll/','/ai-tools/power-tracker/']) { await p.goto(BASE+u); await p.waitForTimeout(400); }
+  for (const u of ['/','/education/vibe-coding-101/','/products/kleos/','/enroll/','/ai-tools/power-tracker/']) { await p.goto(BASE+u); await p.waitForTimeout(400); }
   ok(gt.length===0,'no Google analytics/tag requests on key pages');
   ok(!(await p.locator('#consentBanner').count()) && await p.evaluate(()=>typeof window.gtag==='undefined' && typeof window.dataLayer==='undefined'),'no gtag, dataLayer or consent banner');
   ok((await c.cookies()).length===0,'no cookies set'); await c.close();

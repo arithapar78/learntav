@@ -147,7 +147,7 @@
         { label: 'Build', href: 'consulting/index.html', match: /^consulting\// },
         { label: 'Products', href: 'products/index.html', match: /^(products|ai-tools|power-tracker-school)\//,
           children: [
-              { label: 'Trophy Case', desc: 'Achievement tracker and AI coach', href: 'products/trophy-case/index.html' },
+              { label: 'Kleos', desc: 'Achievement tracker, AI coach and STEAM Buddies', href: 'products/kleos/index.html' },
               { label: 'EcoPrompt', desc: 'Chrome extension, Mac and Windows app', href: 'ai-tools/power-tracker/index.html' }
           ] },
         { label: 'About', href: 'about/index.html', match: /^about\// },
@@ -278,7 +278,7 @@
         {
             title: 'Products & Build',
             links: [
-                { label: 'Trophy Case', href: 'products/trophy-case/index.html' },
+                { label: 'Kleos', href: 'products/kleos/index.html' },
                 { label: 'EcoPrompt', href: 'ai-tools/power-tracker/index.html' },
                 { label: 'Custom Builds', href: 'consulting/app-builds/index.html' },
                 { label: 'Free Resources', href: 'resources/index.html' }

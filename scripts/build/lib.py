@@ -141,11 +141,12 @@ def product_card(p, up):
     sec_attrs = ' target="_blank" rel="noopener noreferrer"' if ext else ''
     extra = p.get('extraCta')
     extra_btn = f'\n                            <a class="btn btn-outline" href="{up}{extra["url"]}">{extra["label"]}</a>' if extra else ''
+    meaning = f'\n                        <p class="name-meaning">{p["meaning"]}</p>' if p.get('meaning') else ''
     return f'''<article class="pcard reveal" id="product-{p['slug']}">
                     {visual}
                     <div class="pcard-body">
                         <span class="pill pill-brand pcard-badge">{p['badge']}</span>
-                        <h3 class="h3">{p['name']}</h3>
+                        <h3 class="h3">{p['name']}</h3>{meaning}
                         <p class="pcard-tagline">{p['tagline']}</p>
                         <p>{p['description']}</p>
                         <p class="small muted">{p['meta']}</p>

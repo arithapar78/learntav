@@ -67,7 +67,8 @@
     <script src="../../assets/js/ecoprompt-savings.js"></script>
 
     <!-- Chrome extension or desktop app, side by side. The extension facts describe the version in
-         the Chrome Web Store (10.1.2); update them when the store has a newer one. -->
+         the Chrome Web Store (10.3.0). The download further down is 10.3.2, with the newer prompt optimizer.
+         Once the store has 10.3.2, remove the #newest block. -->
     <section class="eco-choose" id="compare">
         <div class="container">
             <div class="section-header">
@@ -82,12 +83,12 @@
                         <p>Best if you mostly use AI in your browser.</p>
                     </header>
                     <ul class="eco-perks">
-                        <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>Shorten a prompt</strong> from the EcoPrompt button in your toolbar.</span></li>
+                        <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>Shorten a prompt</strong> from your toolbar, or with a button next to the box you are typing in.</span></li>
                         <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>See energy by website,</strong> including AI sites like ChatGPT and Claude.</span></li>
                         <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>Look back</strong> at your estimates in simple charts.</span></li>
                         <li><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span><strong>Quick to add.</strong> It lives in Chrome, so there is no separate app to install.</span></li>
                     </ul>
-                    <p class="eco-know"><strong>Good to know:</strong> each time you optimize, the current version (10.1.2) sends anonymous counts, never your text. It has no off switch yet.</p>
+                    <p class="eco-know"><strong>Good to know:</strong> it asks before it measures your pages, and sends anonymous counts only if you say yes. Never your text.</p>
                     <div class="eco-side-cta">
                         <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ecoprompt/plmljdpofjiehkgfchbadaidahedooid" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
                         <a class="text-link" href="#extension">How to set it up</a>
@@ -314,7 +315,26 @@
         </div>
     </section>
 
-    <!-- Privacy (checked against extension 10.1.2 and desktop 0.4.1) -->
+    <!-- Newest build, ahead of the Chrome Web Store -->
+    <section class="programs" id="newest">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Version 10.3.2</span>
+                <h2 class="section-title">Get the newest prompt optimizer first</h2>
+                <p class="section-description">10.3.2 cuts more small words, swaps long phrases for short ones, and fixes common spelling mistakes. It isn&rsquo;t in the Chrome Web Store yet, so you add it by hand. Prefer the easy way? Use the store version, and Chrome will update it once the new one is approved.</p>
+                <p style="margin-top: var(--space-6)"><a class="btn btn-primary btn-lg" href="../../downloads/ecoprompt-extension-10.3.2.zip" download>Download EcoPrompt 10.3.2 (.zip)</a></p>
+            </div>
+            <ol style="list-style: decimal; max-width: 640px; margin: 0 auto; line-height: 1.8; padding-left: var(--space-6)">
+                <li>Unzip the file and keep the <code>extension</code> folder somewhere it can stay.</li>
+                <li>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>, top right.</li>
+                <li>Click <strong>Load unpacked</strong> and pick the <code>extension</code> folder.</li>
+                <li>If you also have the store version, switch that one off so you don&rsquo;t see two buttons.</li>
+            </ol>
+            <p class="dl-note">A version added by hand does not update itself. SHA-256: <code style="word-break: break-all">acad8a6f4d403491447c6c9ba40875407858b7e5b5ea19cdcae94d63281fb6f7</code></p>
+        </div>
+    </section>
+
+    <!-- Privacy (checked against extension 10.3.0, 10.3.2 and desktop 0.4.1) -->
     <section class="programs" id="privacy">
         <div class="container">
             <div class="section-header">
@@ -325,7 +345,7 @@
             <div class="dl-steps">
                 <div>
                     <h3>Chrome extension</h3>
-                    <p>In version 10.1.2, the one in the Chrome Web Store, counts are sent each time you use the optimizer. There is no setting to turn that off. Uninstalling the extension stops it.</p>
+                    <p>Counts are off until you say yes. Then they are sent when you optimize in EcoPrompt, or insert a prompt from the button in a web page. You can turn this off at any time in Settings. Versions before 10.3.0 sent them without asking, so let Chrome update if yours is older.</p>
                     <p>Your energy history and the names of the sites in it are stored in your browser and are not sent.</p>
                 </div>
                 <div>

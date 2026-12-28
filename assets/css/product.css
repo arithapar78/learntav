@@ -395,8 +395,15 @@ fieldset { border: 0; min-inline-size: 0; }
 .phone-cap { margin-top: var(--space-3); text-align: center; font-size: var(--ui-sm-size); color: var(--text-muted); }
 
 /* ========================================
-   Trophy Case product page
+   Kleos product page
    ======================================== */
+.name-meaning { font-size: var(--ui-sm-size); font-style: italic; color: var(--text-muted); margin-top: calc(-1 * var(--space-2)); }
+.name-meaning-lg { font-size: var(--body-lg-size); max-width: 46ch; margin: var(--space-2) 0 var(--space-5); color: var(--text-secondary); }
+.kleos-line { font-size: var(--body-lg-size); font-weight: 700; color: var(--text-primary); }
+.buddy-split { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: var(--space-10); align-items: center; margin-top: var(--space-10); }
+.facts.facts-one { grid-template-columns: 1fr; }
+.pcard-visual.pcard-visual-phone { align-items: flex-start; }
+.facts li strong .plan-price { float: right; color: var(--text-accent); }
 .hero-phone { display: flex; flex-direction: column; align-items: center; }
 .feature-tile { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: var(--space-6); align-items: center; padding: var(--space-8); }
 .feature-tile .phone { width: 190px; border-radius: 28px; padding: 7px; }
@@ -437,6 +444,9 @@ fieldset { border: 0; min-inline-size: 0; }
    ======================================== */
 @media (max-width: 1024px) {
     .get-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+    .buddy-split { grid-template-columns: 1fr; justify-items: center; }
 }
 @media (max-width: 860px) {
     .pcard-grid, .facts { grid-template-columns: 1fr; }

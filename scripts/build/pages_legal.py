@@ -33,7 +33,7 @@ def page(path, title, desc, h1, sub, body, updated=UPDATED):
 
 
 PRIVACY = '''
-                <p>This policy explains what LearnTAV collects through this website and what we do with it. It covers learntav.com only. Our products have their own policies: see the <a href="https://trophy-case-trophy-case.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer">Trophy Case privacy policy</a> and the <a href="../../ai-tools/power-tracker/privacy.html">EcoPrompt privacy policy</a>.</p>
+                <p>This policy explains what LearnTAV collects through this website and what we do with it. It covers learntav.com only. Our products have their own policies: see the <a href="https://trophy-case-trophy-case.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer">Kleos privacy policy</a> and the <a href="../../ai-tools/power-tracker/privacy.html">EcoPrompt privacy policy</a>.</p>
 
                 <h2>1. What we collect</h2>
                 <h3>Enrollment inquiries</h3>
@@ -87,7 +87,7 @@ COOKIES = '''
                 <p>It stores one item in your browser&rsquo;s local storage, named <code>theme</code>, to remember whether you chose light or dark display. It never leaves your device, and you can clear it in your browser settings.</p>
 
                 <h2>Third-party services</h2>
-                <p>The website loads its typeface from Google Fonts. Some pages link to services run by others, such as Google Forms, Formspree, the Chrome Web Store, Trophy Case, YouTube, Instagram and Facebook. When you visit those, they may set their own cookies under their own policies.</p>
+                <p>The website loads its typeface from Google Fonts. Some pages link to services run by others, such as Google Forms, Formspree, the Chrome Web Store, Kleos, YouTube, Instagram and Facebook. When you visit those, they may set their own cookies under their own policies.</p>
 
                 <h2>Changes</h2>
                 <p>If we add analytics or any other cookie in the future, we will update this page first.</p>
@@ -103,7 +103,7 @@ TERMS = '''
                 <ul>
                     <li><strong>Education:</strong> live courses such as Vibe Coding 101</li>
                     <li><strong>Custom builds and consulting:</strong> scoped and quoted individually</li>
-                    <li><strong>Products:</strong> Trophy Case and EcoPrompt, which have their own privacy policies and are provided as-is</li>
+                    <li><strong>Products:</strong> Kleos and EcoPrompt, which have their own privacy policies and are provided as-is</li>
                     <li><strong>Free content:</strong> guides, articles and resources</li>
                 </ul>
 

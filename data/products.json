@@ -1,26 +1,27 @@
 [
   {
-    "slug": "trophy-case",
-    "name": "Trophy Case",
+    "slug": "kleos",
+    "name": "Kleos",
     "badge": "Live Product",
-    "tagline": "Your achievements deserve more than a drawer.",
-    "description": "Capture accomplishments, track your progress, and get AI-powered guidance toward your next big goal.",
-    "detailPath": "products/trophy-case/",
-    "primaryCta": "Explore Trophy Case",
+    "tagline": "Every win, saved.",
+    "description": "Save achievements as they happen, get AI guidance toward your next goal, and meet a STEAM Buddy: an older student who likes what you like.",
+    "detailPath": "products/kleos/",
+    "primaryCta": "Explore Kleos",
     "secondaryCta": {
       "label": "Get the App",
-      "url": "products/trophy-case/#get",
+      "url": "products/kleos/#get",
       "external": false
     },
     "visual": {
       "type": "phone",
-      "src": "assets/images/trophy-case/timeline.jpg",
-      "alt": "Screenshot of the Trophy Case timeline showing three saved achievements",
-      "width": 684,
-      "height": 900,
+      "src": "assets/images/kleos/achievements.webp",
+      "alt": "Screenshot of the Kleos achievements timeline with sample achievements",
+      "width": 780,
+      "height": 1560,
       "note": "Real screenshot of the live app. Sample entries added for illustration."
     },
-    "meta": "Installable web app (PWA) for phones. Not an App Store app."
+    "meta": "Installable web app (PWA) for phones. Not an App Store app.",
+    "meaning": "Greek for the glory you earn by what you do. Say it KLEH-os. Formerly Trophy Case."
   },
   {
     "slug": "ecoprompt",

@@ -47,6 +47,8 @@ for (const f of htmlFiles) {
   // prices (skip blog article stats)
   if (!rel.startsWith('resources/blog/')) {
     for (const m of html.matchAll(priceRe)) {
+      // Kleos: the planned STEAM Buddies prices.
+      if (rel === path.join('products', 'kleos', 'index.html') && [20, 50].includes(Number(m[1]))) continue;
       if (!allowed.has(Number(m[1]))) err(f, `unexpected price $${m[1]}`);
     }
   }
@@ -64,8 +66,8 @@ for (const f of htmlFiles) {
     if (m[1] !== 'https://chromewebstore.google.com/detail/ecoprompt/plmljdpofjiehkgfchbadaidahedooid') err(f, `unexpected store URL ${m[1]}`);
   }
   for (const m of html.matchAll(/href="(https:\/\/trophy-case[^"]*)"/g)) {
-    const ok = ['https://trophy-case-trophy-case.vercel.app', 'https://trophy-case-trophy-case.vercel.app/privacy.html'];
-    if (!ok.includes(m[1])) err(f, `unexpected Trophy Case URL ${m[1]}`);
+    const ok = ['https://trophy-case-trophy-case.vercel.app', 'https://trophy-case-trophy-case.vercel.app/privacy.html', 'https://trophy-case-trophy-case.vercel.app/terms.html'];
+    if (!ok.includes(m[1])) err(f, `unexpected Kleos URL ${m[1]}`);
   }
 
   // data-cfg static fallbacks must match config
