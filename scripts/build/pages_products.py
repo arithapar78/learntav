@@ -73,7 +73,7 @@ def buddies_section(up):
     return f'''
     <section class="section section-sunken" id="steam-buddies" aria-labelledby="buddy-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">New &middot; Opening soon</p><h2 class="h2" id="buddy-title">Meet your STEAM Buddy.</h2><p class="section-description">A STEAM Buddy is an older student who likes what you like: science, tech, engineering, art or math. They were where you are a few years ago, and can tell you what they would do next.</p></div>
+            <div class="section-head reveal"><p class="eyebrow">New &middot; Now open</p><h2 class="h2" id="buddy-title">Meet your STEAM Buddy.</h2><p class="section-description">A STEAM Buddy is an older student who likes what you like: science, tech, engineering, art or math. They were where you are a few years ago, and can tell you what they would do next.</p></div>
             <ol class="steps">{steps}</ol>
             <div class="buddy-split">
                 <figure class="hero-phone reveal">
