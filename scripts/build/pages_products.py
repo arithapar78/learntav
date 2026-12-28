@@ -87,7 +87,7 @@ def buddies_section(up):
                     <h3 class="h3">How we keep it safe</h3>
                     <ul class="tick-list">{safety}</ul>
                     <h3 class="h3">Want to be one?</h3>
-                    <p>High school students from grade 9 and college students can apply in the app once it opens: Buddies tab, then &ldquo;Enroll as a STEAM Buddy.&rdquo;</p>
+                    <p>High school students from grade 9 and college students can apply in the app now: Buddies tab, then &ldquo;Enroll as a STEAM Buddy.&rdquo;</p>
                 </div>
             </div>
         </div>
