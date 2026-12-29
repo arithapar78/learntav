@@ -43,6 +43,10 @@
 /* The savings panel already clears the fixed site header. */
 .eco-savings:not([hidden]) ~ .eco-choose { padding-top: var(--space-4); }
 .eco-logo { margin: 0 auto var(--space-3); }
+.eco-film { max-width: 960px; margin: 0 auto var(--space-12); }
+.eco-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #04140f; border-radius: 44px 6px 44px 6px; box-shadow: var(--shadow-card); }
+.eco-film figcaption { margin-top: var(--space-3); text-align: center; font-size: var(--font-size-sm); color: var(--text-secondary); }
+@media (max-width: 800px) { .eco-film video { border-radius: 24px 4px 24px 4px; } }
 .eco-vs { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-8); }
 .eco-side { display: grid; grid-row: 1 / span 4; grid-template-rows: subgrid; row-gap: var(--space-5, 1.25rem); padding: 32px; background: var(--surface-raised); border: 1px solid var(--border-card); border-radius: 40px 6px 40px 6px; box-shadow: var(--shadow-card); }
 .eco-side h2 { margin: 0; font-size: var(--font-size-2xl); color: var(--text-primary); }
