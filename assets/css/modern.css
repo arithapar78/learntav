@@ -147,6 +147,13 @@ ul, ol {
     gap: var(--space-2);
 }
 
+.logo-mark {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 8px;
+}
+
 .logo-text {
     font-size: var(--font-size-xl);
     font-weight: 700;
@@ -1002,7 +1009,9 @@ ul, ol {
 }
 
 .footer-logo {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     font-size: var(--font-size-xl);
     font-weight: 700;
     line-height: var(--line-height-snug);
@@ -2088,3 +2097,20 @@ ul, ol {
 .legal-content li { margin-bottom: 0.35rem; }
 .legal-content h2 { margin: 2.5rem 0 0.75rem; }
 .legal-content h3 { margin: 1.75rem 0 0.5rem; }
+
+/* Small phones: the header has room for the symbol only. The name stays
+   available to screen readers. */
+@media (max-width: 440px) {
+    .nav-logo .logo-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .nav-actions {
+        gap: var(--space-2);
+    }
+}

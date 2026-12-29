@@ -206,6 +206,7 @@
 '<header class="header" id="header">\n' +
 '    <nav class="nav" aria-label="Main">\n' +
 '        <a href="' + url('index.html') + '" class="nav-logo">\n' +
+'            <img class="logo-mark" src="' + url('assets/images/logo-mark.png') + '" alt="" width="36" height="36">\n' +
 '            <span class="logo-text">LearnTAV</span>\n' +
 '        </a>\n' +
 '\n' +
@@ -314,7 +315,7 @@
 '    <div class="container">\n' +
 '        <div class="footer-grid">\n' +
 '            <div class="footer-brand">\n' +
-'                <a href="' + url('index.html') + '" class="footer-logo">LearnTAV</a>\n' +
+'                <a href="' + url('index.html') + '" class="footer-logo"><img class="logo-mark" src="' + url('assets/images/logo-mark.png') + '" alt="" width="36" height="36">LearnTAV</a>\n' +
 '                <p class="footer-tagline">\n' +
 '                    Learn to build real things with AI. Practical, hands-on, and honest about what it takes.\n' +
 '                </p>\n' +

@@ -36,8 +36,8 @@ def head(title, desc, path, depth, ld=None, extra_head='', body_attrs=''):
     <meta name="twitter:title" content="{title}">
     <meta name="twitter:description" content="{desc}">
 
-    <link rel="icon" type="image/png" href="{up}assets/images/favicon.png">
-    <link rel="apple-touch-icon" href="{up}assets/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="{up}assets/images/favicon-32x32.png"><link rel="icon" type="image/png" sizes="192x192" href="{up}assets/images/icon-192.png">
+    <link rel="apple-touch-icon" href="{up}assets/images/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
