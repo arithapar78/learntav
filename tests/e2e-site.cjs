@@ -14,7 +14,7 @@ async function fill(p){
   console.log('0. shipped config'); { const c0=await b.newContext(); const p0=await c0.newPage(); await p0.goto(BASE+'/enroll/'); await p0.waitForTimeout(300); ok(await p0.evaluate(()=>LearnTAVConfig.enrollment.endpoint)==='https://formspree.io/f/xppdzpwn','endpoint is the Formspree form'); ok(!(await p0.locator('#endpointNotice').isVisible()),'no not-live notice when endpoint set'); ok((await p0.evaluate(()=>LearnTAVConfig.enrollment.fallbackFormUrl)).includes('1FAIpQLSfBJwP5hFVhluQdWbiBJy0xx3wj0n9r7iOTfJajNcQshGFYIA'),'fallback Google Form kept'); ok(await p0.evaluate(()=>LearnTAVConfig.enrollment.paymentEnabled)===false,'payments disabled'); await c0.close(); }
   console.log('1. no endpoint configured');
   let c=await b.newContext(); let p=await c.newPage();
-  await p.addInitScript(()=>{}); await p.route('**/assets/js/site-config.js', async r=>{ const res=await r.fetch(); r.fulfill({response:res,body:(await res.text()).replace(/endpoint: '[^']*'/,"endpoint: ''")}); }); await p.goto(BASE+'/enroll/?plan=private'); await p.waitForTimeout(300);
+  await p.addInitScript(()=>{}); await p.route('**/assets/js/site-config.js*', async r=>{ const res=await r.fetch(); r.fulfill({response:res,body:(await res.text()).replace(/endpoint: '[^']*'/,"endpoint: ''")}); }); await p.goto(BASE+'/enroll/?plan=private'); await p.waitForTimeout(300);
   ok(await p.locator('#endpointNotice').isVisible(),'not-live notice shown up front');
   ok((await p.getAttribute('#fallbackLink1','href')).includes('1FAIpQLSfBJwP5hFVhluQdWbiBJy0xx3wj0n9r7iOTfJajNcQshGFYIA'),'fallback link is the Google Form');
   ok(await p.locator('#sumTotal').innerText()==='$199' && await p.locator('#sumSize').innerText()==='One-on-one','private preselect: $199, one-on-one');
