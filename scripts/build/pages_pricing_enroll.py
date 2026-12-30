@@ -163,6 +163,6 @@ e += f'''
         </div>
     </section>
 '''
-e += foot(1, '\n    <script src="../assets/js/enroll.js" defer></script>')
+e += foot(1, '\n    <script src="../assets/js/enroll.js?v=20261229" defer></script>')
 write('enroll/index.html', e)
 print('ok')

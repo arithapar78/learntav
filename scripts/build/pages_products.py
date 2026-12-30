@@ -275,7 +275,7 @@ def kleos():
     </section>
 '''
     h = h.replace('{up}', up)
-    h += foot(2, '\n    <script src="../../assets/js/product-page.js" defer></script>')
+    h += foot(2, '\n    <script src="../../assets/js/product-page.js?v=20261229" defer></script>')
     write('products/kleos/index.html', h)
 
 

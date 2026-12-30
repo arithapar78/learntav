@@ -200,7 +200,7 @@ home += f'''
         </div>
     </section>
 '''
-home += foot(0, '\n    <script src="assets/js/builder.js"></script>')
+home += foot(0, '\n    <script src="assets/js/builder.js?v=20261229"></script>')
 write('index.html', home)
 
 # ======================= COURSE =======================

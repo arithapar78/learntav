@@ -23,4 +23,5 @@ Prices, group size, the Formspree endpoint and the fallback Google Form. After e
 No analytics, no payments on the site, no unverified testimonials or statistics. See `docs/AUDIT-NOTES.md`.
 
 ## Deploy
+CSS and JS links carry a version (`?v=20261229`). When you change a CSS or JS file, replace that number everywhere (HTML, `scripts/build/*.py`, the two `@import` lines in `modern.css`), or returning visitors get new pages with old styles.
 Static hosting from `main` (see CNAME). Commit and push only after review.
