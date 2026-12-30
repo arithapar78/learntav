@@ -21,7 +21,12 @@
    Nothing used for body copy is below 4.5:1.
    ======================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Caveat:wght@600;700&display=swap');
+/* Self-hosted fonts (SIL OFL, licences in assets/fonts/).
+   Gabarito was drawn for an online learning platform; Atkinson
+   Hyperlegible Next was drawn by the Braille Institute for easy reading. */
+@font-face { font-family: 'Gabarito'; src: url('../fonts/gabarito.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Atkinson Next'; src: url('../fonts/atkinson-next.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Atkinson Next'; src: url('../fonts/atkinson-next-italic.woff2') format('woff2'); font-weight: 200 800; font-style: italic; font-display: swap; }
 
 :root {
     color-scheme: light dark;
@@ -34,56 +39,52 @@
        background rather than as text. Theme switching happens through
        the semantic tokens further down.
 
-       TWO accent hues, total. Ink-blue carries the brand; warm clay is
-       reserved for calls to action and nothing else. The previous
-       palette cycled blue / purple / green / orange decoratively,
-       which is what made the site read as a bought template.
+       The palette comes from the LearnTAV logo: navy ground, bright blue,
+       aqua. Aqua marks the main action on navy; blue marks it on white.
        ---------------------------------------- */
 
-    /* Brand primary — hot tomato red. Bright and energetic, in the
-       warm cream-paper spirit of debateit.tech. #C62A1B is 5.6:1 with
-       white text, so it works as a fill and as text on cream. */
-    --brand-900: #7A1410;
-    --brand-800: #9E1D14;
-    --brand-700: #C62A1B;   /* the primary */
-    --brand-600: #E23B24;
-    --brand-500: #F25A3A;
-    --brand-300: #FF9C84;   /* dark-theme text/link tint */
-    --brand-200: #FFC9BA;
-    --brand-100: #FFE2D8;
-    --brand-50:  #FFF1EA;
+    /* Brand blues, sampled from the logo. --brand-900 is the logo's navy ground;
+       --brand-700 is the link and button blue (6.7:1 with white). */
+    --brand-900: #001146;
+    --brand-800: #00277A;
+    --brand-700: #0A4FD6;
+    --brand-600: #2A6BEE;
+    --brand-500: #4C86FA;
+    --brand-300: #9CC0FF;
+    --brand-200: #C3D9FF;
+    --brand-100: #DCE9FF;
+    --brand-50: #EDF4FF;
 
-    /* Brand accent — blazing orange into sunshine yellow. Used for CTAs
-       and highlights. --accent-700 carries white text (4.7:1); the
-       lighter steps are fills that carry dark text. */
-    --accent-800: #A8340A;
-    --accent-700: #CF4410;  /* CTA fill — white text */
-    --accent-600: #E8590C;
-    --accent-500: #FF7A1A;  /* pure orange */
-    --accent-400: #FFA41B;
-    --accent-300: #FFB347;  /* dark-theme text tint, CTA fill on dark */
-    --accent-200: #FFE08A;
-    --accent-100: #FFF0BF;
+    /* Brand aqua, from the logo's orbit and 'TAV'. Fills on navy only (navy text on
+       top). As text on white use --accent-700. */
+    --accent-800: #005A52;
+    --accent-700: #00756B;
+    --accent-600: #00A596;
+    --accent-500: #17CDB9;
+    --accent-400: #2BE3CE;
+    --accent-300: #5CEBDB;
+    --accent-200: #9BF3E8;
+    --accent-100: #DDF9F5;
 
-    /* Sunshine yellow — highlighter marks, badges, decorative rules. */
-    --sun-500: #FFC72C;
-    --sun-400: #FFD54A;
-    --sun-300: #FFE176;
-    --sun-100: #FFF6CC;
+    /* Kleos gold. Product colour and small highlights only. */
+    --sun-500: #E8AE3C;
+    --sun-400: #F0C265;
+    --sun-300: #F7D894;
+    --sun-100: #FDF3DC;
 
     /* Neutrals. A slightly blue-cast gray so it sits with the ink-blue
        rather than fighting it. */
-    --color-gray-50: #FFF9EE;
-    --color-gray-100: #FFF1D9;
-    --color-gray-200: #F6E3C4;
-    --color-gray-300: #E8D0A8;
-    --color-gray-400: #B99A7A;
-    --color-gray-500: #85685A;
-    --color-gray-600: #664A3E;
-    --color-gray-700: #4B3128;
-    --color-gray-800: #33201A;
-    --color-gray-900: #231510;
-    --color-gray-950: #120A07;
+    --color-gray-50: #F4F7FC;
+    --color-gray-100: #E8EEF8;
+    --color-gray-200: #D5DEEE;
+    --color-gray-300: #B7C4DC;
+    --color-gray-400: #8495B5;
+    --color-gray-500: #5F7196;
+    --color-gray-600: #475880;
+    --color-gray-700: #324268;
+    --color-gray-800: #1B2B54;
+    --color-gray-900: #0B1A42;
+    --color-gray-950: #050D2B;
 
     --color-white: #ffffff;
     --color-black: #000000;
@@ -111,16 +112,13 @@
     /* ----------------------------------------
        Brand surfaces
 
-       The stock template gradient (135deg, #667eea, #764ba2) is gone.
-       Hero and CTA bands now use a single-hue brand fill built from the
-       ramp above — a subtle depth shift within one hue rather than a
-       two-hue diagonal sweep, which is the thing that reads as a
-       purchased theme.
+       Flat navy, matching the logo tile, so the header, hero, CTA and
+       footer read as one surface. No gradients.
        ---------------------------------------- */
     --brand-fill: var(--brand-700);
-    --brand-fill-gradient: linear-gradient(135deg, #B8201A 0%, #D4380F 52%, #D9480F 100%);
-    --accent-fill: var(--accent-700);
-    --highlight-fill: var(--sun-300);   /* marker-pen highlight behind words */
+    --brand-fill-gradient: var(--brand-900);
+    --accent-fill: var(--brand-700);
+    --highlight-fill: var(--accent-200);
 
     /* ----------------------------------------
        Semantic tokens — light theme
@@ -131,47 +129,47 @@
        ---------------------------------------- */
 
     /* Surfaces: four elevation levels, not one flat colour. */
-    --surface-page: #FFF6E3;
-    --surface-raised: #FFFDF7;      /* cards sitting on the page */
-    --surface-sunken: var(--color-gray-50);   /* alternating bands */
-    --surface-overlay: #FFFDF7;     /* menus, popovers */
-    --surface-inverse: var(--brand-900);      /* dark bands in a light page */
-    --surface-brand-tint: var(--brand-50);    /* callouts, highlights */
+    --surface-page: #FFFFFF;
+    --surface-raised: #FFFFFF;
+    --surface-sunken: var(--brand-50);
+    --surface-overlay: #FFFFFF;
+    --surface-inverse: var(--brand-900);
+    --surface-brand-tint: var(--brand-100);
     --surface-accent-tint: var(--accent-100);
 
     /* Text. Ratios are vs --surface-page (#ffffff). */
-    --text-primary: #2B1710;        /* 15:1 */
-    --text-secondary: #5A3A2E;      /*  9:1 */
-    --text-muted: #6B4A3C;          /*  7:1 */
+    --text-primary: #001146;
+    --text-secondary: #2B3A63;
+    --text-muted: #4F5F87;
     --text-on-dark: #ffffff;        /* on --surface-inverse — 13.86:1 */
-    --text-on-dark-muted: #FFDCCB;  /* on --surface-inverse — 10:1 */
-    --text-link: var(--brand-700);  /*  8.38:1 */
-    --text-link-hover: var(--brand-800);      /* 10.80:1 */
+    --text-on-dark-muted: #C9D8F7;
+    --text-link: var(--brand-700);
+    --text-link-hover: var(--brand-800);
 
     /* Brand blue used as *text* (large figures, accent numerals). */
-    --text-accent: var(--brand-700);          /* 8.38:1 on page, 8.05:1 on sunken */
+    --text-accent: var(--brand-700);
 
     /* Warm accent used as text. Only for CTA-adjacent labels. */
-    --text-cta: var(--accent-700);            /* 4.86:1 on page */
+    --text-cta: var(--brand-700);
 
     /* Borders: three weights so cards stop reading as flat.
        --border-strong is used where a border is the only thing defining
        an interactive control, so it clears 3:1 against the page. */
     --border-subtle: var(--color-gray-100);
     --border-default: var(--color-gray-200);
-    --border-strong: #A27C5E;       /* 3.4:1 on cream */
-    --border-card: #F0D9B0;
+    --border-strong: #7385AB;
+    --border-card: var(--color-gray-200);
     --border-brand: var(--brand-200);
     --border-on-dark: rgba(255, 255, 255, 0.16);
 
     /* Focus ring */
     --focus-ring: var(--brand-700);
-    --focus-ring-halo: #FFF6E3;
+    --focus-ring-halo: #FFFFFF;
 
     /* Header backdrop (and its @supports fallback) */
-    --header-bg: rgba(255, 246, 227, 0.85);
-    --header-bg-solid: #FFF6E3;
-    --header-bg-scrolled: rgba(255, 246, 227, 0.96);
+    --header-bg: var(--brand-900);
+    --header-bg-solid: var(--brand-900);
+    --header-bg-scrolled: var(--brand-900);
 
     /* ----------------------------------------
        Typography — exactly three roles
@@ -182,29 +180,28 @@
        because those four are what make a role read as a role.
        ---------------------------------------- */
 
-    /* Inter, with metric-adjacent fallbacks to limit shift on swap. */
-    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-    --font-hand: 'Caveat', 'Comic Sans MS', cursive;
-    --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
-        'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    /* Gabarito for headings, Atkinson for everything else. */
+    --font-display: 'Gabarito', 'Trebuchet MS', system-ui, sans-serif;
+    --font-hand: var(--font-display);
+    --font-family: 'Atkinson Next', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
     /* --- Role 1: DISPLAY. Headings only. Tight, slightly negative
        tracking, heavier weight. Fluid between the mobile and desktop
        ends so there is no separate mobile scale to maintain. --- */
-    --display-1-size: clamp(2.25rem, 5vw, 3.5rem);
-    --display-2-size: clamp(1.875rem, 4vw, 2.75rem);
+    --display-1-size: clamp(2.625rem, 5.6vw, 4.5rem);
+    --display-2-size: clamp(2rem, 4vw, 3.125rem);
     --display-3-size: clamp(1.5rem, 3vw, 2rem);
-    --display-4-size: 1.375rem;
-    --display-weight: 800;
-    --display-line-height: 1.15;
-    --display-tracking: -0.015em;
+    --display-4-size: 1.5rem;
+    --display-weight: 700;
+    --display-line-height: 1.06;
+    --display-tracking: -0.02em;
 
     /* --- Role 2: BODY. Prose. Generous line-height, normal tracking. --- */
     --body-lg-size: 1.1875rem;      /* 19px — lead paragraphs */
-    --body-size: 1.0625rem;         /* 17px — default body copy */
+    --body-size: 1.0625rem;
     --body-sm-size: 0.9375rem;      /* 15px — the legibility floor */
     --body-weight: 400;
-    --body-line-height: 1.65;
+    --body-line-height: 1.6;
     --body-tracking: 0;
 
     /* --- Role 3: UI. Buttons, nav, labels, badges, table headers.
@@ -217,9 +214,9 @@
     --ui-tracking: 0;
 
     /* Eyebrow / section tag — a UI variant, uppercase and tracked out. */
-    --eyebrow-size: 0.8125rem;
+    --eyebrow-size: 1rem;
     --eyebrow-weight: 600;
-    --eyebrow-tracking: 0.06em;
+    --eyebrow-tracking: 0;
 
     /* Legacy size aliases. modern.css still references these by name;
        they map onto the three roles above so there is one scale, not
@@ -277,8 +274,8 @@
     --radius-sm: 0.25rem;
     --radius-md: 0.375rem;
     --radius-lg: 0.625rem;
-    --radius-xl: 1rem;
-    --radius-2xl: 1.375rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1.25rem;
     --radius-full: 9999px;
 
     /* ----------------------------------------
@@ -289,9 +286,9 @@
        Two layers each (tight contact shadow + soft ambient) so they
        read as lifted rather than glowing.
        ---------------------------------------- */
-    --shadow-raised: 0 1px 2px rgb(122 40 16 / 0.08), 0 4px 10px rgb(122 40 16 / 0.10);
-    --shadow-raised-hover: 0 4px 6px -2px rgb(122 40 16 / 0.05), 0 12px 16px -4px rgb(122 40 16 / 0.10);
-    --shadow-overlay: 0 12px 16px -4px rgb(122 40 16 / 0.08), 0 20px 32px -8px rgb(122 40 16 / 0.16);
+    --shadow-raised: none;
+    --shadow-raised-hover: 0 10px 24px -12px rgb(0 17 70 / 0.28);
+    --shadow-overlay: 0 24px 48px -16px rgb(0 17 70 / 0.35);
 
     /* Legacy shadow aliases, collapsed onto the two levels above. */
     --shadow-sm: var(--shadow-raised);
@@ -311,7 +308,7 @@
     /* ----------------------------------------
        Layout
        ---------------------------------------- */
-    --container-max: 1200px;
+    --container-max: 1240px;
     --container-padding: 1.5rem;
 }
 
@@ -325,42 +322,42 @@
 [data-theme="dark"] {
     color-scheme: dark;
 
-    --surface-page: #1E120D;
-    --surface-raised: #2B1A13;      /* cards lift off the page */
-    --surface-sunken: #24150F;      /* alternating bands */
-    --surface-overlay: #33201A;     /* menus, popovers */
-    --surface-inverse: #120A07;     /* deepest band (footer, CTA) */
-    --surface-brand-tint: #3A1712;
-    --surface-accent-tint: #3A2410;
+    --surface-page: #050D2B;
+    --surface-raised: #0E1B45;
+    --surface-sunken: #0A1538;
+    --surface-overlay: #14245A;
+    --surface-inverse: #001146;
+    --surface-brand-tint: #14285F;
+    --surface-accent-tint: #0B3A44;
 
-    --text-primary: #FFF1E0;
-    --text-secondary: #F2D6BE;
-    --text-muted: #D1AE94;
+    --text-primary: #F1F6FF;
+    --text-secondary: #C9D6F2;
+    --text-muted: #A3B3D8;
     --text-on-dark: #ffffff;
-    --text-on-dark-muted: #F2D6BE;
+    --text-on-dark-muted: #C9D8F7;
     --text-link: var(--brand-300);
-    --text-link-hover: #FFC9BA;
+    --text-link-hover: #C3D9FF;
     --text-accent: var(--brand-300);
     --text-cta: var(--accent-300);
 
-    /* Bright orange-gold CTA on the dark ground; the button takes dark text. */
-    --accent-fill: var(--accent-300);
-    --highlight-fill: #6B4A00;
+    /* Aqua CTA on the dark ground; the button takes navy text. */
+    --accent-fill: var(--accent-400);
+    --highlight-fill: #0B5A5C;
 
     --brand-fill: var(--brand-700);
-    --brand-fill-gradient: linear-gradient(135deg, #9E1D14 0%, #B8300F 55%, #C2410C 100%);
+    --brand-fill-gradient: #001146;
 
-    --border-subtle: #3A251C;
-    --border-default: #4D3226;
-    --border-strong: #8A6650;
-    --border-card: #4A2F23;
-    --border-brand: #7A2C20;
+    --border-subtle: #16244F;
+    --border-default: #22336A;
+    --border-strong: #6E83B8;
+    --border-card: #22336A;
+    --border-brand: #2C4A95;
     --border-on-dark: rgba(255, 255, 255, 0.14);
 
-    --focus-ring: var(--accent-300);
-    --focus-ring-halo: #1E120D;
+    --focus-ring: var(--accent-400);
+    --focus-ring-halo: #050D2B;
 
-    --header-bg: rgba(30, 18, 13, 0.88);
-    --header-bg-solid: #1E120D;
-    --header-bg-scrolled: rgba(30, 18, 13, 0.97);
+    --header-bg: var(--brand-900);
+    --header-bg-solid: var(--brand-900);
+    --header-bg-scrolled: var(--brand-900);
 }

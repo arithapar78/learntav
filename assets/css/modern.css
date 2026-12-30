@@ -55,14 +55,6 @@ body {
     max-width: var(--measure);
 }
 
-/* Centred blocks keep their centring when the measure kicks in. */
-.section-description,
-.hero-description,
-.page-description,
-.cta-description {
-    margin-left: auto;
-    margin-right: auto;
-}
 
 .legal-content p,
 .legal-content li,
@@ -111,24 +103,7 @@ ul, ol {
     right: 0;
     z-index: 1000;
     background: var(--header-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-default);
-    transition: var(--transition-normal);
-}
 
-/* Without backdrop-filter the translucent bar lets page content show
-   through behind the nav text. Fall back to a solid fill. */
-@supports not ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
-    .header,
-    .header.scrolled {
-        background: var(--header-bg-solid);
-    }
-}
-
-.header.scrolled {
-    background: var(--header-bg-scrolled);
-    box-shadow: var(--shadow-sm);
 }
 
 .nav {
@@ -147,18 +122,27 @@ ul, ol {
     gap: var(--space-2);
 }
 
-.logo-mark {
-    width: 36px;
-    height: 36px;
+.logo-symbol {
+    width: 52px;
+    height: auto;
     flex-shrink: 0;
-    border-radius: 8px;
+}
+
+/* The aqua half of the wordmark, as in the logo. */
+.logo-tav {
+    color: var(--accent-400);
+}
+
+.logo-text,
+.footer-logo {
+    font-family: var(--font-display);
 }
 
 .logo-text {
-    font-size: var(--font-size-xl);
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: var(--line-height-ui);
-    color: var(--text-primary);
+    color: #ffffff;
     letter-spacing: -0.02em;
 }
 
@@ -169,15 +153,15 @@ ul, ol {
 }
 
 .nav-link {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-base);
     font-weight: 500;
     line-height: var(--line-height-ui);
-    color: var(--text-secondary);
+    color: var(--text-on-dark-muted);
     transition: color var(--transition-fast);
 }
 
 .nav-link:hover {
-    color: var(--text-primary);
+    color: #ffffff;
 }
 
 .nav-actions {
@@ -203,7 +187,7 @@ ul, ol {
     /* 100% of the 24px content box left by the padding above. */
     width: 100%;
     height: 2px;
-    background: var(--text-primary);
+    background: #ffffff;
     border-radius: var(--radius-full);
     transition: var(--transition-fast);
 }
@@ -232,8 +216,8 @@ ul, ol {
        the visual box on dense rows. */
     min-height: 44px;
     padding: var(--space-2) var(--space-5);
-    font-size: var(--font-size-sm);
-    font-weight: 500;
+    font-size: var(--font-size-base);
+    font-weight: 600;
     line-height: var(--line-height-ui);
     border-radius: var(--radius-lg);
     transition: all var(--transition-fast);
@@ -248,8 +232,6 @@ ul, ol {
 
 .btn-primary:hover {
     background: var(--brand-800);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
 }
 
 .btn-primary:active {
@@ -257,9 +239,23 @@ ul, ol {
     box-shadow: none;
 }
 
+/* The one action colour on navy (header, hero, CTA band). */
+.btn-on-navy {
+    background: var(--accent-400);
+    color: var(--brand-900);
+}
+
+.btn-on-navy:hover {
+    background: var(--accent-200);
+}
+
+.btn-on-navy:active {
+    background: var(--accent-300);
+}
+
 .btn-outline {
     background: transparent;
-    color: var(--text-secondary);
+    color: var(--text-primary);
     border: 1px solid var(--border-strong);
 }
 
@@ -297,8 +293,6 @@ ul, ol {
 
 .btn-white:hover {
     background: var(--color-gray-100);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
 }
 
 .btn-white:active {
@@ -327,161 +321,63 @@ ul, ol {
 /* ========================================
    Hero Section
    ======================================== */
+/* Landing heroes on inner pages (custom builds, newsletter, schools). */
 .hero {
-    position: relative;
     padding: calc(72px + var(--space-20)) 0 var(--space-20);
-    min-height: 90vh;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-}
-
-.hero-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.hero-gradient {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 1400px;
-    height: 600px;
-    background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 122, 26, 0.28), transparent);
-}
-
-.hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(to right, var(--border-default) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--border-default) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: linear-gradient(to bottom, white, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, white, transparent);
-    opacity: 0.5;
+    background: var(--brand-900);
 }
 
 .hero-content {
-    position: relative;
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-4);
-    background: var(--surface-sunken);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-full);
-    font-size: var(--font-size-sm);
-    font-weight: 500;
-    color: var(--text-secondary);
-    margin-bottom: var(--space-6);
-    animation: fadeInUp 0.6s ease backwards;
-}
-
-.badge-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--color-success);
-    border-radius: var(--radius-full);
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
+    max-width: 860px;
 }
 
 .hero-title {
-    font-size: clamp(2.5rem, 6vw, var(--font-size-6xl));
+    font-size: var(--display-1-size);
     font-weight: 700;
     line-height: var(--line-height-tight);
-    color: var(--text-primary);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-display);
+    color: var(--text-on-dark);
     margin-bottom: var(--space-6);
-    animation: fadeInUp 0.6s ease 0.1s backwards;
 }
 
-/* Second line of the hero headline.
-
-   This used to be blue->purple gradient text clipped to the glyphs. Two
-   things were wrong with it: the two-hue sweep was the stock template
-   look the rebrand exists to remove, and background-clip:text with
-   text-fill-color:transparent renders the line COMPLETELY INVISIBLE the
-   moment the gradient variable fails to resolve — an @supports guard
-   cannot catch that, because the property is supported, the value is
-   just missing.
-
-   A solid brand colour cannot fail that way. It has to be theme-aware,
-   though: the ink-blue is 8.38:1 on white but only 2.25:1 on the dark
-   page, so this uses the same token the rest of the site uses for brand
-   text — --text-accent, which flips to --brand-300 in dark (9.12:1). */
 .hero-title-gradient {
     display: block;
-    color: var(--text-accent);
 }
 
 .hero-description {
-    font-size: var(--font-size-lg);
-    line-height: var(--line-height-prose);
-    color: var(--text-secondary);
-    max-width: 600px;
-    margin: 0 auto var(--space-8);
-    animation: fadeInUp 0.6s ease 0.2s backwards;
+    font-size: var(--font-size-xl);
+    line-height: 1.5;
+    color: var(--text-on-dark-muted);
+    margin-bottom: var(--space-8);
 }
 
 .hero-actions {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-4);
-    margin-bottom: var(--space-12);
-    animation: fadeInUp 0.6s ease 0.3s backwards;
+    flex-wrap: wrap;
+    gap: var(--space-3);
 }
 
-.hero-stats {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-10);
-    animation: fadeInUp 0.6s ease 0.4s backwards;
+.hero .btn-white {
+    background: var(--accent-400);
+    color: var(--brand-900);
 }
 
-.stat {
-    text-align: center;
+.hero .btn-white:hover {
+    background: var(--accent-200);
 }
 
-.stat-value {
-    display: block;
-    font-size: var(--font-size-3xl);
-    font-weight: 700;
-    color: var(--text-primary);
-    letter-spacing: -0.02em;
+.hero .btn-outline {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.45);
 }
 
-.stat-label {
-    font-size: var(--font-size-sm);
-    line-height: var(--line-height-ui);
-    color: var(--text-muted);
+.hero .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Three cards share one row instead of leaving a gap. */
+.services-grid:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
 /* ========================================
@@ -500,8 +396,6 @@ ul, ol {
     font-size: var(--font-size-eyebrow);
     font-weight: 600;
     color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-eyebrow);
     margin-bottom: var(--space-6);
 }
 
@@ -533,26 +427,21 @@ ul, ol {
    separation in size, weight, and colour so sections scan quickly.
    ======================================== */
 .section-header {
-    text-align: center;
+    max-width: 720px;
     margin-bottom: var(--space-12);
 }
 
 .section-tag {
-    display: inline-block;
-    padding: var(--space-1) var(--space-3);
-    background: var(--brand-700);
-    color: #ffffff;
+    display: block;
+    color: var(--text-accent);
     font-size: var(--font-size-eyebrow);
     font-weight: 600;
     line-height: var(--line-height-ui);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-eyebrow);
-    border-radius: var(--radius-full);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
 }
 
 .section-title {
-    font-size: clamp(1.875rem, 4vw, var(--font-size-4xl));
+    font-size: var(--display-2-size);
     font-weight: 700;
     line-height: var(--line-height-tight);
     color: var(--text-primary);
@@ -571,29 +460,27 @@ ul, ol {
    ======================================== */
 .page-header {
     padding: calc(72px + var(--space-16)) 0 var(--space-16);
-    background: var(--surface-sunken);
-    border-bottom: 1px solid var(--border-card);
+    background: var(--brand-900);
 }
 
 .page-header-content {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto;
+    max-width: 800px;
 }
 
 .page-title {
-    font-size: clamp(2rem, 5vw, var(--font-size-5xl));
+    font-size: var(--display-1-size);
     font-weight: 700;
     line-height: var(--line-height-tight);
-    color: var(--text-primary);
+    color: var(--text-on-dark);
     letter-spacing: -0.02em;
     margin-bottom: var(--space-4);
 }
 
 .page-description {
-    font-size: var(--font-size-lg);
-    line-height: var(--line-height-prose);
-    color: var(--text-secondary);
+    font-size: var(--font-size-xl);
+    line-height: 1.5;
+    margin-inline: 0;
+    color: var(--text-on-dark-muted);
 }
 
 /* Programs section (used on inner pages) */
@@ -603,7 +490,7 @@ ul, ol {
 
 /* Active nav link */
 .nav-link-active {
-    color: var(--text-primary);
+    color: #ffffff;
 }
 
 /* ========================================
@@ -688,7 +575,7 @@ ul, ol {
 .service-icon-purple,
 .service-icon-orange {
     background: var(--surface-brand-tint);
-    color: var(--brand-700);
+    color: var(--text-link);
 }
 
 /* On the inverted featured card the tint has to lift off a dark ground. */
@@ -706,8 +593,6 @@ ul, ol {
     font-size: var(--font-size-eyebrow);
     font-weight: 600;
     line-height: var(--line-height-ui);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-eyebrow);
     color: var(--text-muted);
     margin-bottom: var(--space-2);
 }
@@ -761,7 +646,7 @@ ul, ol {
     gap: var(--space-2);
     font-size: var(--font-size-sm);
     font-weight: 500;
-    color: var(--color-primary);
+    color: var(--text-link);
     transition: gap var(--transition-fast);
 }
 
@@ -792,20 +677,18 @@ ul, ol {
 }
 
 .feature {
-    text-align: center;
+    border-top: 2px solid var(--text-primary);
+    padding-top: var(--space-5);
 }
 
 .feature-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 56px;
-    height: 56px;
-    background: var(--surface-raised);
-    border: 1px solid var(--border-card);
-    border-radius: var(--radius-xl);
-    margin: 0 auto var(--space-4);
-    color: var(--color-primary);
+    width: 32px;
+    height: 32px;
+    margin: 0 0 var(--space-4);
+    color: var(--text-link);
 }
 
 .feature-title {
@@ -923,13 +806,11 @@ ul, ol {
 }
 
 .cta-content {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto;
+    max-width: 760px;
 }
 
 .cta-title {
-    font-size: clamp(1.5rem, 3vw, var(--font-size-3xl));
+    font-size: var(--display-2-size);
     font-weight: 700;
     line-height: var(--line-height-tight);
     color: var(--text-on-dark);
@@ -945,6 +826,9 @@ ul, ol {
 }
 
 .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
     margin-bottom: var(--space-6);
 }
 
@@ -967,7 +851,6 @@ ul, ol {
 .cta-social {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: var(--space-3);
     margin-top: var(--space-8);
 }
@@ -999,6 +882,7 @@ ul, ol {
 .footer {
     padding: var(--space-16) 0 var(--space-8);
     background: var(--surface-inverse);
+    border-top: 1px solid var(--border-on-dark);
 }
 
 .footer-grid {
@@ -1272,7 +1156,6 @@ ul, ol {
     }
 
     .hero {
-        min-height: auto;
         padding: calc(72px + var(--space-12)) 0 var(--space-12);
     }
 
@@ -1283,11 +1166,6 @@ ul, ol {
 
     .hero-actions .btn {
         width: 100%;
-    }
-
-    .hero-stats {
-        flex-direction: column;
-        gap: var(--space-6);
     }
 
     .services-grid {
@@ -1340,38 +1218,6 @@ ul, ol {
 }
 
 /* ========================================
-   Scroll Animations
-   ======================================== */
-/* Scoped to .js-enabled (set by layout.js in <head>). Without JS the
-   opacity:0 would never be reversed and most page content would be
-   permanently invisible. */
-.js-enabled .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.animate-on-scroll.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Staggered animations */
-.services-grid .service-card:nth-child(1) { transition-delay: 0s; }
-.services-grid .service-card:nth-child(2) { transition-delay: 0.1s; }
-.services-grid .service-card:nth-child(3) { transition-delay: 0.2s; }
-.services-grid .service-card:nth-child(4) { transition-delay: 0.3s; }
-
-.features-grid .feature:nth-child(1) { transition-delay: 0s; }
-.features-grid .feature:nth-child(2) { transition-delay: 0.1s; }
-.features-grid .feature:nth-child(3) { transition-delay: 0.2s; }
-.features-grid .feature:nth-child(4) { transition-delay: 0.3s; }
-
-.testimonials-grid .testimonial:nth-child(1) { transition-delay: 0s; }
-.testimonials-grid .testimonial:nth-child(2) { transition-delay: 0.1s; }
-.testimonials-grid .testimonial:nth-child(3) { transition-delay: 0.2s; }
-
-/* ========================================
    Theme Toggle
    ======================================== */
 .theme-toggle {
@@ -1380,18 +1226,17 @@ ul, ol {
     justify-content: center;
     width: 44px;
     height: 44px;
-    background: var(--surface-sunken);
-    border: 1px solid var(--border-default);
+    background: transparent;
+    border: 0;
     border-radius: var(--radius-lg);
     cursor: pointer;
     transition: all var(--transition-fast);
-    color: var(--text-secondary);
+    color: var(--text-on-dark-muted);
 }
 
 .theme-toggle:hover {
-    background: var(--border-subtle);
-    border-color: var(--border-strong);
-    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
 }
 
 .theme-toggle svg {
@@ -1457,23 +1302,12 @@ ul, ol {
 }
 
 /* Alternating bands read as sunken, not raised. */
-[data-theme="dark"] .features,
-[data-theme="dark"] .page-header {
+[data-theme="dark"] .features {
     background: var(--surface-sunken);
 }
 
-/* The blue fill stays saturated; only the hover tint changes. */
 [data-theme="dark"] .btn-primary:hover {
     background: var(--color-primary-light);
-}
-
-/* Decorative hero grid needs less presence on a dark ground. */
-[data-theme="dark"] .hero-grid {
-    opacity: 0.25;
-}
-
-[data-theme="dark"] .hero-gradient {
-    background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 122, 26, 0.22), transparent);
 }
 
 /* Toggle icon swap. */
@@ -1507,6 +1341,16 @@ ul, ol {
 /* ========================================
    Accessibility
    ======================================== */
+
+/* Focus on the permanently navy surfaces needs a light ring. */
+.header :focus-visible,
+.footer :focus-visible,
+.cta :focus-visible,
+.page-header :focus-visible,
+.hero-dark :focus-visible {
+    --focus-ring: var(--accent-400);
+    --focus-ring-halo: var(--brand-900);
+}
 
 /* Skip link: first focusable element on every page, visible on focus. */
 .skip-link {
@@ -1593,16 +1437,9 @@ ul, ol {
         scroll-behavior: auto !important;
     }
 
-    /* Content that animates in must start visible, not hidden. */
-    .js-enabled .animate-on-scroll,
     .hero-title,
     .hero-description,
     .hero-actions,
-    .hero-stats {
-        opacity: 1 !important;
-        transform: none !important;
-    }
-
     /* Drop the staggered reveal delays entirely. */
     .services-grid .service-card,
     .features-grid .feature,
@@ -1618,9 +1455,6 @@ ul, ol {
         transform: none;
     }
 
-    .badge-dot {
-        animation: none;
-    }
 }
 
 /* Contact page "Follow LearnTAV" cards: icon + platform + handle, so the
@@ -1663,7 +1497,7 @@ ul, ol {
 .social-links-cards .social-link svg {
     width: 32px;
     height: 32px;
-    color: var(--color-primary);
+    color: var(--text-link);
 }
 
 .social-links-cards .social-text {
@@ -2026,8 +1860,6 @@ ul, ol {
 .article-sources h2 {
     font-size: var(--font-size-sm);
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-eyebrow);
     color: var(--text-primary);
     margin: 0 0 var(--space-3);
 }
@@ -2098,19 +1930,10 @@ ul, ol {
 .legal-content h2 { margin: 2.5rem 0 0.75rem; }
 .legal-content h3 { margin: 1.75rem 0 0.5rem; }
 
-/* Small phones: the header has room for the symbol only. The name stays
-   available to screen readers. */
+/* Small phones: tighten the header so the wordmark still fits. */
 @media (max-width: 440px) {
-    .nav-logo .logo-text {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-    }
-
-    .nav-actions {
-        gap: var(--space-2);
-    }
+    .nav-actions { gap: 0; }
+    .logo-text { font-size: 1.25rem; }
+    .logo-symbol { width: 42px; }
+    .nav-actions .btn { padding-inline: var(--space-3); font-size: var(--ui-size); }
 }

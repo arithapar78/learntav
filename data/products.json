@@ -18,7 +18,13 @@
       "alt": "Screenshot of the Kleos achievements timeline with sample achievements",
       "width": 780,
       "height": 1560,
-      "note": "Real screenshot of the live app. Sample entries added for illustration."
+      "note": "Real screenshot of the live app. Sample entries added for illustration.",
+      "second": {
+        "src": "assets/images/kleos/match.webp",
+        "alt": "Screenshot of Kleos suggesting two STEAM Buddies, with sample profiles",
+        "width": 780,
+        "height": 1560
+      }
     },
     "meta": "Installable web app (PWA) for phones. Not an App Store app.",
     "meaning": "Greek for the glory you earn by what you do. Say it KLEH-os. Formerly Trophy Case."
@@ -41,16 +47,12 @@
       "url": "ai-tools/power-tracker/index.html"
     },
     "visual": {
-      "type": "icon",
-      "src": "assets/images/ecoprompt-icon.png",
-      "alt": "EcoPrompt icon",
-      "width": 128,
-      "height": 128,
-      "chips": [
-        "Dashboard",
-        "Prompt Optimizer",
-        "Energy history"
-      ]
+      "type": "window",
+      "src": "assets/images/ecoprompt/desktop-optimizer.webp",
+      "alt": "EcoPrompt Desktop shortening a sample prompt from 42 tokens to 23.",
+      "width": 2080,
+      "height": 1248,
+      "caption": "Sample prompt. Token, electricity and water figures are estimates."
     },
     "meta": "Chrome extension, plus a desktop app for Mac and Windows. Energy figures are estimates, not measurements."
   }

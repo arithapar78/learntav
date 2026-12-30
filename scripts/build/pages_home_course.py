@@ -10,9 +10,9 @@ SESS = [
 def curriculum(up_unused=None, detailed=False):
     out = []
     for i, (t, s) in enumerate(SESS, 1):
-        out.append(f'''<li class="session reveal">
+        out.append(f'''<li class="session">
                     <div class="session-n">Session<strong>{i}</strong></div>
-                    <div><h3 class="h3">{t}</h3><p>{s}</p><p class="meta">1 hour · live</p></div>
+                    <div><h3 class="h3">{t}</h3><p>{s}</p></div>
                 </li>''')
     return '\n                '.join(out)
 
@@ -29,28 +29,50 @@ FAQ_COMMON = [
 ]
 
 # ======================= HOME =======================
-studio = f'''<figure class="reveal">
-                <div class="studio" role="img" aria-label="Illustration of a conversation where a learner describes an app idea and an AI assistant helps build a simple plant-watering tracker.">
-                    <div class="studio-bar" aria-hidden="true"><span class="studio-dot"></span><span class="studio-dot"></span><span class="studio-dot"></span><span class="studio-title">My first app</span></div>
-                    <div class="studio-body" aria-hidden="true">
-                        <div class="studio-chat">
-                            <div class="bubble bubble-you"><span class="bubble-label">You</span>I want a simple app to track when I water my plants.</div>
-                            <div class="bubble bubble-ai"><span class="bubble-label">AI assistant</span>Let&rsquo;s start small: a plant list, a last-watered date, and a &ldquo;due today&rdquo; view. Want me to build that first?</div>
-                            <div class="bubble bubble-you"><span class="bubble-label">You</span>Yes, and mark overdue ones<span class="caret"></span></div>
-                        </div>
-                        <div class="studio-preview">
-                            <span class="mock-status">Preview</span>
-                            <div class="mock-app">
-                                <h4>My plants</h4>
-                                <div class="mock-row"><span class="mock-check done"></span>Basil · watered today</div>
-                                <div class="mock-row"><span class="mock-check"></span>Fern · due today</div>
-                                <div class="mock-row"><span class="mock-check"></span>Cactus · due in 6 days</div>
-                            </div>
-                        </div>
+def plant(name, line, attrs='', bug=False):
+    return (f'<label class="plant{" bug" if bug else ""}"><input type="checkbox" {attrs}>'
+            f'<span>{name}<small>{line}</small></span></label>')
+
+STEPS = [
+ ('Prompt', 'I want a simple app to track when I water my plants.',
+  'Let&rsquo;s start small: a plant list, a last-watered date and a &ldquo;due today&rdquo; view.',
+  '<div class="app app-sketch"><p class="app-title">My plants</p><p class="app-note">The plan, before any code</p>'
+  '<div class="app-list">' + ''.join(f'<div class="plant"><i></i><span>{t}</span></div>' for t in ('Plant name', 'Last watered', 'Due today?')) + '</div></div>'),
+ ('Set up', 'I&rsquo;ve installed the tools. Where does my app live?',
+  'In a folder on your computer. I made three files. You can open any of them.',
+  '<div class="app app-files"><p class="app-title">my-plants</p><p class="app-note">Your project folder</p>'
+  '<ul class="app-list"><li><b>index.html</b>What&rsquo;s on the page</li><li><b>style.css</b>How it looks</li><li><b>app.js</b>What it does</li></ul></div>'),
+ ('Build', 'Build it. Wait, why is the cactus due in minus 6 days?',
+  'Good catch. I subtracted the dates the wrong way round. Let&rsquo;s fix that next.',
+  '<div class="app" data-live><p class="app-title">My plants</p><p class="app-note" aria-live="polite">2 to water today</p><div class="app-list">'
+  + plant('Basil', 'Due today', 'data-today') + plant('Fern', 'Due today', 'data-today') + plant('Cactus', 'Due in -6 days', 'data-bug', True) + '</div></div>'),
+ ('Debug and deploy', 'Fix the dates, then help me put it online.',
+  'Fixed, and it&rsquo;s online. Try it: tick a plant when you&rsquo;ve watered it.',
+  '<div class="app" data-live><p class="app-title">My plants</p><p class="app-note" aria-live="polite">2 to water today</p><div class="app-list">'
+  + plant('Basil', 'Due today', 'data-today') + plant('Fern', 'Due today', 'data-today') + plant('Cactus', 'Due in 6 days') + '</div></div>'),
+]
+
+def builder():
+    last = len(STEPS)
+    tabs = ''.join(
+        f'<button type="button" role="tab" id="bt{n}" aria-controls="bp{n}" aria-selected="{"true" if n == last else "false"}" tabindex="{0 if n == last else -1}">'
+        f'<small>Session {n}</small>{t}</button>' for n, (t, *_) in enumerate(STEPS, 1))
+    panels = ''.join(f'''
+                        <div class="builder-panel" role="tabpanel" id="bp{n}" aria-labelledby="bt{n}"{"" if n == last else " hidden"}>
+                            <div class="builder-chat"><p class="say say-you"><b>You</b>{you}</p><p class="say say-ai"><b>AI assistant</b>{ai}</p></div>
+                            {app}
+                        </div>''' for n, (_, you, ai, app) in enumerate(STEPS, 1))
+    return f'''<div class="builder" id="builder">
+                <div class="builder-stage">
+                <svg class="builder-orbit" viewBox="0 0 700 560" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M452 26C590-6 694 38 690 150C686 262 600 390 470 470C566 372 632 258 628 168C624 78 556 34 452 26Z" fill="#2BE3CE"/><path d="M66 320C10 384-8 468 26 516C40 536 62 540 84 536C62 500 52 420 66 320Z" fill="#2BE3CE"/></svg>
+                <div class="builder-window">
+                    <div class="builder-steps" role="tablist" aria-label="How an idea becomes an app over four sessions">{tabs}</div>
+                    <div class="builder-panels">{panels}
                     </div>
                 </div>
-                <figcaption class="studio-caption">Illustration of the kind of conversation you&rsquo;ll practice. Not a real student project.</figcaption>
-            </figure>'''
+                </div>
+                <p class="builder-caption">An example we made up, to show how the sessions build on each other. Not a student project.</p>
+            </div>'''
 
 ld_home = '''{
       "@context": "https://schema.org",
@@ -71,198 +93,93 @@ home = head('LearnTAV | Learn to Build Real Things With AI',
             'Hands-on AI education for beginners. Vibe Coding 101 is four live one-hour sessions: $99 group or $199 private for the full course. No coding experience required.',
             '', 0, ld_home)
 home += f'''
-    <section class="hero-split" aria-labelledby="hero-title">
-        <div class="hero-bg"><div class="hero-gradient"></div><div class="hero-grid"></div></div>
-        <div class="container hero-split-grid">
+    <section class="home-hero" aria-labelledby="hero-title">
+        <div class="container home-hero-grid">
             <div>
-                <p class="eyebrow">Learning Takes a Village</p>
-                <h1 id="hero-title">Build Something <em>Real</em> With AI.</h1>
-                <p class="lead">Go from an idea to a working application with hands-on AI coding education. No coding experience required.</p>
+                <h1 id="hero-title">Build something real with AI.</h1>
+                <p class="lead">Go from an idea to a working application with live, hands-on teaching. No coding experience required.</p>
                 <div class="btn-row">
-                    <a class="btn btn-cta btn-lg" href="education/vibe-coding-101/index.html">Explore Vibe Coding 101 {ICON['arrow']}</a>
-                    <a class="btn btn-outline btn-lg" href="#how-it-works">See How It Works</a>
+                    <a class="btn btn-on-navy btn-lg" href="education/vibe-coding-101/index.html">Explore Vibe Coding 101</a>
+                    <a class="btn btn-outline btn-lg" href="#how-it-works">See how it works</a>
                 </div>
-                <ul class="hero-pills" aria-label="Course at a glance">
-                    <li class="pill pill-brand">4 live one-hour sessions</li>
-                    <li class="pill">From <strong data-cfg="pricing.group.total">$99</strong> for the full course</li>
-                    <li class="pill"><span data-cfg="pricing.group.size">Up to 5 students</span> per group</li>
-                    <li class="pill">Beginner friendly</li>
-                </ul>
+                <p class="hero-fact">Four live one-hour sessions, from <strong data-cfg="pricing.group.total">$99</strong> for the full course. <span data-cfg="pricing.group.size">Up to 5 students</span> per group.</p>
             </div>
-            {studio}
+            {builder()}
         </div>
     </section>
 
-    <section class="section" aria-labelledby="flagship-title">
-        <div class="container">
-            <div class="flagship reveal">
-                <div class="stack">
-                    <p class="eyebrow">Flagship course</p>
-                    <h2 class="h2" id="flagship-title">Vibe Coding 101</h2>
-                    <p class="lead" style="color: var(--text-on-dark-muted)">Four live one-hour sessions that teach you to direct AI tools to build a real project, even if you&rsquo;ve never written code.</p>
-                    <ul class="tick-list">
-                        <li>Prompting fundamentals and AI coding tools setup</li>
-                        <li>Direct AI to build your project</li>
-                        <li>Debugging and deployment fundamentals</li>
-                    </ul>
-                    <div class="btn-row">
-                        <a class="btn btn-white btn-lg" href="education/vibe-coding-101/index.html">See the course {ICON['arrow']}</a>
-                        <a class="btn btn-outline btn-lg" href="enroll/index.html">Start Learning</a>
-                    </div>
+    <section class="section" aria-labelledby="course-title" id="course">
+        <div class="container course-grid">
+            <div>
+                <div class="section-head">
+                    <h2 class="h2" id="course-title">Vibe Coding 101: four sessions, four hours</h2>
+                    <p class="lead">You describe what you want, review what the AI makes, and guide it until it works. Each live hour builds on the last.</p>
                 </div>
-                <div class="flagship-price">
-                    <div class="row"><span class="who">Group<span class="sub">per person · full course</span></span><span class="amt" data-cfg="pricing.group.total">$99</span></div>
-                    <div class="row"><span class="who">Private<span class="sub">per person · full course</span></span><span class="amt" data-cfg="pricing.private.total">$199</span></div>
-                    <p class="small" style="color: var(--text-on-dark-muted); margin-top: var(--space-3)">Four hours in total. AI subscriptions, API credits, hosting and domains are extra.</p>
-                </div>
+                <ol class="curriculum">
+                    {curriculum()}
+                </ol>
+                <p class="small muted">{COMPLETION}</p>
             </div>
+            <aside class="course-prices" aria-label="Course prices">
+                {offer('group')}
+                {offer('private')}
+                <p class="small muted">Prices are per person for all four sessions. AI subscriptions, API credits, hosting and domains are extra, and some have free tiers. <a class="text-link" href="pricing/index.html">Full pricing details</a></p>
+            </aside>
+        </div>
+    </section>
+
+    <section class="section section-sunken" id="how-it-works" aria-labelledby="how-title">
+        <div class="container">
+            <div class="section-head"><h2 class="h2" id="how-title">How to start</h2></div>
+            <ol class="steps">
+                <li class="step"><div class="step-num" aria-hidden="true">1</div><h3 class="h3">Tell us your idea</h3><p>Send an enrollment inquiry. Pick group or private and tell us what you&rsquo;d like to build. A rough idea is plenty.</p></li>
+                <li class="step"><div class="step-num" aria-hidden="true">2</div><h3 class="h3">We confirm the details</h3><p>We email you to agree on times and share payment details. Nothing is charged through the website.</p></li>
+                <li class="step"><div class="step-num" aria-hidden="true">3</div><h3 class="h3">Build in four live sessions</h3><p>Learn to prompt, set up your tools, direct AI to build, then debug and deploy.</p></li>
+            </ol>
         </div>
     </section>
 
     <section class="section" aria-labelledby="products-title" id="products">
         <div class="container">
-            <div class="section-head reveal">
-                <p class="eyebrow">Our products</p>
-                <h2 class="h2" id="products-title">Meet What We&rsquo;ve Built</h2>
-                <p class="section-description">Real products. Real problems. Built with AI.</p>
+            <div class="section-head">
+                <h2 class="h2" id="products-title">We build with AI too</h2>
+                <p class="lead">Two products of ours that you can use today.</p>
             </div>
-            <div class="pcard-grid">
+            <div class="products">
                 {product_cards('')}
             </div>
         </div>
     </section>
 
-    <section class="section section-sunken" aria-labelledby="desktop-title" id="ecoprompt-desktop">
-        <div class="container desktop-promo">
-            <div class="reveal">
-                <p class="eyebrow">EcoPrompt for Mac and Windows</p>
-                <h2 class="h2" id="desktop-title">Shorter prompts, in any app.</h2>
-                <p>Copy a prompt, press one hotkey, and paste back a shorter version. EcoPrompt Desktop also estimates how much power your computer and AI apps are using. It&rsquo;s free, and your prompts stay on your computer.</p>
-                <div class="btn-row">
-                    <a class="btn btn-primary" href="ai-tools/power-tracker/index.html">Get the desktop app {ICON['arrow']}</a>
-                </div>
+    <section class="section story" aria-labelledby="proof-title">
+        <div class="container story-grid">
+            <div>
+                <h2 class="h2" id="proof-title">Four high school students built SecondServe at a summer bootcamp</h2>
+                <p class="lead">They came out of TiE with a working prototype that turns unsold bakery and restaurant food into cheap, fresh meals. They built it with AI tools, without an engineering background.</p>
+                <a class="btn btn-primary btn-lg" href="resources/blog/secondserve-tie-bootcamp/index.html">Read their story</a>
             </div>
-            <figure class="reveal">
-                <img src="assets/images/ecoprompt/desktop-optimizer.webp" width="1040" height="624" alt="EcoPrompt Desktop shortening a sample prompt from 42 tokens to 23." loading="lazy" decoding="async">
-                <figcaption class="small muted">Sample prompt. Token, electricity and water figures are estimates.</figcaption>
-            </figure>
+            <div>
+                <h3 class="h3">Your project could be next</h3>
+                <p>Vibe Coding 101 is built around a hands-on project of your own. If you&rsquo;d like to share it, we can feature it here.</p>
+            </div>
         </div>
     </section>
 
     <section class="section" aria-labelledby="paths-title">
-        <div class="container">
-            <div class="section-head reveal">
-                <p class="eyebrow">Choose your path</p>
-                <h2 class="h2" id="paths-title">Learn it. Build it. Explore the tools.</h2>
-                <p class="section-description">Start with a course, hire us to prototype an idea, or try the free tools we&rsquo;ve built.</p>
-            </div>
-            <div class="grid-3">
-                <a class="card card-link reveal" href="education/index.html">
-                    <div class="card-icon">{ICON['book']}</div>
-                    <h3 class="h3">Learn</h3>
-                    <p>Hands-on, beginner-friendly AI education led by real people. Start with Vibe Coding 101.</p>
-                    <span class="link-arrow">Explore programs {ICON['arrow']}</span>
-                </a>
-                <a class="card card-link reveal" href="consulting/app-builds/index.html">
-                    <div class="card-icon">{ICON['code']}</div>
-                    <h3 class="h3">Build</h3>
-                    <p>Need a prototype? We build custom AI-assisted prototypes and offer focused consulting. Request a quote.</p>
-                    <span class="link-arrow">Request a quote {ICON['arrow']}</span>
-                </a>
-                <a class="card card-link reveal" href="ai-tools/index.html">
-                    <div class="card-icon">{ICON['tool']}</div>
-                    <h3 class="h3">Explore Tools</h3>
-                    <p>Free tools and guides, including EcoPrompt, our Chrome extension and desktop app for understanding AI energy use.</p>
-                    <span class="link-arrow">Browse tools {ICON['arrow']}</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="how-it-works" aria-labelledby="how-title">
-        <div class="container">
-            <div class="section-head reveal">
-                <p class="eyebrow">How it works</p>
-                <h2 class="h2" id="how-title">From idea to something you can show.</h2>
-            </div>
-            <ol class="steps">
-                <li class="step reveal"><div class="step-num" aria-hidden="true">1</div><h3 class="h3">Tell us your idea</h3><p>Send an enrollment inquiry. Pick group or private and tell us what you&rsquo;d like to build. A rough idea is plenty.</p></li>
-                <li class="step reveal"><div class="step-num" aria-hidden="true">2</div><h3 class="h3">We confirm the details</h3><p>We email you to agree on times and share payment details. Nothing is charged through the website.</p></li>
-                <li class="step reveal"><div class="step-num" aria-hidden="true">3</div><h3 class="h3">Build in four live sessions</h3><p>Learn to prompt, set up your tools, direct AI to build, then debug and deploy.</p></li>
-            </ol>
-        </div>
-    </section>
-
-    <section class="section section-sunken" aria-labelledby="curr-title">
-        <div class="container">
-            <div class="section-head reveal">
-                <p class="eyebrow">Curriculum preview</p>
-                <h2 class="h2" id="curr-title">Four sessions. Four hours.</h2>
-                <p class="section-description">Each session is one live hour and builds on the last.</p>
-            </div>
-            <ol class="curriculum" style="max-width: 860px; margin-inline: auto;">
-                {curriculum()}
-            </ol>
-            <p class="small muted" style="text-align:center; margin-top: var(--space-6)">{COMPLETION}</p>
-        </div>
-    </section>
-
-    <section class="section" aria-labelledby="proof-title">
-        <div class="container">
-            <div class="section-head reveal">
-                <p class="eyebrow">Student projects</p>
-                <h2 class="h2" id="proof-title">What learners build.</h2>
-                <p class="section-description">We only publish things we can stand behind. As more learners finish, their projects will appear here with their permission.</p>
-            </div>
-            <div class="proof">
-                <a class="card card-link reveal" href="resources/blog/secondserve-tie-bootcamp/index.html">
-                    <span class="pill pill-brand" style="align-self:flex-start; margin-bottom: var(--space-4)">Student story</span>
-                    <h3 class="h3">SecondServe: a food-waste prototype built at TiE</h3>
-                    <p>Four high school students went to a summer entrepreneurship bootcamp and came out with a working prototype that turns unsold bakery and restaurant food into cheap, fresh meals, built with AI tools by people without an engineering background.</p>
-                    <span class="link-arrow">Read the story {ICON['arrow']}</span>
-                </a>
-                <div class="card placeholder-card reveal">
-                    <h3 class="h3">Your project could be next</h3>
-                    <p>Vibe Coding 101 ends with a hands-on project of your own. Learners who want to share theirs can have it featured here.</p>
-                    <p class="small muted">No testimonials or results are shown until we have them with permission.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-sunken" aria-labelledby="free-title">
-        <div class="container">
-            <div class="section-head reveal">
-                <p class="eyebrow">Free resources</p>
-                <h2 class="h2" id="free-title">Try it before you commit.</h2>
-            </div>
-            <div class="grid-3">
-                <a class="card card-link reveal" href="ai-tools/power-tracker/index.html"><div class="card-icon">{ICON['bolt']}</div><h3 class="h3">EcoPrompt</h3><p>A free Chrome extension, and a desktop app for Mac and Windows, that help you see and reduce the energy used by your AI prompts.</p><span class="link-arrow">Learn more {ICON['arrow']}</span></a>
-                <a class="card card-link reveal" href="resources/guides/index.html"><div class="card-icon">{ICON['book']}</div><h3 class="h3">Free guides</h3><p>Plain-language guides on getting started with AI, prompting and responsible use.</p><span class="link-arrow">Read the guides {ICON['arrow']}</span></a>
-                <a class="card card-link reveal" href="resources/tools/index.html"><div class="card-icon">{ICON['tool']}</div><h3 class="h3">Tool directory</h3><p>A curated look at AI tools for conversation, building apps, design and content.</p><span class="link-arrow">Browse tools {ICON['arrow']}</span></a>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" aria-labelledby="price-title">
-        <div class="container">
-            <div class="section-head reveal">
-                <p class="eyebrow">Pricing</p>
-                <h2 class="h2" id="price-title">One course. Two ways to take it.</h2>
-                <p class="section-description">Prices are per person for the full four-session course.</p>
-            </div>
-            <div class="price-grid">
-                {price_card('group', '')}
-                {price_card('private', '')}
-            </div>
-            <div style="max-width: 920px; margin: var(--space-8) auto 0">{COST_NOTICE}</div>
-            <p class="small muted" style="text-align:center; margin-top: var(--space-4)"><a class="link-arrow" href="pricing/index.html">Full pricing details {ICON['arrow']}</a></p>
+        <div class="container split">
+            <h2 class="h2" id="paths-title">Other ways to start</h2>
+            <ul class="rows">
+                <li><a href="education/index.html"><strong>Learning programs</strong><span>Hands-on, beginner-friendly AI education led by real people.</span>{ICON['arrow']}</a></li>
+                <li><a href="consulting/app-builds/index.html"><strong>Custom builds</strong><span>Need a prototype? We build it with you. Request a quote.</span>{ICON['arrow']}</a></li>
+                <li><a href="resources/guides/index.html"><strong>Free guides</strong><span>Plain-language guides on getting started with AI, prompting and responsible use.</span>{ICON['arrow']}</a></li>
+                <li><a href="resources/tools/index.html"><strong>Tool directory</strong><span>A curated look at AI tools for conversation, building apps, design and content.</span>{ICON['arrow']}</a></li>
+            </ul>
         </div>
     </section>
 
     <section class="section section-sunken" aria-labelledby="faq-title">
-        <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">FAQ</p><h2 class="h2" id="faq-title">Questions, answered.</h2></div>
+        <div class="container split">
+            <h2 class="h2" id="faq-title">Questions, answered</h2>
             <div class="faq">
                 {faq(FAQ_COMMON)}
             </div>
@@ -275,7 +192,7 @@ home += f'''
                 <h2 class="cta-title">Ready to build something real?</h2>
                 <p class="cta-description">Send an enrollment inquiry in about two minutes. We&rsquo;ll follow up by email with scheduling and payment details.</p>
                 <div class="cta-actions">
-                    <a class="btn btn-white btn-lg" href="enroll/index.html">Start Learning {ICON['arrow']}</a>
+                    <a class="btn btn-white btn-lg" href="enroll/index.html">Start learning</a>
                     <a class="btn btn-outline btn-lg" href="education/vibe-coding-101/index.html">Explore Vibe Coding 101</a>
                 </div>
                 <p class="cta-email">Questions first? Email <a href="mailto:hello@learntav.com">hello@learntav.com</a>. A free 15-minute intro conversation is available.</p>
@@ -283,7 +200,7 @@ home += f'''
         </div>
     </section>
 '''
-home += foot(0)
+home += foot(0, '\n    <script src="assets/js/builder.js"></script>')
 write('index.html', home)
 
 # ======================= COURSE =======================
@@ -306,11 +223,10 @@ course += f'''
     <section class="hero-split hero-dark" aria-labelledby="course-title">
         <div class="container hero-split-grid">
             <div>
-                <p class="eyebrow">Flagship course · 4 hours</p>
-                <h1 id="course-title">Vibe Coding <em>101</em></h1>
+                <h1 id="course-title">Vibe Coding 101</h1>
                 <p class="lead">Learn to direct AI tools to build a real project, even if you&rsquo;ve never written a line of code. Four live one-hour sessions, built around a hands-on project.</p>
                 <div class="btn-row">
-                    <a class="btn btn-white btn-lg" href="../../enroll/index.html">Request a spot {ICON['arrow']}</a>
+                    <a class="btn btn-white btn-lg" href="../../enroll/index.html">Request a spot</a>
                     <a class="btn btn-outline btn-lg" href="#pricing">See pricing</a>
                 </div>
                 <ul class="hero-pills" aria-label="Course facts">
@@ -322,7 +238,7 @@ course += f'''
                 <p class="small" style="margin-top: var(--space-3)">Prices are per person for the full course. Free optional 15-minute intro conversation available.</p>
             </div>
             <div>
-                <div class="card" style="background: rgba(255,255,255,.08); border-color: var(--border-on-dark); box-shadow:none">
+                <div class="card" style="background: rgba(255,255,255,.1); border-color: transparent">
                     <h2 class="h3" style="color:#fff; margin-bottom: var(--space-4)">The course at a glance</h2>
                     <ul class="tick-list" style="color:#fff">
                         <li style="color:#fff">4 live one-hour sessions (4 hours total)</li>
@@ -339,13 +255,12 @@ course += f'''
     <section class="section" aria-labelledby="who-title">
         <div class="container">
             <div class="grid-2" style="align-items:start">
-                <div class="reveal stack">
-                    <p class="eyebrow">Who it&rsquo;s for</p>
+                <div class="stack">
                     <h2 class="h2" id="who-title">Curious beginners who want to make something.</h2>
                     <p class="lead">&ldquo;Vibe coding&rdquo; means describing what you want in plain language, reviewing what an AI assistant produces, and guiding it until it works. You make the decisions; the AI does the typing.</p>
                     <p>It&rsquo;s a fit for students, adults changing careers, entrepreneurs, professionals and small teams, with no coding background needed.</p>
                 </div>
-                <div class="card reveal">
+                <div class="card">
                     <h3 class="h3">What to realistically expect</h3>
                     <ul class="tick-list">
                         <li>You&rsquo;ll understand how to prompt and steer an AI coding assistant.</li>
@@ -361,11 +276,10 @@ course += f'''
 
     <section class="section section-sunken" id="curriculum" aria-labelledby="curr-title">
         <div class="container">
-            <div class="section-head reveal">
-                <p class="eyebrow">Curriculum</p>
+            <div class="section-head">
                 <h2 class="h2" id="curr-title">Four live sessions, one hour each.</h2>
             </div>
-            <ol class="curriculum" style="max-width: 860px; margin-inline: auto;">
+            <ol class="curriculum">
                 {curriculum()}
             </ol>
         </div>
@@ -373,8 +287,7 @@ course += f'''
 
     <section class="section" id="pricing" aria-labelledby="price-title">
         <div class="container">
-            <div class="section-head reveal">
-                <p class="eyebrow">Pricing</p>
+            <div class="section-head">
                 <h2 class="h2" id="price-title">Group or private. Per person, full course.</h2>
                 <p class="section-description">Choose what fits how you like to learn. Prices cover all four sessions.</p>
             </div>
@@ -382,7 +295,7 @@ course += f'''
                 {price_card('group', '../../')}
                 {price_card('private', '../../')}
             </div>
-            <div class="table-wrap" style="max-width: 920px; margin: var(--space-10) auto 0">
+            <div class="table-wrap" style="margin-top: var(--space-10)">
                 <table class="compare">
                     <caption class="visually-hidden">Group versus private course comparison</caption>
                     <thead><tr><th scope="col">&nbsp;</th><th scope="col">Group</th><th scope="col">Private</th></tr></thead>
@@ -395,15 +308,15 @@ course += f'''
                     </tbody>
                 </table>
             </div>
-            <div style="max-width: 920px; margin: var(--space-8) auto 0">{COST_NOTICE}</div>
+            <div style="margin-top: var(--space-8)">{COST_NOTICE}</div>
         </div>
     </section>
 
     <section class="section section-sunken" id="requirements" aria-labelledby="prep-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">Before you enrol</p><h2 class="h2" id="prep-title">What you&rsquo;ll need.</h2></div>
+            <div class="section-head"><h2 class="h2" id="prep-title">What you&rsquo;ll need.</h2></div>
             <div class="grid-2">
-                <div class="card reveal"><h3 class="h3">Your computer &amp; setup</h3>
+                <div class="card"><h3 class="h3">Your computer &amp; setup</h3>
                     <ul class="tick-list">
                         <li>A Mac, Windows or Chromebook computer</li>
                         <li>A reliable internet connection</li>
@@ -412,7 +325,7 @@ course += f'''
                         <li><strong>No previous coding experience required</strong></li>
                     </ul>
                 </div>
-                <div class="stack reveal">
+                <div class="stack">
                     <div class="notice" role="note">{ICON['info']}<p><strong>About Chromebooks:</strong> Chromebooks can have compatibility limitations with desktop coding tools, and we can&rsquo;t promise every device supports the same setup. If you plan to use a Chromebook, tell us in your enrollment inquiry so we can talk through your options before you commit.</p></div>
                     <div class="notice warn" role="note">{ICON['info']}<p><strong>Accounts and costs:</strong> some AI tools require an account or paid API credits. These are <strong>not included</strong> in the course price.</p></div>
                 </div>
@@ -422,7 +335,7 @@ course += f'''
 
     <section class="section" aria-labelledby="faq-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">Course FAQ</p><h2 class="h2" id="faq-title">Questions about Vibe Coding 101.</h2></div>
+            <div class="section-head"><h2 class="h2" id="faq-title">Questions about Vibe Coding 101.</h2></div>
             <div class="faq">
                 {faq(FAQ_COMMON + [
                   ('Can I use a Chromebook?', '<p>Possibly, but Chromebooks may have compatibility limitations with desktop coding tools such as VS Code. We can&rsquo;t promise every device supports the same setup, so please mention your device in your inquiry.</p>'),
@@ -439,7 +352,7 @@ course += f'''
                 <h2 class="cta-title">Ready to build your first project?</h2>
                 <p class="cta-description">Send an enrollment inquiry. It&rsquo;s not a booking or a payment. We&rsquo;ll follow up with scheduling and payment details.</p>
                 <div class="cta-actions">
-                    <a class="btn btn-white btn-lg" href="../../enroll/index.html?plan=group">Group · <span data-cfg="pricing.group.total">$99</span> {ICON['arrow']}</a>
+                    <a class="btn btn-white btn-lg" href="../../enroll/index.html?plan=group">Group · <span data-cfg="pricing.group.total">$99</span></a>
                     <a class="btn btn-outline btn-lg" href="../../enroll/index.html?plan=private">Private · <span data-cfg="pricing.private.total">$199</span></a>
                 </div>
             </div>

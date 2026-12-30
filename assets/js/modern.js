@@ -6,7 +6,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize all modules
     initNavigation();
-    initScrollAnimations();
     initSmoothScroll();
     initHeaderScroll();
     initThemeToggle();
@@ -106,47 +105,6 @@ function initHeaderScroll() {
     window.addEventListener('scroll', function () {
         header.classList.toggle('scrolled', window.pageYOffset > 50);
     }, { passive: true });
-}
-
-/* ========================================
-   Scroll Animations
-   ======================================== */
-function initScrollAnimations() {
-    const animatedElements = document.querySelectorAll(
-        '.service-card, .feature, .testimonial, .section-header, .reveal'
-    );
-
-    // Respect a reduced-motion preference: never hide content that we
-    // would then have to animate back into view.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    // IntersectionObserver is what restores opacity. Without it the
-    // .animate-on-scroll rule would leave content permanently invisible.
-    if (!('IntersectionObserver' in window)) return;
-
-    animatedElements.forEach(el => {
-        el.classList.add('animate-on-scroll');
-    });
-
-    // Intersection Observer for animations
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px 0px -50px 0px',
-        threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    animatedElements.forEach(el => {
-        observer.observe(el);
-    });
 }
 
 /* ========================================

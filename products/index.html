@@ -19,9 +19,6 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png"><link rel="icon" type="image/png" sizes="192x192" href="../assets/images/icon-192.png">
     <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
 
     <!-- Shared layout: resolves theme pre-paint, renders header/footer -->
     <script src="../assets/js/layout.js"></script>
@@ -38,7 +35,6 @@
     <section class="page-header">
         <div class="container">
             <div class="page-header-content">
-                <span class="section-tag">Products</span>
                 <h1 class="page-title">Meet What We&rsquo;ve Built</h1>
                 <p class="page-description">Real products. Real problems. Built with AI.</p>
             </div>
@@ -46,39 +42,37 @@
     </section>
     <section class="section">
         <div class="container">
-            <div class="pcard-grid">
-                <article class="pcard reveal" id="product-kleos">
-                    <div class="pcard-visual pcard-visual-phone"><div class="phone phone-sm"><img src="../assets/images/kleos/achievements.webp" alt="Screenshot of the Kleos achievements timeline with sample achievements" width="780" height="1560" loading="lazy" decoding="async"></div></div>
-                    <div class="pcard-body">
-                        <span class="pill pill-brand pcard-badge">Live Product</span>
-                        <h3 class="h3">Kleos</h3>
-                        <p class="name-meaning">Greek for the glory you earn by what you do. Say it KLEH-os. Formerly Trophy Case.</p>
-                        <p class="pcard-tagline">Every win, saved.</p>
+            <div class="products">
+                <article class="pp pp-kleos" id="product-kleos">
+                    <div class="pp-body">
+                        <h3 class="h2">Kleos</h3>
+                        <p class="pp-tagline">Every win, saved.</p>
                         <p>Save achievements as they happen, get AI guidance toward your next goal, and meet a STEAM Buddy: an older student who likes what you like.</p>
-                        <p class="small muted">Installable web app (PWA) for phones. Not an App Store app.</p>
+                        <p class="small">Greek for the glory you earn by what you do. Say it KLEH-os. Formerly Trophy Case.</p>
                         <div class="btn-row">
-                            <a class="btn btn-primary" href="../products/kleos/index.html">Explore Kleos <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                            <a class="btn btn-primary" href="../products/kleos/index.html">Explore Kleos</a>
                             <a class="btn btn-outline" href="../products/kleos/#get">Get the App</a>
                         </div>
+                        <p class="small">Installable web app (PWA) for phones. Not an App Store app. Screens show sample entries.</p>
                     </div>
+                    <div class="pp-visual"><div class="phone"><img src="../assets/images/kleos/achievements.webp" alt="Screenshot of the Kleos achievements timeline with sample achievements" width="780" height="1560" loading="lazy" decoding="async"></div><div class="phone"><img src="../assets/images/kleos/match.webp" alt="Screenshot of Kleos suggesting two STEAM Buddies, with sample profiles" width="780" height="1560" loading="lazy" decoding="async"></div></div>
                 </article>
-                <article class="pcard reveal" id="product-ecoprompt">
-                    <div class="pcard-visual pcard-visual-icon"><img src="../assets/images/ecoprompt-icon.png" alt="EcoPrompt icon" width="96" height="96" loading="lazy" decoding="async"><ul class="pcard-chips" aria-label="What it includes"><li class="pill">Dashboard</li><li class="pill">Prompt Optimizer</li><li class="pill">Energy history</li></ul></div>
-                    <div class="pcard-body">
-                        <span class="pill pill-brand pcard-badge">Live Product</span>
-                        <h3 class="h3">EcoPrompt</h3>
-                        <p class="pcard-tagline">See what your browsing and AI prompts may cost the planet.</p>
+                <article class="pp pp-eco" id="product-ecoprompt">
+                    <div class="pp-body">
+                        <h3 class="h2">EcoPrompt</h3>
+                        <p class="pp-tagline">See what your browsing and AI prompts may cost the planet.</p>
                         <p>A free Chrome extension that estimates the energy used by the pages you visit and your AI prompts, and helps you write more efficient prompts. Also available as a desktop app for Mac and Windows.</p>
-                        <p class="small muted">Chrome extension, plus a desktop app for Mac and Windows. Energy figures are estimates, not measurements.</p>
                         <div class="btn-row">
-                            <a class="btn btn-primary" href="../ai-tools/power-tracker/index.html">Explore EcoPrompt <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                            <a class="btn btn-primary" href="../ai-tools/power-tracker/index.html">Explore EcoPrompt</a>
                             <a class="btn btn-outline" href="https://chromewebstore.google.com/detail/ecoprompt/plmljdpofjiehkgfchbadaidahedooid" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
                             <a class="btn btn-outline" href="../ai-tools/power-tracker/index.html">Get the desktop app</a>
                         </div>
+                        <p class="small">Chrome extension, plus a desktop app for Mac and Windows. Energy figures are estimates, not measurements.</p>
                     </div>
+                    <div class="pp-visual"><img src="../assets/images/ecoprompt/desktop-optimizer.webp" alt="EcoPrompt Desktop shortening a sample prompt from 42 tokens to 23." width="2080" height="1248" loading="lazy" decoding="async"></div>
                 </article>
             </div>
-            <p class="small muted" style="text-align:center; margin-top: var(--space-8)">Want something built for you? <a class="link-arrow" style="min-height:0;display:inline" href="../consulting/app-builds/index.html">Request a quote</a>. Want to learn to build your own? <a class="link-arrow" style="min-height:0;display:inline" href="../education/vibe-coding-101/index.html">Try Vibe Coding 101</a>.</p>
+            <p class="small muted" style="margin-top: var(--space-8)">Want something built for you? <a class="link-arrow" style="min-height:0;display:inline" href="../consulting/app-builds/index.html">Request a quote</a>. Want to learn to build your own? <a class="link-arrow" style="min-height:0;display:inline" href="../education/vibe-coding-101/index.html">Try Vibe Coding 101</a>.</p>
         </div>
     </section>
     </main>

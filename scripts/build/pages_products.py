@@ -67,16 +67,16 @@ BUDDY_SAFETY = [
 ]
 
 def buddies_section(up):
-    steps = ''.join(f'<li class="step reveal"><div class="step-num" aria-hidden="true">{i}</div><h3 class="h3">{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(BUDDY_STEPS, 1))
-    plans = ''.join(f'<li class="reveal"><strong>{n} <span class="plan-price">{p}</span></strong>{d}</li>' for n, p, d in BUDDY_PLANS)
+    steps = ''.join(f'<li class="step"><div class="step-num" aria-hidden="true">{i}</div><h3 class="h3">{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(BUDDY_STEPS, 1))
+    plans = ''.join(f'<li ><strong>{n} <span class="plan-price">{p}</span></strong>{d}</li>' for n, p, d in BUDDY_PLANS)
     safety = ''.join(f'<li>{x}</li>' for x in BUDDY_SAFETY)
     return f'''
     <section class="section section-sunken" id="steam-buddies" aria-labelledby="buddy-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">New &middot; Now open</p><h2 class="h2" id="buddy-title">Meet your STEAM Buddy.</h2><p class="section-description">A STEAM Buddy is an older student who likes what you like: science, tech, engineering, art or math. They were where you are a few years ago, and can tell you what they would do next.</p></div>
+            <div class="section-head"><h2 class="h2" id="buddy-title">Meet your STEAM Buddy.</h2><p class="section-description">A STEAM Buddy is an older student who likes what you like: science, tech, engineering, art or math. They were where you are a few years ago, and can tell you what they would do next.</p></div>
             <ol class="steps">{steps}</ol>
             <div class="buddy-split">
-                <figure class="hero-phone reveal">
+                <figure class="hero-phone">
                     {phone('match.webp', 'Kleos showing two matches: Priya, a high school student, and Theo, a college student', 'phone-lg')}
                     <figcaption class="phone-cap">Real screenshot. Priya and Theo are made-up examples.</figcaption>
                 </figure>
@@ -166,8 +166,7 @@ def kleos():
              'products/kleos/', 2, ld,
              body_attrs=' class="page-product"')
     h += f'''
-    <section class="hero-split" aria-labelledby="kleos-title">
-        <div class="hero-bg"><div class="hero-gradient"></div><div class="hero-grid"></div></div>
+    <section class="hero-split hero-kleos" aria-labelledby="kleos-title">
         <div class="container hero-split-grid">
             <div>
                 <span class="pill pill-brand" style="margin-bottom: var(--space-4)">Live Product · Installable web app</span>
@@ -176,12 +175,12 @@ def kleos():
                 <p class="kleos-line">Every achievement. One place.</p>
                 <p class="lead">From your first certificate to your biggest milestone, Kleos helps you save what you&rsquo;ve accomplished, understand what matters, and plan what comes next.</p>
                 <div class="btn-row">
-                    <a class="btn btn-cta btn-lg" href="#get">Get Kleos {ICON['arrow']}</a>
+                    <a class="btn btn-cta btn-lg" href="#get">Get Kleos</a>
                     <a class="btn btn-outline btn-lg" href="#how-it-works">See How It Works</a>
                 </div>
                 <p class="small muted" style="margin-top: var(--space-4)">For students ages 13&ndash;18 and their parents. No App Store needed. Kleos used to be called Trophy Case. <a class="link-arrow" style="min-height:0;display:inline" href="#install">Add it to your Home Screen</a>.</p>
             </div>
-            <figure class="hero-phone reveal">
+            <figure class="hero-phone">
                 {phone('achievements.webp', 'Screenshot of the Kleos achievements timeline with saved achievements', 'phone-lg', eager=True)}
                 <figcaption class="phone-cap">Real screenshot of the live app. Sample entries added for illustration.</figcaption>
             </figure>
@@ -191,20 +190,20 @@ def kleos():
     <div id="features">
     <section class="section section-sunken" id="how-it-works" aria-labelledby="how-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">How it works</p><h2 class="h2" id="how-title">Capture. Discover. Keep growing.</h2></div>
+            <div class="section-head"><h2 class="h2" id="how-title">Capture. Discover. Keep growing.</h2></div>
             <ol class="steps">
-                {''.join(f'<li class="step reveal"><div class="step-num" aria-hidden="true">{i}</div><h3 class="h3">{t}</h3><p>{d}</p></li>' for i,(t,d) in enumerate(STEPS,1))}
+                {''.join(f'<li class="step"><div class="step-num" aria-hidden="true">{i}</div><h3 class="h3">{t}</h3><p>{d}</p></li>' for i,(t,d) in enumerate(STEPS,1))}
             </ol>
         </div>
     </section>
 
     <section class="section" aria-labelledby="feat-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">Four core features</p><h2 class="h2" id="feat-title">Save it, then use it.</h2><p class="section-description">Four tabs for your record. The fifth, Buddies, has its own section below.</p></div>
+            <div class="section-head"><h2 class="h2" id="feat-title">Save it, then use it.</h2><p class="section-description">Four tabs for your record. The fifth, Buddies, has its own section below.</p></div>
             <div class="grid-2">
-                {''.join(f"""<article class="card feature-tile reveal"><div><span class="pill pill-brand tag">{n}</span><h3 class="h3">{d}</h3><ul class="tick-list">{''.join(f'<li>{x}</li>' for x in bullets)}</ul>{f'<p class="small muted" style="margin-top: var(--space-3)">{ai}</p>' if ai else ''}</div>{phone(img, alt, w=780, h=1560).replace('{up}', up)}</article>""" for (n, img, alt, d, bullets, ai) in FEATURES)}
+                {''.join(f"""<article class="card feature-tile"><div><span class="pill pill-brand tag">{n}</span><h3 class="h3">{d}</h3><ul class="tick-list">{''.join(f'<li>{x}</li>' for x in bullets)}</ul>{f'<p class="small muted" style="margin-top: var(--space-3)">{ai}</p>' if ai else ''}</div>{phone(img, alt, w=780, h=1560).replace('{up}', up)}</article>""" for (n, img, alt, d, bullets, ai) in FEATURES)}
             </div>
-            <p class="small muted" style="text-align:center; margin-top: var(--space-6)">Screenshots are real captures of the app with sample entries.</p>
+            <p class="small muted" style="margin-top: var(--space-6)">Screenshots are real captures of the app with sample entries.</p>
         </div>
     </section>
     </div>
@@ -212,22 +211,21 @@ def kleos():
 {buddies_section(up)}
     <section class="section" id="privacy" aria-labelledby="priv-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">Privacy-first design</p><h2 class="h2" id="priv-title">Your achievements belong to you.</h2><p class="section-description">Here is how Kleos handles your information, in plain terms.</p></div>
+            <div class="section-head"><h2 class="h2" id="priv-title">Your achievements belong to you.</h2><p class="section-description">Here is how Kleos handles your information, in plain terms.</p></div>
             <ul class="facts">
-                {''.join(f'<li class="reveal"><strong>{t}</strong>{d}</li>' for t, d in PRIVACY)}
+                {''.join(f'<li ><strong>{t}</strong>{d}</li>' for t, d in PRIVACY)}
             </ul>
-            <p class="small muted" style="max-width: 760px; margin: var(--space-6) auto 0; text-align:center">No app can promise perfect privacy or security. Read the full <a class="link-arrow" style="min-height:0;display:inline" href="https://trophy-case-trophy-case.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer">Kleos privacy policy</a> for details.</p>
+            <p class="small muted" style="max-width: 760px; margin-top: var(--space-6)">No app can promise perfect privacy or security. Read the full <a class="link-arrow" style="min-height:0;display:inline" href="https://trophy-case-trophy-case.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer">Kleos privacy policy</a> for details.</p>
         </div>
     </section>
 
     <section class="section section-sunken" id="get" aria-labelledby="get-title">
         <div class="container">
-            <div class="card get-card reveal">
+            <div class="card get-card">
                 <div class="stack">
-                    <p class="eyebrow">Get Kleos</p>
                     <h2 class="h2" id="get-title">Your Kleos Is Ready.</h2>
                     <p class="lead">No App Store required. Add Kleos directly to your Home Screen and open it like an app.</p>
-                    <div><a class="btn btn-cta btn-xl" href="{INSTALL_URL}" target="_blank" rel="noopener noreferrer">Open Kleos {ICON['arrow']}</a></div>
+                    <div><a class="btn btn-cta btn-xl" href="{INSTALL_URL}" target="_blank" rel="noopener noreferrer">Open Kleos</a></div>
                     <div class="copy-row">
                         <code id="tcLink">{INSTALL_URL}</code>
                         <button type="button" class="btn btn-outline" id="copyLinkBtn" data-copy="{INSTALL_URL}">Copy link</button>
@@ -244,8 +242,8 @@ def kleos():
 
     <section class="section" id="install" aria-labelledby="install-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">Install</p><h2 class="h2" id="install-title">Put It on Your Home Screen</h2><p class="section-description">Takes about 30 seconds. Then it opens like a normal app.</p></div>
-            <div style="text-align:center">
+            <div class="section-head"><h2 class="h2" id="install-title">Put It on Your Home Screen</h2><p class="section-description">Takes about 30 seconds. Then it opens like a normal app.</p></div>
+            <div>
                 <div class="seg-tabs" role="tablist" aria-label="Choose your phone" id="installTabs">
                     <button type="button" role="tab" id="tab-iphone" aria-controls="panel-iphone" aria-selected="true">iPhone</button>
                     <button type="button" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false" tabindex="-1">Android</button>
@@ -255,13 +253,13 @@ def kleos():
                 {install_panel('iphone', up)}
                 {install_panel('android', up)}
             </div>
-            <div style="text-align:center; margin-top: var(--space-8)"><a class="btn btn-cta btn-lg" href="{INSTALL_URL}" target="_blank" rel="noopener noreferrer">Open Kleos</a></div>
+            <div style="margin-top: var(--space-8)"><a class="btn btn-cta btn-lg" href="{INSTALL_URL}" target="_blank" rel="noopener noreferrer">Open Kleos</a></div>
         </div>
     </section>
 
     <section class="section section-sunken" aria-labelledby="faq-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">FAQ</p><h2 class="h2" id="faq-title">Questions about Kleos.</h2></div>
+            <div class="section-head"><h2 class="h2" id="faq-title">Questions about Kleos.</h2></div>
             <div class="faq">{faq_html(faq_items())}</div>
         </div>
     </section>
@@ -271,7 +269,7 @@ def kleos():
             <div class="cta-content cta-band">
                 <h2 class="cta-title">Start Collecting Your Wins.</h2>
                 <p class="cta-description">Built by LearnTAV, alongside <a href="{up}ai-tools/power-tracker/index.html" style="color:#fff; text-decoration:underline">EcoPrompt</a>. Real products, built with AI.</p>
-                <div class="cta-actions"><a class="btn btn-white btn-lg" href="#get">Get Kleos {ICON['arrow']}</a></div>
+                <div class="cta-actions"><a class="btn btn-white btn-lg" href="#get">Get Kleos</a></div>
             </div>
         </div>
     </section>
@@ -309,7 +307,6 @@ def products_index():
     <section class="page-header">
         <div class="container">
             <div class="page-header-content">
-                <span class="section-tag">Products</span>
                 <h1 class="page-title">Meet What We&rsquo;ve Built</h1>
                 <p class="page-description">Real products. Real problems. Built with AI.</p>
             </div>
@@ -317,10 +314,10 @@ def products_index():
     </section>
     <section class="section">
         <div class="container">
-            <div class="pcard-grid">
+            <div class="products">
                 {product_cards(up)}
             </div>
-            <p class="small muted" style="text-align:center; margin-top: var(--space-8)">Want something built for you? <a class="link-arrow" style="min-height:0;display:inline" href="{up}consulting/app-builds/index.html">Request a quote</a>. Want to learn to build your own? <a class="link-arrow" style="min-height:0;display:inline" href="{up}education/vibe-coding-101/index.html">Try Vibe Coding 101</a>.</p>
+            <p class="small muted" style="margin-top: var(--space-8)">Want something built for you? <a class="link-arrow" style="min-height:0;display:inline" href="{up}consulting/app-builds/index.html">Request a quote</a>. Want to learn to build your own? <a class="link-arrow" style="min-height:0;display:inline" href="{up}education/vibe-coding-101/index.html">Try Vibe Coding 101</a>.</p>
         </div>
     </section>
 '''

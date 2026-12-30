@@ -9,7 +9,6 @@ p += f'''
     <section class="page-header">
         <div class="container">
             <div class="page-header-content">
-                <span class="section-tag">Pricing</span>
                 <h1 class="page-title">Simple, upfront pricing.</h1>
                 <p class="page-description">Vibe Coding 101 is four live one-hour sessions: four hours in total. The price shown is per person for the full course.</p>
             </div>
@@ -23,7 +22,7 @@ p += f'''
                 {price_card('group', '../')}
                 {price_card('private', '../')}
             </div>
-            <div style="max-width: 920px; margin: var(--space-8) auto 0" class="stack">
+            <div style="margin-top: var(--space-8)" class="stack">
                 {COST_NOTICE}
                 <div class="notice" role="note">{ICON['info']}<p><strong>Enrolling is an inquiry, not a booking.</strong> After you submit the form we&rsquo;ll email you to confirm scheduling and share payment details. This website doesn&rsquo;t take payments. We offer a free, optional 15-minute introductory conversation if you&rsquo;d like to talk first.</p></div>
             </div>
@@ -32,8 +31,8 @@ p += f'''
 
     <section class="section section-sunken" aria-labelledby="compare-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">Compare</p><h2 class="h2" id="compare-title">Group or private?</h2></div>
-            <div class="table-wrap" style="max-width: 920px; margin-inline:auto">
+            <div class="section-head"><h2 class="h2" id="compare-title">Group or private?</h2></div>
+            <div class="table-wrap">
                 <table class="compare">
                     <caption class="visually-hidden">Group versus private course comparison</caption>
                     <thead><tr><th scope="col">&nbsp;</th><th scope="col">Group</th><th scope="col">Private</th></tr></thead>
@@ -49,22 +48,22 @@ p += f'''
                     </tbody>
                 </table>
             </div>
-            <p class="small muted" style="max-width:920px; margin: var(--space-4) auto 0">{COMPLETION}</p>
+            <p class="small muted" style="margin-top: var(--space-4)">{COMPLETION}</p>
         </div>
     </section>
 
     <section class="section" aria-labelledby="custom-title">
         <div class="container">
             <div class="grid-2">
-                <div class="card reveal"><h2 class="h3" id="custom-title">Custom builds &amp; consulting</h2><p>Need a prototype or focused guidance on using AI in your work? Every project is different, so we scope it with you first. We don&rsquo;t publish fixed prices for this work.</p><a class="btn btn-outline" href="../consulting/app-builds/index.html">Request a Quote {ICON['arrow']}</a></div>
-                <div class="card reveal"><h2 class="h3">Free resources</h2><p>Not ready to enrol? Start with our free guides, the tool directory and EcoPrompt, our free <a class="text-link" href="../ai-tools/power-tracker/index.html">Chrome extension</a> and <a class="text-link" href="../ai-tools/power-tracker/index.html">desktop app</a>.</p><a class="btn btn-outline" href="../resources/index.html">Browse free resources {ICON['arrow']}</a></div>
+                <div class="card"><h2 class="h3" id="custom-title">Custom builds &amp; consulting</h2><p>Need a prototype or focused guidance on using AI in your work? Every project is different, so we scope it with you first. We don&rsquo;t publish fixed prices for this work.</p><a class="btn btn-outline" href="../consulting/app-builds/index.html">Request a Quote</a></div>
+                <div class="card"><h2 class="h3">Free resources</h2><p>Not ready to enrol? Start with our free guides, the tool directory and EcoPrompt, our free <a class="text-link" href="../ai-tools/power-tracker/index.html">Chrome extension</a> and <a class="text-link" href="../ai-tools/power-tracker/index.html">desktop app</a>.</p><a class="btn btn-outline" href="../resources/index.html">Browse free resources</a></div>
             </div>
         </div>
     </section>
 
     <section class="section section-sunken" aria-labelledby="faq-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">FAQ</p><h2 class="h2" id="faq-title">Pricing questions.</h2></div>
+            <div class="section-head"><h2 class="h2" id="faq-title">Pricing questions.</h2></div>
             <div class="faq">{faq(FAQ_COMMON)}</div>
         </div>
     </section>
@@ -93,7 +92,6 @@ e += f'''
     <section class="page-header">
         <div class="container">
             <div class="page-header-content">
-                <span class="section-tag">Enrollment inquiry</span>
                 <h1 class="page-title">Start Learning</h1>
                 <p class="page-description">Tell us a little about you and what you&rsquo;d like to build. We&rsquo;ll email you to arrange times and payment. <strong>Submitting this form doesn&rsquo;t book a spot or charge you.</strong></p>
             </div>

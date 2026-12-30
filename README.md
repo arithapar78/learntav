@@ -9,8 +9,8 @@ python3 -m http.server 8000     # then open http://localhost:8000
 
 ## Structure
 - `index.html`, `education/`, `pricing/`, `enroll/`, `products/`, `consulting/`, `ai-tools/`, `resources/`, `about/`, `contact/`, `legal/`
-- `assets/css/` tokens.css (brand tokens), modern.css (base), product.css (product-style components)
-- `assets/js/` layout.js (shared header/footer), site-config.js (prices, course, enrollment settings), enroll.js, product-page.js, modern.js
+- `assets/css/` tokens.css (brand palette from the logo, self-hosted fonts in `assets/fonts/`), modern.css (base), product.css (home, course and product components)
+- `assets/js/` layout.js (shared header/footer), site-config.js (prices, course, enrollment settings), enroll.js, product-page.js, builder.js (home hero demo), modern.js
 - `data/products.json`: product list used by the home page and `/products/`
 - `scripts/build/`: generators for the generated pages (`python3 scripts/build/build_all.py`)
 - `scripts/check-site.mjs`: links, prices, group size, banned claims, sitemap

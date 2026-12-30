@@ -19,9 +19,6 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32x32.png"><link rel="icon" type="image/png" sizes="192x192" href="../../assets/images/icon-192.png">
     <link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
 
     <!-- Shared layout: resolves theme pre-paint, renders header/footer -->
     <script src="../../assets/js/layout.js"></script>
@@ -48,8 +45,7 @@
 
     <main id="main">
 
-    <section class="hero-split" aria-labelledby="kleos-title">
-        <div class="hero-bg"><div class="hero-gradient"></div><div class="hero-grid"></div></div>
+    <section class="hero-split hero-kleos" aria-labelledby="kleos-title">
         <div class="container hero-split-grid">
             <div>
                 <span class="pill pill-brand" style="margin-bottom: var(--space-4)">Live Product · Installable web app</span>
@@ -58,12 +54,12 @@
                 <p class="kleos-line">Every achievement. One place.</p>
                 <p class="lead">From your first certificate to your biggest milestone, Kleos helps you save what you&rsquo;ve accomplished, understand what matters, and plan what comes next.</p>
                 <div class="btn-row">
-                    <a class="btn btn-cta btn-lg" href="#get">Get Kleos <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                    <a class="btn btn-cta btn-lg" href="#get">Get Kleos</a>
                     <a class="btn btn-outline btn-lg" href="#how-it-works">See How It Works</a>
                 </div>
                 <p class="small muted" style="margin-top: var(--space-4)">For students ages 13&ndash;18 and their parents. No App Store needed. Kleos used to be called Trophy Case. <a class="link-arrow" style="min-height:0;display:inline" href="#install">Add it to your Home Screen</a>.</p>
             </div>
-            <figure class="hero-phone reveal">
+            <figure class="hero-phone">
                 <div class="phone phone-lg"><img src="../../assets/images/kleos/achievements.webp" alt="Screenshot of the Kleos achievements timeline with saved achievements" width="780" height="1560" loading="eager" decoding="async" fetchpriority="high"></div>
                 <figcaption class="phone-cap">Real screenshot of the live app. Sample entries added for illustration.</figcaption>
             </figure>
@@ -73,20 +69,20 @@
     <div id="features">
     <section class="section section-sunken" id="how-it-works" aria-labelledby="how-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">How it works</p><h2 class="h2" id="how-title">Capture. Discover. Keep growing.</h2></div>
+            <div class="section-head"><h2 class="h2" id="how-title">Capture. Discover. Keep growing.</h2></div>
             <ol class="steps">
-                <li class="step reveal"><div class="step-num" aria-hidden="true">1</div><h3 class="h3">Capture Your Wins</h3><p>Snap a photo of a certificate, medal, program, or other achievement. Add the details manually or use AI to help fill them in.</p></li><li class="step reveal"><div class="step-num" aria-hidden="true">2</div><h3 class="h3">Discover What Matters</h3><p>Set a goal, and let AI help rank your achievements by relevance and suggest three next steps.</p></li><li class="step reveal"><div class="step-num" aria-hidden="true">3</div><h3 class="h3">Keep Growing</h3><p>Use Scout, your AI achievement coach, to explore opportunities, review accomplishments, and plan your next move.</p></li>
+                <li class="step"><div class="step-num" aria-hidden="true">1</div><h3 class="h3">Capture Your Wins</h3><p>Snap a photo of a certificate, medal, program, or other achievement. Add the details manually or use AI to help fill them in.</p></li><li class="step"><div class="step-num" aria-hidden="true">2</div><h3 class="h3">Discover What Matters</h3><p>Set a goal, and let AI help rank your achievements by relevance and suggest three next steps.</p></li><li class="step"><div class="step-num" aria-hidden="true">3</div><h3 class="h3">Keep Growing</h3><p>Use Scout, your AI achievement coach, to explore opportunities, review accomplishments, and plan your next move.</p></li>
             </ol>
         </div>
     </section>
 
     <section class="section" aria-labelledby="feat-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">Four core features</p><h2 class="h2" id="feat-title">Save it, then use it.</h2><p class="section-description">Four tabs for your record. The fifth, Buddies, has its own section below.</p></div>
+            <div class="section-head"><h2 class="h2" id="feat-title">Save it, then use it.</h2><p class="section-description">Four tabs for your record. The fifth, Buddies, has its own section below.</p></div>
             <div class="grid-2">
-                <article class="card feature-tile reveal"><div><span class="pill pill-brand tag">Achievements</span><h3 class="h3">Save, organize, search, edit, and revisit achievements.</h3><ul class="tick-list"><li>Up to five photos per achievement</li><li>Category filters and search</li><li>Works offline</li></ul></div><div class="phone "><img src="../../assets/images/kleos/achievements.webp" alt="Kleos Achievements tab with saved achievements, search and category filters" width="780" height="1560" loading="lazy" decoding="async"></div></article><article class="card feature-tile reveal"><div><span class="pill pill-brand tag">Scout</span><h3 class="h3">Chat with an AI coach that knows your goal and achievements. Switch to Ranked to see what matters most for that goal, with three suggested next steps.</h3><ul class="tick-list"><li>Attach photos, PDFs, or text files</li><li>Nothing is saved or changed until you confirm</li></ul><p class="small muted" style="margin-top: var(--space-3)">AI feature: needs a Google sign-in.</p></div><div class="phone "><img src="../../assets/images/kleos/scout.webp" alt="Kleos Scout tab with a chat box and a Ranked switch" width="780" height="1560" loading="lazy" decoding="async"></div></article><article class="card feature-tile reveal"><div><span class="pill pill-brand tag">Me</span><h3 class="h3">Your profile and résumé, built from what you saved.</h3><ul class="tick-list"><li>Export a résumé as a PDF</li><li>Polish the wording with AI, and approve every change</li><li>Save a profile card as an image</li></ul><p class="small muted" style="margin-top: var(--space-3)">Polish and the summary need a Google sign-in.</p></div><div class="phone "><img src="../../assets/images/kleos/me.webp" alt="Kleos Me tab with a résumé card, export button and profile checklist" width="780" height="1560" loading="lazy" decoding="async"></div></article><article class="card feature-tile reveal"><div><span class="pill pill-brand tag">Helper (beta)</span><h3 class="h3">A college survey and planning help for high school students.</h3><ul class="tick-list"><li>A college list with honest ranges, not promises</li><li>SAT, ACT and AP information</li><li>Essay feedback</li></ul><p class="small muted" style="margin-top: var(--space-3)">For ages 13 and up. Free while in beta.</p></div><div class="phone "><img src="../../assets/images/kleos/helper.webp" alt="Kleos High School Helper tab asking a few quick questions" width="780" height="1560" loading="lazy" decoding="async"></div></article>
+                <article class="card feature-tile"><div><span class="pill pill-brand tag">Achievements</span><h3 class="h3">Save, organize, search, edit, and revisit achievements.</h3><ul class="tick-list"><li>Up to five photos per achievement</li><li>Category filters and search</li><li>Works offline</li></ul></div><div class="phone "><img src="../../assets/images/kleos/achievements.webp" alt="Kleos Achievements tab with saved achievements, search and category filters" width="780" height="1560" loading="lazy" decoding="async"></div></article><article class="card feature-tile"><div><span class="pill pill-brand tag">Scout</span><h3 class="h3">Chat with an AI coach that knows your goal and achievements. Switch to Ranked to see what matters most for that goal, with three suggested next steps.</h3><ul class="tick-list"><li>Attach photos, PDFs, or text files</li><li>Nothing is saved or changed until you confirm</li></ul><p class="small muted" style="margin-top: var(--space-3)">AI feature: needs a Google sign-in.</p></div><div class="phone "><img src="../../assets/images/kleos/scout.webp" alt="Kleos Scout tab with a chat box and a Ranked switch" width="780" height="1560" loading="lazy" decoding="async"></div></article><article class="card feature-tile"><div><span class="pill pill-brand tag">Me</span><h3 class="h3">Your profile and résumé, built from what you saved.</h3><ul class="tick-list"><li>Export a résumé as a PDF</li><li>Polish the wording with AI, and approve every change</li><li>Save a profile card as an image</li></ul><p class="small muted" style="margin-top: var(--space-3)">Polish and the summary need a Google sign-in.</p></div><div class="phone "><img src="../../assets/images/kleos/me.webp" alt="Kleos Me tab with a résumé card, export button and profile checklist" width="780" height="1560" loading="lazy" decoding="async"></div></article><article class="card feature-tile"><div><span class="pill pill-brand tag">Helper (beta)</span><h3 class="h3">A college survey and planning help for high school students.</h3><ul class="tick-list"><li>A college list with honest ranges, not promises</li><li>SAT, ACT and AP information</li><li>Essay feedback</li></ul><p class="small muted" style="margin-top: var(--space-3)">For ages 13 and up. Free while in beta.</p></div><div class="phone "><img src="../../assets/images/kleos/helper.webp" alt="Kleos High School Helper tab asking a few quick questions" width="780" height="1560" loading="lazy" decoding="async"></div></article>
             </div>
-            <p class="small muted" style="text-align:center; margin-top: var(--space-6)">Screenshots are real captures of the app with sample entries.</p>
+            <p class="small muted" style="margin-top: var(--space-6)">Screenshots are real captures of the app with sample entries.</p>
         </div>
     </section>
     </div>
@@ -94,16 +90,16 @@
 
     <section class="section section-sunken" id="steam-buddies" aria-labelledby="buddy-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">New &middot; Now open</p><h2 class="h2" id="buddy-title">Meet your STEAM Buddy.</h2><p class="section-description">A STEAM Buddy is an older student who likes what you like: science, tech, engineering, art or math. They were where you are a few years ago, and can tell you what they would do next.</p></div>
-            <ol class="steps"><li class="step reveal"><div class="step-num" aria-hidden="true">1</div><h3 class="h3">Look</h3><p>Tap &ldquo;Look for my STEAM Buddy.&rdquo; Scout reads your achievements, résumé details, goal and college survey on your own phone.</p></li><li class="step reveal"><div class="step-num" aria-hidden="true">2</div><h3 class="h3">Match</h3><p>It finds an approved buddy who likes the same things. College buddies come only from the colleges on your list.</p></li><li class="step reveal"><div class="step-num" aria-hidden="true">3</div><h3 class="h3">Talk</h3><p>Send a message in the app and pick any wins you want to show. An adult reads every message before it is delivered.</p></li></ol>
+            <div class="section-head"><h2 class="h2" id="buddy-title">Meet your STEAM Buddy.</h2><p class="section-description">A STEAM Buddy is an older student who likes what you like: science, tech, engineering, art or math. They were where you are a few years ago, and can tell you what they would do next.</p></div>
+            <ol class="steps"><li class="step"><div class="step-num" aria-hidden="true">1</div><h3 class="h3">Look</h3><p>Tap &ldquo;Look for my STEAM Buddy.&rdquo; Scout reads your achievements, résumé details, goal and college survey on your own phone.</p></li><li class="step"><div class="step-num" aria-hidden="true">2</div><h3 class="h3">Match</h3><p>It finds an approved buddy who likes the same things. College buddies come only from the colleges on your list.</p></li><li class="step"><div class="step-num" aria-hidden="true">3</div><h3 class="h3">Talk</h3><p>Send a message in the app and pick any wins you want to show. An adult reads every message before it is delivered.</p></li></ol>
             <div class="buddy-split">
-                <figure class="hero-phone reveal">
+                <figure class="hero-phone">
                     <div class="phone phone-lg"><img src="../../assets/images/kleos/match.webp" alt="Kleos showing two matches: Priya, a high school student, and Theo, a college student" width="780" height="1560" loading="lazy" decoding="async"></div>
                     <figcaption class="phone-cap">Real screenshot. Priya and Theo are made-up examples.</figcaption>
                 </figure>
                 <div class="stack">
                     <h3 class="h3">Three plans</h3>
-                    <ul class="facts facts-one"><li class="reveal"><strong>Free <span class="plan-price">$0</span></strong>Scout shows you who you match with.</li><li class="reveal"><strong>Buddy <span class="plan-price">$20/month</span></strong>Scout finds your high school STEAM Buddy and opens a DM with them.</li><li class="reveal"><strong>College Buddy <span class="plan-price">$50/month</span></strong>Everything in Buddy, plus a DM with a student at a college on your list.</li></ul>
+                    <ul class="facts facts-one"><li ><strong>Free <span class="plan-price">$0</span></strong>Scout shows you who you match with.</li><li ><strong>Buddy <span class="plan-price">$20/month</span></strong>Scout finds your high school STEAM Buddy and opens a DM with them.</li><li ><strong>College Buddy <span class="plan-price">$50/month</span></strong>Everything in Buddy, plus a DM with a student at a college on your list.</li></ul>
                     <p class="small muted">These are planned prices. Paying isn&rsquo;t set up yet, and nobody is charged today.</p>
                     <h3 class="h3">How we keep it safe</h3>
                     <ul class="tick-list"><li>An adult approves every buddy before anyone can match with them.</li><li>Messages with emails, phone numbers, links or usernames are blocked.</li><li>Buddies never see a student&rsquo;s name, email or school.</li><li>Either side can report or end a chat at any time.</li><li>For ages 13 and up, and a parent has to say yes first.</li></ul>
@@ -116,22 +112,21 @@
 
     <section class="section" id="privacy" aria-labelledby="priv-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">Privacy-first design</p><h2 class="h2" id="priv-title">Your achievements belong to you.</h2><p class="section-description">Here is how Kleos handles your information, in plain terms.</p></div>
+            <div class="section-head"><h2 class="h2" id="priv-title">Your achievements belong to you.</h2><p class="section-description">Here is how Kleos handles your information, in plain terms.</p></div>
             <ul class="facts">
-                <li class="reveal"><strong>Stored on your device</strong>Achievements and photos are stored locally in your browser using IndexedDB.</li><li class="reveal"><strong>No automatic cloud sync</strong>There is no automatic cloud synchronization of achievements. An account stores who you are, not your achievement library.</li><li class="reveal"><strong>Photos are cleaned on save</strong>Photos are resized and re-encoded when saved, which removes the original EXIF metadata (such as location).</li><li class="reveal"><strong>Back up, restore, export</strong>You can back up and restore your data, and export it.</li><li class="reveal"><strong>You can delete it</strong>You can delete your account, and separately delete your data stored on the device.</li><li class="reveal"><strong>AI uses a server</strong>AI features are processed on a server. When you use them, the relevant information is sent for that request, for example your goal and the text of your achievements. Not everything always stays on your device.</li><li class="reveal"><strong>STEAM Buddies chats</strong>What you write to a buddy is kept on our server and read by an adult. It is deleted 90 days after the last message, or sooner if you delete the chat.</li><li class="reveal"><strong>Sign-in only when needed</strong>AI features and STEAM Buddies need a Google sign-in. Everything else works signed out.</li><li class="reveal"><strong>Ages 13 and up</strong>People under 13 can&rsquo;t sign in.</li>
+                <li ><strong>Stored on your device</strong>Achievements and photos are stored locally in your browser using IndexedDB.</li><li ><strong>No automatic cloud sync</strong>There is no automatic cloud synchronization of achievements. An account stores who you are, not your achievement library.</li><li ><strong>Photos are cleaned on save</strong>Photos are resized and re-encoded when saved, which removes the original EXIF metadata (such as location).</li><li ><strong>Back up, restore, export</strong>You can back up and restore your data, and export it.</li><li ><strong>You can delete it</strong>You can delete your account, and separately delete your data stored on the device.</li><li ><strong>AI uses a server</strong>AI features are processed on a server. When you use them, the relevant information is sent for that request, for example your goal and the text of your achievements. Not everything always stays on your device.</li><li ><strong>STEAM Buddies chats</strong>What you write to a buddy is kept on our server and read by an adult. It is deleted 90 days after the last message, or sooner if you delete the chat.</li><li ><strong>Sign-in only when needed</strong>AI features and STEAM Buddies need a Google sign-in. Everything else works signed out.</li><li ><strong>Ages 13 and up</strong>People under 13 can&rsquo;t sign in.</li>
             </ul>
-            <p class="small muted" style="max-width: 760px; margin: var(--space-6) auto 0; text-align:center">No app can promise perfect privacy or security. Read the full <a class="link-arrow" style="min-height:0;display:inline" href="https://trophy-case-trophy-case.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer">Kleos privacy policy</a> for details.</p>
+            <p class="small muted" style="max-width: 760px; margin-top: var(--space-6)">No app can promise perfect privacy or security. Read the full <a class="link-arrow" style="min-height:0;display:inline" href="https://trophy-case-trophy-case.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer">Kleos privacy policy</a> for details.</p>
         </div>
     </section>
 
     <section class="section section-sunken" id="get" aria-labelledby="get-title">
         <div class="container">
-            <div class="card get-card reveal">
+            <div class="card get-card">
                 <div class="stack">
-                    <p class="eyebrow">Get Kleos</p>
                     <h2 class="h2" id="get-title">Your Kleos Is Ready.</h2>
                     <p class="lead">No App Store required. Add Kleos directly to your Home Screen and open it like an app.</p>
-                    <div><a class="btn btn-cta btn-xl" href="https://trophy-case-trophy-case.vercel.app" target="_blank" rel="noopener noreferrer">Open Kleos <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+                    <div><a class="btn btn-cta btn-xl" href="https://trophy-case-trophy-case.vercel.app" target="_blank" rel="noopener noreferrer">Open Kleos</a></div>
                     <div class="copy-row">
                         <code id="tcLink">https://trophy-case-trophy-case.vercel.app</code>
                         <button type="button" class="btn btn-outline" id="copyLinkBtn" data-copy="https://trophy-case-trophy-case.vercel.app">Copy link</button>
@@ -148,8 +143,8 @@
 
     <section class="section" id="install" aria-labelledby="install-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">Install</p><h2 class="h2" id="install-title">Put It on Your Home Screen</h2><p class="section-description">Takes about 30 seconds. Then it opens like a normal app.</p></div>
-            <div style="text-align:center">
+            <div class="section-head"><h2 class="h2" id="install-title">Put It on Your Home Screen</h2><p class="section-description">Takes about 30 seconds. Then it opens like a normal app.</p></div>
+            <div>
                 <div class="seg-tabs" role="tablist" aria-label="Choose your phone" id="installTabs">
                     <button type="button" role="tab" id="tab-iphone" aria-controls="panel-iphone" aria-selected="true">iPhone</button>
                     <button type="button" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false" tabindex="-1">Android</button>
@@ -159,13 +154,13 @@
                 <div class="install-panel" role="tabpanel" id="panel-iphone" aria-labelledby="tab-iphone"><h3 class="visually-hidden">iPhone instructions</h3><ol class="install-steps"><li class="install-step"><span class="n" aria-hidden="true">1</span><p>Scan the QR code or open <small>https://trophy-case-trophy-case.vercel.app</small> in <strong>Safari</strong>.</p><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3h-3z"/></svg></span></li><li class="install-step"><span class="n" aria-hidden="true">2</span><p>Tap the <strong>Share</strong> button (the square with an upward arrow).</p><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg></span></li><li class="install-step"><span class="n" aria-hidden="true">3</span><p>Scroll down and select <strong>&ldquo;Add to Home Screen&rdquo;</strong>.</p><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span></li><li class="install-step"><span class="n" aria-hidden="true">4</span><p>Tap <strong>&ldquo;Add&rdquo;</strong>.</p><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg></span></li><li class="install-step"><span class="n" aria-hidden="true">5</span><p>Open Kleos from the new Home Screen icon.</p><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span></li></ol><p class="small muted install-note">Use Safari for these steps. Button positions can vary slightly between iOS versions.</p></div>
                 <div class="install-panel" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden><h3 class="visually-hidden">Android instructions</h3><ol class="install-steps"><li class="install-step"><span class="n" aria-hidden="true">1</span><p>Open <small>https://trophy-case-trophy-case.vercel.app</small> in <strong>Chrome</strong>.</p><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9M8.5 14l-4.5 7.8M15.5 14L11 21.8"/></svg></span></li><li class="install-step"><span class="n" aria-hidden="true">2</span><p>Tap the <strong>three-dot menu</strong> in the top-right corner.</p><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span></li><li class="install-step"><span class="n" aria-hidden="true">3</span><p>Select <strong>&ldquo;Install app&rdquo;</strong> or <strong>&ldquo;Add to Home screen&rdquo;</strong>, depending on your device.</p><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span></li><li class="install-step"><span class="n" aria-hidden="true">4</span><p>Confirm by tapping <strong>&ldquo;Install&rdquo;</strong> or <strong>&ldquo;Add&rdquo;</strong>.</p><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg></span></li><li class="install-step"><span class="n" aria-hidden="true">5</span><p>Open Kleos from your Home Screen.</p><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span></li></ol><p class="small muted install-note">Menu names and icons can differ between devices and browser versions. If you don&rsquo;t see these exact labels, look for an option that adds the page to your Home Screen.</p></div>
             </div>
-            <div style="text-align:center; margin-top: var(--space-8)"><a class="btn btn-cta btn-lg" href="https://trophy-case-trophy-case.vercel.app" target="_blank" rel="noopener noreferrer">Open Kleos</a></div>
+            <div style="margin-top: var(--space-8)"><a class="btn btn-cta btn-lg" href="https://trophy-case-trophy-case.vercel.app" target="_blank" rel="noopener noreferrer">Open Kleos</a></div>
         </div>
     </section>
 
     <section class="section section-sunken" aria-labelledby="faq-title">
         <div class="container">
-            <div class="section-head reveal"><p class="eyebrow">FAQ</p><h2 class="h2" id="faq-title">Questions about Kleos.</h2></div>
+            <div class="section-head"><h2 class="h2" id="faq-title">Questions about Kleos.</h2></div>
             <div class="faq"><details><summary>What happened to Trophy Case?</summary><div><p>It is now Kleos. Same app, same address, new name and logo. If you already use it, everything you saved is still there.</p></div></details>
 <details><summary>Is Kleos free?</summary><div><p>Yes, Kleos is currently free to use. There is no subscription or checkout in the app today. The STEAM Buddies prices above are planned.</p></div></details>
 <details><summary>Do I need to download it from an App Store?</summary><div><p>No. Kleos is an installable web app (a progressive web app), not an App Store or Google Play app. You open it in your phone&rsquo;s browser and add it to your Home Screen. Follow the steps above.</p></div></details>
@@ -183,7 +178,7 @@
             <div class="cta-content cta-band">
                 <h2 class="cta-title">Start Collecting Your Wins.</h2>
                 <p class="cta-description">Built by LearnTAV, alongside <a href="../../ai-tools/power-tracker/index.html" style="color:#fff; text-decoration:underline">EcoPrompt</a>. Real products, built with AI.</p>
-                <div class="cta-actions"><a class="btn btn-white btn-lg" href="#get">Get Kleos <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+                <div class="cta-actions"><a class="btn btn-white btn-lg" href="#get">Get Kleos</a></div>
             </div>
         </div>
     </section>

@@ -12,7 +12,6 @@ def page(path, title, desc, h1, sub, body, updated=UPDATED):
     <section class="page-header">
         <div class="container">
             <div class="page-header-content">
-                <span class="section-tag">Legal</span>
                 <h1 class="page-title">{h1}</h1>
                 <p class="page-description">{sub}</p>
             </div>
@@ -54,7 +53,7 @@ PRIVACY = '''
                 <p>We do not sell your personal information. We use these services to operate the website:</p>
                 <ul>
                     <li><strong>Formspree</strong> receives enrollment inquiries and forwards them to our email inbox.</li>
-                    <li><strong>Google</strong> provides Google Forms (some sign-up and contact forms) and Google Fonts (the website loads its typeface from Google, which means Google receives your IP address and browser details). The EcoPrompt pages also load EcoPrompt&rsquo;s combined savings numbers from our service on Google Cloud.</li>
+                    <li><strong>Google</strong> provides Google Forms (some sign-up and contact forms). The EcoPrompt pages also load EcoPrompt&rsquo;s combined savings numbers from our service on Google Cloud.</li>
                     <li>Our <strong>hosting provider</strong> serves the website.</li>
                 </ul>
                 <p>We may also disclose information when required by law.</p>
@@ -87,7 +86,7 @@ COOKIES = '''
                 <p>It stores one item in your browser&rsquo;s local storage, named <code>theme</code>, to remember whether you chose light or dark display. It never leaves your device, and you can clear it in your browser settings.</p>
 
                 <h2>Third-party services</h2>
-                <p>The website loads its typeface from Google Fonts. Some pages link to services run by others, such as Google Forms, Formspree, the Chrome Web Store, Kleos, YouTube, Instagram and Facebook. When you visit those, they may set their own cookies under their own policies.</p>
+                <p>Some pages link to services run by others, such as Google Forms, Formspree, the Chrome Web Store, Kleos, YouTube, Instagram and Facebook. When you visit those, they may set their own cookies under their own policies.</p>
 
                 <h2>Changes</h2>
                 <p>If we add analytics or any other cookie in the future, we will update this page first.</p>
@@ -135,7 +134,7 @@ TERMS = '''
                 <p>Email <a href="mailto:hello@learntav.com">hello@learntav.com</a>.</p>
 '''
 
-page('legal/privacy/', 'Privacy Policy', 'How LearnTAV handles information collected through learntav.com.', 'Privacy Policy', 'What we collect through this website and how we use it.', PRIVACY, updated='December 25, 2026')
+page('legal/privacy/', 'Privacy Policy', 'How LearnTAV handles information collected through learntav.com.', 'Privacy Policy', 'What we collect through this website and how we use it.', PRIVACY, updated='December 29, 2026')
 page('legal/cookies/', 'Cookie Policy', 'LearnTAV does not set cookies of its own and currently uses no analytics or advertising cookies.', 'Cookie Policy', 'How this website uses cookies and browser storage.', COOKIES)
 page('legal/terms/', 'Terms of Service', 'Terms for using the LearnTAV website, courses and products.', 'Terms of Service', 'Terms for using LearnTAV services.', TERMS)
 print('legal ok')

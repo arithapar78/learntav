@@ -39,9 +39,6 @@ def head(title, desc, path, depth, ld=None, extra_head='', body_attrs=''):
     <link rel="icon" type="image/png" sizes="32x32" href="{up}assets/images/favicon-32x32.png"><link rel="icon" type="image/png" sizes="192x192" href="{up}assets/images/icon-192.png">
     <link rel="apple-touch-icon" href="{up}assets/images/apple-touch-icon.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
 
     <!-- Shared layout: resolves theme pre-paint, renders header/footer -->
     <script src="{up}assets/js/layout.js"></script>
@@ -97,7 +94,7 @@ def price_card(kind, up):
                'One-on-one pacing and project guidance, built around you.')
     extras = ('<li><span data-cfg="pricing.group.size">Up to 5 students</span> per group</li>' if g else
               '<li><strong>Personalized one-on-one pacing</strong></li><li><strong>Project guidance tailored to your goal</strong></li>')
-    return f'''<div class="price-card{'' if g else ' featured'} reveal">
+    return f'''<div class="price-card{'' if g else ' featured'}">
                     <span class="pill{'' if g else ' pill-brand'} price-tag">{label} course</span>
                     <p class="muted">{tagline}</p>
                     <div class="price-amount"><span class="num" data-cfg="pricing.{key}.total">${total}</span><span class="per">per person · full course</span></div>
@@ -111,7 +108,18 @@ def price_card(kind, up):
                         <li>A hands-on project</li>
                         {extras}
                     </ul>
-                    <a class="btn {'btn-outline' if g else 'btn-cta'} btn-lg" href="{up}enroll/index.html?plan={key}">Request a {label} spot {ICON['arrow']}</a>
+                    <a class="btn {'btn-outline' if g else 'btn-cta'} btn-lg" href="{up}enroll/index.html?plan={key}">Request a {label} spot</a>
+                </div>'''
+
+def offer(kind, up=''):
+    g = kind == 'group'
+    label, total = ('Group', '99') if g else ('Private', '199')
+    text = ('Learn alongside other beginners. <span data-cfg="pricing.group.size">Up to 5 students</span> per group.' if g
+            else 'One-on-one pacing, with project guidance built around you.')
+    return f'''<div class="offer">
+                    <div class="offer-top"><h3 class="h3">{label}</h3><span class="num" data-cfg="pricing.{kind}.total">${total}</span></div>
+                    <p>{text}</p>
+                    <a class="btn {'btn-outline' if g else 'btn-cta'} btn-lg" href="{up}enroll/index.html?plan={kind}">Request a {label.lower()} spot</a>
                 </div>'''
 
 COMPLETION = 'Whether you finish a deployed app depends on your project&rsquo;s scope and how your learning progresses. We&rsquo;ll help you choose a project that fits the four hours.'
@@ -126,35 +134,38 @@ def product(slug):
     return next(p for p in load_products() if p['slug'] == slug)
 
 def product_card(p, up):
-    """Equal-weight product card used on the home page and /products/."""
+    """Full-width product panel used on the home page and /products/.
+    Each product keeps its own colour (.pp-kleos, .pp-eco in product.css)."""
     v = p['visual']
+    def img(x):
+        return f'<img src="{up}{x["src"]}" alt="{x["alt"]}" width="{x["width"]}" height="{x["height"]}" loading="lazy" decoding="async">'
     if v['type'] == 'phone':
-        visual = (f'<div class="pcard-visual pcard-visual-phone"><div class="phone phone-sm">'
-                  f'<img src="{up}{v["src"]}" alt="{v["alt"]}" width="{v["width"]}" height="{v["height"]}" loading="lazy" decoding="async"></div></div>')
+        shots = [v] + ([v['second']] if v.get('second') else [])
+        visual = '<div class="pp-visual">' + ''.join(f'<div class="phone">{img(x)}</div>' for x in shots) + '</div>'
+        note = ' Screens show sample entries.'
     else:
-        chips = ''.join(f'<li class="pill">{c}</li>' for c in v.get('chips', []))
-        visual = (f'<div class="pcard-visual pcard-visual-icon"><img src="{up}{v["src"]}" alt="{v["alt"]}" width="96" height="96" loading="lazy" decoding="async">'
-                  f'<ul class="pcard-chips" aria-label="What it includes">{chips}</ul></div>')
+        visual = f'<div class="pp-visual">{img(v)}</div>'
+        note = ''
     sec = p['secondaryCta']
     ext = sec.get('external', True)
     sec_href = sec['url'] if ext else up + sec['url']
     sec_attrs = ' target="_blank" rel="noopener noreferrer"' if ext else ''
     extra = p.get('extraCta')
     extra_btn = f'\n                            <a class="btn btn-outline" href="{up}{extra["url"]}">{extra["label"]}</a>' if extra else ''
-    meaning = f'\n                        <p class="name-meaning">{p["meaning"]}</p>' if p.get('meaning') else ''
-    return f'''<article class="pcard reveal" id="product-{p['slug']}">
-                    {visual}
-                    <div class="pcard-body">
-                        <span class="pill pill-brand pcard-badge">{p['badge']}</span>
-                        <h3 class="h3">{p['name']}</h3>{meaning}
-                        <p class="pcard-tagline">{p['tagline']}</p>
-                        <p>{p['description']}</p>
-                        <p class="small muted">{p['meta']}</p>
+    meaning = f'\n                        <p class="small">{p["meaning"]}</p>' if p.get('meaning') else ''
+    theme = {'kleos': 'pp-kleos', 'ecoprompt': 'pp-eco'}[p['slug']]
+    return f'''<article class="pp {theme}" id="product-{p['slug']}">
+                    <div class="pp-body">
+                        <h3 class="h2">{p['name']}</h3>
+                        <p class="pp-tagline">{p['tagline']}</p>
+                        <p>{p['description']}</p>{meaning}
                         <div class="btn-row">
-                            <a class="btn btn-primary" href="{up}{p['detailPath']}index.html">{p['primaryCta']} {ICON['arrow']}</a>
+                            <a class="btn btn-primary" href="{up}{p['detailPath']}index.html">{p['primaryCta']}</a>
                             <a class="btn btn-outline" href="{sec_href}"{sec_attrs}>{sec['label']}</a>{extra_btn}
                         </div>
+                        <p class="small">{p['meta']}{note}</p>
                     </div>
+                    {visual}
                 </article>'''
 
 def product_cards(up):
