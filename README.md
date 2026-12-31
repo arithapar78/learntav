@@ -20,11 +20,11 @@ python3 -m http.server 8000     # then open http://localhost:8000
 The certificate price. After editing it, update `PRICE` in `scripts/build/pages_course.py` and the terms and contact pages, re-run the generators and run `node scripts/check-site.mjs`.
 
 ## Vibe Coding 101 (free video course)
-Lessons are listed in `data/vibe-coding-101.json`. A lesson with no video shows a "Video coming soon" placeholder. To publish one, add `<id>.mp4`, `<id>.jpg` and `<id>.vtt` to `assets/video/vibe-coding-101/`, set `"video": true` and `"length"`, and run the generators. The certificate's payment button is a placeholder.
+Lessons are listed in `data/vibe-coding-101.json`. `"links"` names the products shown under it as "Links to products used in this video" (addresses: `LINKS` in `scripts/build/pages_course.py`). A lesson with no video shows a "Video coming soon" placeholder. When you replace a video, raise `VIDEO_V` in the same file. To publish one, add `<id>.mp4`, `<id>.jpg` and `<id>.vtt` to `assets/video/vibe-coding-101/`, set `"video": true` and `"length"`, and run the generators. The certificate's payment button is a placeholder.
 
 ## Rules we follow
 No analytics, no payments on the site, no unverified testimonials or statistics. See `docs/AUDIT-NOTES.md`.
 
 ## Deploy
-CSS and JS links carry a version (`?v=20261231`). When you change a CSS or JS file, replace that number everywhere (HTML, `scripts/build/*.py`, the two `@import` lines in `modern.css`), or returning visitors get new pages with old styles.
+CSS and JS links carry a version (`?v=202612312`). When you change a CSS or JS file, replace that number everywhere (HTML, `scripts/build/*.py`, the two `@import` lines in `modern.css`), or returning visitors get new pages with old styles.
 Static hosting from `main` (see CNAME). Commit and push only after review.

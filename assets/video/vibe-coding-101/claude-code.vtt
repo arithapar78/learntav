@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00.900 --> 00:04.800
+In this video, you're going to build a small working app with Claude.
+
+00:04.820 --> 00:07.530
+And you won't have to install a thing.
+
+00:07.680 --> 00:12.860
+When you ask Claude to build something, it opens it in a window next to your chat.
+
+00:12.880 --> 00:14.730
+That's called an artifact.
+
+00:14.880 --> 00:18.860
+And it isn't just a picture of an app. It really runs.
+
+00:18.880 --> 00:20.890
+You can click it, right there.
+
+00:21.040 --> 00:25.110
+So think of the chat as the kitchen, and the artifact as the plate.
+
+00:25.260 --> 00:31.450
+Let's build a study timer. We'll use our recipe: the goal, the context, the format,
+
+00:31.470 --> 00:32.600
+and the limits.
+
+00:32.750 --> 00:37.240
+Claude writes the code, and there it is. There's your timer.
+
+00:37.390 --> 00:41.960
+Now, test it. Press start. Is it counting down? Lovely.
+
+00:42.110 --> 00:46.090
+Next, ask for one change. Just one. Because if you ask for ten,
+
+00:46.110 --> 00:49.460
+and something breaks, you won't know which one did it.
+
+00:49.610 --> 00:54.470
+One quick tip, before you press send. EcoPrompt, our free tool,
+
+00:54.490 --> 01:00.320
+cuts out the extra words, so Claude has less to read. The link is under this video.
+
+01:00.470 --> 01:04.690
+Now, at some point, something will break. And when it does, don't just say,
+
+01:04.710 --> 01:05.760
+it doesn't work.
+
+01:05.910 --> 01:10.210
+Say what you did, what you expected, and what happened instead.
+
+01:10.230 --> 01:12.620
+Now Claude has something to go on.
+
+01:12.770 --> 01:17.480
+Want to show it to someone? Open the artifact, and look for the Share button.
+
+01:17.630 --> 01:20.570
+Building something bigger? Keep it in a Project,
+
+01:20.590 --> 01:23.000
+so all your notes and files stay together.
+
+01:23.150 --> 01:26.010
+And when you outgrow the chat, there's Claude Code,
+
+01:26.030 --> 01:31.060
+which works on whole folders of code. You'll need a paid plan for that one.
+
+01:31.210 --> 01:37.670
+Right, your turn. Pause here, and build a timer, or a quiz, or a tip calculator.
+
+01:37.690 --> 01:38.767
+Small is good.

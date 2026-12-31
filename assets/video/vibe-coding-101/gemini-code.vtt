@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00.900 --> 00:04.800
+In this video, you'll build a small app with Gemini, from Google,
+
+00:04.820 --> 00:07.290
+using a tool called Canvas.
+
+00:07.440 --> 00:10.890
+Canvas is a workspace that opens up beside your chat.
+
+00:11.040 --> 00:14.810
+You'll find it in the tools menu, near the box where you type.
+
+00:14.960 --> 00:19.590
+So the chat is where you talk, and Canvas is the table where the thing gets built.
+
+00:19.740 --> 00:22.550
+Let's build a bill splitter, for dinner with friends.
+
+00:22.700 --> 00:26.230
+Gemini writes the code, and shows you a preview you can click.
+
+00:26.380 --> 00:30.890
+Test it with numbers you can check in your head. Sixty dollars, no tip,
+
+00:30.910 --> 00:33.160
+three people. That's twenty each.
+
+00:33.310 --> 00:37.850
+And it works! Now try a twenty percent tip. That's seventy two dollars,
+
+00:37.870 --> 00:39.460
+so twenty four each.
+
+00:39.610 --> 00:43.990
+One quick tip, before you press send. EcoPrompt, our free tool,
+
+00:44.010 --> 00:49.520
+cuts out the extra words, so Gemini has less to read. The link is under this video.
+
+00:49.670 --> 00:54.040
+Now, try to break it. Go on. Type in zero people.
+
+00:54.190 --> 00:56.520
+Type a word, where a number should go.
+
+00:56.670 --> 01:02.020
+Try it on a really small screen. And then tell Gemini exactly what went wrong.
+
+01:02.170 --> 01:07.620
+Gemini can start from a picture, too. Sketch your app on paper, and take a photo.
+
+01:07.770 --> 01:12.320
+Even a messy drawing can explain a layout better than a whole paragraph.
+
+01:12.470 --> 01:17.258
+Your turn. Sketch an app on paper, take a photo, and ask Gemini to build it.

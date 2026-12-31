@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00.900 --> 00:04.720
+In this video, you'll use ChatGPT to make a real web page,
+
+00:04.740 --> 00:07.370
+and you'll open it on your own computer.
+
+00:07.520 --> 00:11.260
+Websites often have lots of files. So for your first one,
+
+00:11.280 --> 00:13.530
+ask for everything in a single file.
+
+00:13.680 --> 00:17.260
+That file is called index dot HTML.
+
+00:17.280 --> 00:20.540
+HTML is just the language that web pages are written in.
+
+00:20.690 --> 00:26.440
+One file is like a lunchbox. Everything's inside, and nothing gets lost.
+
+00:26.590 --> 00:31.640
+Let's make some flashcards. And notice, the prompt says, one HTML file.
+
+00:31.790 --> 00:37.400
+Copy the code, paste it into a plain text file, and save it as index dot HTML.
+
+00:37.550 --> 00:42.200
+Now double click the file. It opens in your browser, and look, it works!
+
+00:42.350 --> 00:46.500
+Then ask for one change, and swap the old code for the new code.
+
+00:46.650 --> 00:51.240
+One quick tip, before you press send. EcoPrompt, our free tool,
+
+00:51.260 --> 00:57.410
+cuts out the extra words, so ChatGPT has less to read. The link is under this video.
+
+00:57.560 --> 01:01.730
+Here's a great habit. Ask ChatGPT to explain what it just wrote.
+
+01:01.880 --> 01:05.620
+You don't have to memorize it. But once you know which line does what,
+
+01:05.640 --> 01:08.110
+you're a much better director.
+
+01:08.260 --> 01:13.200
+Are you stuck? Send a screenshot of the problem. A picture often says it faster.
+
+01:13.350 --> 01:17.810
+Going round in circles? Start a new chat, paste in your latest code,
+
+01:17.830 --> 01:19.760
+and describe the goal again.
+
+01:19.910 --> 01:25.010
+And for bigger projects, have a look at Codex. That's OpenAI's coding agent,
+
+01:25.030 --> 01:27.740
+and what you can use depends on your plan.
+
+01:27.890 --> 01:31.710
+Your turn. Make a one file page about something you love,
+
+01:31.730 --> 01:33.356
+and open it in your browser.

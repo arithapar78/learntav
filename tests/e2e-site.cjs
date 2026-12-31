@@ -23,11 +23,13 @@ const ok = (c, m) => { if (c) { pass++; console.log('  ✓', m); } else { fail++
   await p.goto(BASE + '/'); await p.goto(COURSE + '#path-claude'); ok(await p.locator('#path-claude').isVisible(), 'a link can open a path');
   for (const l of all.filter(x => x.video)) {
     const v = p.locator(`#${l.id} video`), btn = p.locator(`[data-done="${l.id}"]`);
+    const tab = p.locator('#tab-' + l.id.split('-')[0]); if (await tab.count()) await tab.click();
     const files = await v.evaluate(e => [e.poster, e.querySelector('source').src, e.querySelector('track').src]);
-    for (const f of files) ok((await p.request.head(f)).ok(), 'file exists: ' + f.split('/').pop());
+    for (const f of files) ok((await p.request.head(f)).ok(), 'file exists: ' + f.split('/').pop().split('?')[0]);
     await v.evaluate(e => e.dispatchEvent(new Event('ended'))); ok(await btn.getAttribute('aria-pressed') === 'true', l.id + ' marked watched when it ends');
     await btn.click(); ok(await btn.getAttribute('aria-pressed') === 'false', l.id + ' can be unmarked');
   }
+  for (const l of all.filter(x => x.links)) ok(await p.locator(`#${l.id} .lesson-links h4`).count() === 1 && await p.locator(`#${l.id} .lesson-links a`).count() >= l.links.length, l.id + ' has its product links');
   await c.close();
 
   console.log('2. certificate');
