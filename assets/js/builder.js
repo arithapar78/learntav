@@ -1,4 +1,4 @@
-/* Home hero demo: one idea becomes an app across the four sessions.
+/* Home hero demo: one idea becomes an app in four steps.
    Plays through once on load, stops the moment anyone touches it, and
    does not play under reduced motion. The plant list really works. */
 (function () {

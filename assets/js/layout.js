@@ -231,7 +231,7 @@
 '                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>\n' +
 '                </svg>\n' +
 '            </button>\n' +
-'            <a href="' + url('enroll/index.html') + '" class="btn btn-on-navy">Start learning</a>\n' +
+'            <a href="' + url('education/vibe-coding-101/index.html') + '" class="btn btn-on-navy">Start learning</a>\n' +
 '            <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">\n' +
 '                <span></span>\n' +
 '                <span></span>\n' +
@@ -254,7 +254,7 @@
             return link;
         }).join('\n') + '\n' +
 '        <a href="' + url('contact/index.html') + '" class="mobile-link">Contact</a>\n' +
-'        <a href="' + url('enroll/index.html') + '" class="btn btn-primary btn-lg mobile-cta">Start learning</a>\n' +
+'        <a href="' + url('education/vibe-coding-101/index.html') + '" class="btn btn-primary btn-lg mobile-cta">Start learning</a>\n' +
 '    </nav>\n' +
 '</div>';
     }
@@ -270,7 +270,7 @@
             links: [
                 { label: 'Vibe Coding 101', href: 'education/vibe-coding-101/index.html' },
                 { label: 'Pricing', href: 'pricing/index.html' },
-                { label: 'Start learning', href: 'enroll/index.html' },
+                { label: 'Certificate', href: 'education/vibe-coding-101/certificate/index.html' },
                 { label: 'Learning Paths', href: 'education/paths/index.html' }
             ]
         },

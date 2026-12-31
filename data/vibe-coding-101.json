@@ -1,0 +1,21 @@
+{
+  "groups": [
+    { "id": "intro", "name": "Start here", "lessons": [
+      { "id": "intro-1", "title": "What is Vibe Coding 101?", "blurb": "What vibe coding means, what you can make with it, and how this course works.", "video": null },
+      { "id": "intro-2", "title": "Talk to AI so it gets you", "blurb": "One simple recipe for prompts that works in every AI tool, plus three safety habits.", "video": null } ] },
+    { "id": "claude", "name": "Claude", "lessons": [
+      { "id": "claude-code", "skill": "Coding", "title": "Build your first app", "blurb": "Make a small working app beside your chat, then fix it one change at a time.", "video": null },
+      { "id": "claude-social", "skill": "Social media", "title": "Posts that sound like you", "blurb": "Teach Claude your voice, then turn one idea into a week of posts.", "video": null },
+      { "id": "claude-content", "skill": "Content", "title": "Make great content", "blurb": "Outline, draft and polish scripts and newsletters, with Claude as your editor.", "video": null } ] },
+    { "id": "chatgpt", "name": "ChatGPT", "lessons": [
+      { "id": "chatgpt-code", "skill": "Coding", "title": "Build your first web page", "blurb": "Get a working page in one file, open it on your computer, and improve it.", "video": null },
+      { "id": "chatgpt-social", "skill": "Social media", "title": "Plan a month of posts", "blurb": "Pick three themes, build a simple calendar, and write better first lines.", "video": null },
+      { "id": "chatgpt-content", "skill": "Content", "title": "Images and content", "blurb": "Describe pictures clearly, change them by asking, and turn one piece into many.", "video": null } ] },
+    { "id": "gemini", "name": "Gemini", "lessons": [
+      { "id": "gemini-code", "skill": "Coding", "title": "Build with Canvas", "blurb": "Build a small app you can see and click, then try to break it.", "video": null },
+      { "id": "gemini-social", "skill": "Social media", "title": "Social posts and Skills", "blurb": "Save your best instructions once, and check facts before you post.", "video": null },
+      { "id": "gemini-content", "skill": "Content", "title": "Images and video", "blurb": "Plan your shots first, then create images and short clips that match.", "video": null } ] },
+    { "id": "final", "name": "Finish", "lessons": [
+      { "id": "final", "title": "Put it all together", "blurb": "Plan one real project that uses all three skills. Then claim your certificate.", "video": null } ] }
+  ]
+}

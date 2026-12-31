@@ -1,5 +1,6 @@
 from lib import *
-x = head('Learning Paths | LearnTAV','Where to start learning to build with AI. Begin with Vibe Coding 101, four live one-hour sessions.','education/paths/',2)
+from pages_course import PRICE
+x = head('Learning Paths | LearnTAV','Where to start with AI. Vibe Coding 101 is a free video course with a path each for Claude, ChatGPT and Gemini.','education/paths/',2)
 x += f'''
     <section class="page-header"><div class="container"><div class="page-header-content">
         <h1 class="page-title">Learning paths</h1>
@@ -7,20 +8,15 @@ x += f'''
     </div></div></section>
 
     <section class="section"><div class="container">
-        <div class="grid-2">
-            <div class="card">
-                <span class="pill pill-brand" style="margin-bottom: var(--space-4); display:inline-flex">Start here</span>
-                <h2 class="h3">Beginner path: Vibe Coding 101</h2>
-                <p>For anyone new to AI and app building. Four live one-hour sessions, ending in a hands-on project.</p>
-                <ul class="tick-list" style="margin: var(--space-4) 0"><li>Group <span data-cfg="pricing.group.total">$99</span> or private <span data-cfg="pricing.private.total">$199</span> per person, full course</li><li>No coding experience required</li></ul>
-                <a class="btn btn-cta" href="../vibe-coding-101/index.html">Course details</a>
-            </div>
-            <div class="card placeholder-card">
-                <h2 class="h3">What&rsquo;s next</h2>
-                <p>Further programs aren&rsquo;t scheduled yet. If you finish Vibe Coding 101 and want to go deeper, or want a custom learning plan for a team, get in touch.</p>
-                <a class="btn btn-outline" href="../../contact/index.html">Talk to us</a>
-            </div>
-        </div>
+        <div class="section-head"><h2 class="h2">Vibe Coding 101</h2>
+        <p class="lead">Start with the two intro videos, then choose the AI tool you want to learn. Every path covers coding, social media and content.</p></div>
+        <ul class="rows">
+            <li><a href="../vibe-coding-101/index.html#start"><strong>Intro</strong><span>What vibe coding is, and how to ask an AI for what you want.</span>{ICON['arrow']}</a></li>
+            <li><a href="../vibe-coding-101/index.html#path-claude"><strong>Claude path</strong><span>Three videos.</span>{ICON['arrow']}</a></li>
+            <li><a href="../vibe-coding-101/index.html#path-chatgpt"><strong>ChatGPT path</strong><span>Three videos.</span>{ICON['arrow']}</a></li>
+            <li><a href="../vibe-coding-101/index.html#path-gemini"><strong>Gemini path</strong><span>Three videos.</span>{ICON['arrow']}</a></li>
+            <li><a href="../vibe-coding-101/index.html#finish"><strong>Finish</strong><span>One last video, and an optional certificate for {PRICE}.</span>{ICON['arrow']}</a></li>
+        </ul>
     </div></section>
 '''
 x += foot(2)

@@ -6,7 +6,7 @@ const { chromium, devices } = require(process.env.PLAYWRIGHT_PATH || 'playwright
 const fs = require('fs'), path = require('path');
 const BASE = 'http://localhost:8765';
 const pages = [];
-(function walk(d){ for (const e of fs.readdirSync(d,{withFileTypes:true})) { if (['website-backup','node_modules','.git','docs','tests','scripts','memory-bank','data'].includes(e.name)) continue; const p=path.join(d,e.name); if(e.isDirectory()) walk(p); else if(e.name.endsWith('.html')) pages.push('/'+p.replace(/index\.html$/,'')); } })('.');
+(function walk(d){ for (const e of fs.readdirSync(d,{withFileTypes:true})) { if (['website-backup','node_modules','.git','docs','tests','scripts','memory-bank','data'].includes(e.name)) continue; const p=path.join(d,e.name); if(e.isDirectory()) walk(p); else if(e.name.endsWith('.html') && d!=='enroll') pages.push('/'+p.replace(/index\.html$/,'')); } })('.');
 let bad = 0; const fail = (m)=>{ bad++; console.log('  ✗', m); };
 (async () => {
   const b = await chromium.launch();
@@ -41,9 +41,8 @@ let bad = 0; const fail = (m)=>{ bad++; console.log('  ✗', m); };
   await p.focus('.nav-menu-btn'); await p.keyboard.press('Enter'); if(!(await p.locator('#productsMenu').isVisible())) fail('Products dropdown does not open with Enter'); else console.log('  ✓ Products dropdown opens with keyboard');
   await p.keyboard.press('Tab'); const inMenu = await p.evaluate(()=>document.activeElement.closest('#productsMenu')!==null); if(!inMenu) fail('Tab does not move into dropdown'); else console.log('  ✓ Tab moves into dropdown links');
   await p.keyboard.press('Escape'); if(await p.locator('#productsMenu').isVisible()) fail('Esc does not close dropdown'); else console.log('  ✓ Esc closes dropdown');
-  // focus visible on form control
-  await p.goto(BASE+'/enroll/'); await p.focus('#f-name'); const outline = await p.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle); if(outline==='none') fail('no focus outline on form field'); else console.log('  ✓ form field shows focus outline');
-  // form labels
-  const unlabeled = await p.evaluate(()=>[...document.querySelectorAll('#enrollForm input:not([type=hidden]):not([name=_gotcha]), #enrollForm select, #enrollForm textarea')].filter(e=>!e.labels||!e.labels.length).map(e=>e.name)); if(unlabeled.length) fail('unlabeled fields: '+unlabeled); else console.log('  ✓ every enrollment field has a label');
+  // focus visible and label on the certificate name field
+  await p.goto(BASE+'/education/vibe-coding-101/certificate/'); await p.focus('#cert-name'); const outline = await p.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle); if(outline==='none') fail('no focus outline on form field'); else console.log('  ✓ form field shows focus outline');
+  if(!(await p.evaluate(()=>document.querySelector('#cert-name').labels.length))) fail('certificate name field has no label'); else console.log('  ✓ certificate name field has a label');
   await b.close(); console.log(bad? `\n${bad} issue(s)`:'\nall page QA checks passed'); process.exit(bad?1:0);
 })();

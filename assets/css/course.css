@@ -1,0 +1,85 @@
+/* Vibe Coding 101: lessons, path tabs, certificate. */
+.course-hero { padding-bottom: var(--space-16); }
+.route { list-style: none; counter-reset: r; display: grid; }
+.route li { counter-increment: r; position: relative; display: grid; gap: var(--space-1); padding: 0 0 var(--space-6) 60px; color: var(--text-on-dark-muted); }
+.route li::before { content: counter(r); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-400); color: var(--brand-900); font: 700 1.125rem/1 var(--font-display); }
+.route li:not(:last-child)::after { content: ''; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--accent-400); opacity: .45; }
+.route li:last-child { padding-bottom: 0; }
+.route strong { color: #fff; font: 700 1.375rem/1.8 var(--font-display); }
+.route-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.route-tools a { color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: var(--radius-full); padding: var(--space-2) var(--space-4); min-height: 44px; display: inline-flex; align-items: center; }
+.route-tools a:hover { background: rgba(255,255,255,.12); }
+
+.lessons { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-10) var(--space-6); }
+.lessons-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.lessons-1 { grid-template-columns: minmax(0,1fr); }
+.lesson { scroll-margin-top: 96px; }
+.lesson > p { color: var(--text-secondary); }
+.lesson .h3 { margin: var(--space-1) 0 var(--space-2); }
+.lesson-frame { display: block; width: 100%; aspect-ratio: 16/9; border-radius: var(--radius-xl); background: var(--brand-900); margin-bottom: var(--space-4); }
+.lesson-soon { position: relative; overflow: hidden; color: #fff; }
+.lesson-num { position: absolute; right: 4%; bottom: -.16em; font: 800 clamp(7rem, 15vw, 11rem)/1 var(--font-display); color: var(--brand-800); }
+.lesson-play { position: absolute; left: 24px; top: 24px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--accent-400); color: var(--accent-400); }
+.lesson-play svg { width: 26px; height: 26px; }
+.lesson-label { position: absolute; left: 24px; bottom: 20px; font-weight: 600; }
+.lesson > .lesson-skill { color: var(--text-accent); font-weight: 600; }
+.lesson-meta { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-3); }
+.lesson-done { font: inherit; font-weight: 600; color: var(--text-link); background: none; border: 1px solid var(--border-strong); border-radius: var(--radius-full); padding: 0 var(--space-4); min-height: 44px; cursor: pointer; }
+.lesson-done[aria-pressed="true"] { background: var(--surface-brand-tint); border-color: transparent; }
+
+.path-tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-8); }
+.path-tabs[hidden] { display: none; }
+.path-tabs button { flex: 1; max-width: 240px; min-height: 60px; font: 700 1.25rem/1 var(--font-display); color: var(--text-primary); background: var(--surface-raised); border: 2px solid var(--border-default); border-radius: var(--radius-xl); cursor: pointer; }
+.path-tabs button:hover { border-color: var(--text-link); }
+.path-tabs button[aria-selected="true"] { background: var(--brand-700); border-color: var(--brand-700); color: #fff; }
+.path-panel { scroll-margin-top: 170px; }
+.path-panel + .path-panel { margin-top: var(--space-12); }
+.path-name { margin-bottom: var(--space-4); }
+.js-paths .path-name { display: none; }
+.js-paths .path-panel + .path-panel { margin-top: 0; }
+
+.finish-grid .h2 { margin-bottom: var(--space-6); }
+.finish-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: var(--space-12); align-items: start; }
+.cert-caption { color: var(--text-secondary); margin: var(--space-5) 0; }
+
+/* The certificate is always light, like paper. Sizes follow its own width. */
+.cert-wrap { container-type: inline-size; }
+.cert { margin: 0; position: relative; aspect-ratio: 11/8.5; display: grid; grid-template-columns: 27% minmax(0,1fr); background: #fff; color: #001146; border: 1px solid var(--border-default); box-shadow: 0 1.5cqw 4cqw rgba(0,17,70,.18); overflow: hidden; }
+.cert p, .cert dl, .cert dd { margin: 0; }
+.cert-side { background: #001146; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2cqw; border-right: .8cqw solid #2BE3CE; }
+.cert-side img { width: 17cqw; height: auto; }
+.cert .cert-brand { font: 700 4.4cqw/1.1 var(--font-display); margin-top: 1.6cqw; color: #fff; }
+.cert-brand span { color: #2BE3CE; }
+.cert .cert-motto { font-size: 1.55cqw; color: #C9D8F7; margin-top: .8cqw; }
+.cert-main { position: relative; margin: 2.2cqw; padding: 7cqw 4.4cqw 0; border: .2cqw solid #9CC0FF; }
+.cert .cert-title { font: 700 5.1cqw/1.05 var(--font-display); letter-spacing: -.02em; color: #001146; white-space: nowrap; }
+.cert .cert-small { font-size: 2.1cqw; color: #475880; margin-top: 6.4cqw; }
+.cert .cert-name { font: 700 6.6cqw/1.15 var(--font-display); color: #0A4FD6; padding-bottom: 1.2cqw; border-bottom: .2cqw solid #001146; margin-top: .8cqw; min-height: 9cqw; overflow-wrap: anywhere; }
+.cert-name.long { font-size: 4.1cqw; line-height: 1.85; }
+.cert-name.longer { font-size: 2.5cqw; line-height: 1.5; padding-top: 3.8cqw; }
+.cert .cert-text { font-size: 2.3cqw; line-height: 1.55; color: #2B3A63; margin-top: 3cqw; }
+.cert-text strong { color: #001146; }
+.cert-facts { position: absolute; left: 4.4cqw; bottom: 3.6cqw; display: flex; gap: 3cqw; }
+.cert-facts dt { font-size: 1.4cqw; color: #475880; }
+.cert-facts dd { font-size: 1.75cqw; font-weight: 600; color: #001146; white-space: nowrap; }
+.cert-seal { position: absolute; right: 2.4cqw; bottom: 2.4cqw; width: 13.5cqw; height: 13.5cqw; }
+.cert .cert-sample { position: absolute; right: 2.2cqw; top: 1.8cqw; font-size: 1.6cqw; font-weight: 600; line-height: 1; color: #8A4B00; background: #FFF0C2; padding: .7cqw 1.2cqw; border-radius: 1cqw; }
+
+.cert-grid { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(280px,1fr); gap: var(--space-12); align-items: start; }
+.cert-form { display: grid; gap: var(--space-3); }
+.cert-form label { font-weight: 600; }
+.cert-form input { font: inherit; min-height: 52px; padding: 0 var(--space-4); border: 1px solid var(--border-strong); border-radius: var(--radius-xl); background: var(--surface-page); color: var(--text-primary); width: 100%; }
+.cert-form .h3 { margin-top: var(--space-5); }
+.need { list-style: none; display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.need li { padding-left: 34px; position: relative; color: var(--text-secondary); }
+.need li::before { content: ''; position: absolute; left: 0; top: .15em; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border-strong); }
+.need li.done::before { background: var(--accent-600); border-color: var(--accent-600); }
+.need li.done::after { content: ' (done)'; }
+.cert-form .btn:disabled { background: var(--surface-sunken); color: var(--text-muted); border: 1px dashed var(--border-strong); cursor: not-allowed; opacity: 1; }
+
+@media (max-width: 900px) {
+    .finish-grid, .cert-grid { grid-template-columns: minmax(0,1fr); }
+    .lessons { grid-template-columns: minmax(0,1fr); }
+}
+@media (min-width: 600px) and (max-width: 900px) { .lessons-2 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 480px) { .path-tabs button { font-size: 1.0625rem; min-height: 52px; } }
