@@ -1,7 +1,7 @@
 {
   "groups": [
     { "id": "intro", "name": "Start here", "lessons": [
-      { "id": "intro-1", "title": "What is Vibe Coding 101?", "blurb": "What vibe coding means, what you can make with it, and how this course works.", "video": null },
+      { "id": "intro-1", "title": "What is Vibe Coding 101?", "blurb": "What vibe coding means, what you can make with it, and how this course works.", "video": true, "length": "1:11" },
       { "id": "intro-2", "title": "Talk to AI so it gets you", "blurb": "One simple recipe for prompts that works in every AI tool, plus three safety habits.", "video": null } ] },
     { "id": "claude", "name": "Claude", "lessons": [
       { "id": "claude-code", "skill": "Coding", "title": "Build your first app", "blurb": "Make a small working app beside your chat, then fix it one change at a time.", "video": null },
