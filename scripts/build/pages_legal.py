@@ -99,7 +99,7 @@ COOKIES = '''
 '''
 
 TERMS = '''
-                <p>These are the rules for using LearnTAV&rsquo;s website, products, courses and services, in plain words. By using any of them, you agree to these terms. If you do not agree, please do not use them.</p>
+                <p>These are the rules for using LearnTAV&rsquo;s website, products, courses and services, in plain words. LearnTAV is run by LearnTAV LLC (&ldquo;LearnTAV&rdquo;, &ldquo;we&rdquo; or &ldquo;us&rdquo;). By using anything listed here, you agree to these terms. If you do not agree, please do not use them.</p>
 
                 <h2>The short version</h2>
                 <ul>
@@ -158,11 +158,19 @@ TERMS = '''
                 <h2 id="courses">5. Courses</h2>
                 <ul>
                     <li><strong>Inquiries are not bookings.</strong> Sending the enrollment form is an inquiry only. A place is not confirmed until we reply and agree the details with you.</li>
-                    <li><strong>Price and payment.</strong> Prices on this website are per student for the full course. This website does not take payments. We arrange payment with you directly, and we will tell you how payment, rescheduling and refunds work before you pay.</li>
+                    <li><strong>Price and payment.</strong> Prices on this website are per student for the full course. This website does not take payments. We arrange payment with you directly.</li>
                     <li><strong>Costs not included.</strong> Course prices do not include AI subscriptions, API credits, hosting, domains or other tools. Their providers set those prices.</li>
                     <li><strong>Results vary.</strong> What a student finishes depends on the project and their progress. We do not guarantee a completed app or any other result.</li>
                     <li><strong>Your project is yours.</strong> Students own the work they create in a course. Our lesson materials stay ours, and you may use them for your own learning.</li>
                 </ul>
+                <h3 id="refunds">Course refunds</h3>
+                <ul>
+                    <li><strong>Before the first session:</strong> cancel for any reason and get a full refund.</li>
+                    <li><strong>After the course starts:</strong> cancel at any time and get a refund for the sessions that have not been held yet. For example, if you cancel a four-session course after one session, we refund three quarters of the price.</li>
+                    <li><strong>Missed sessions:</strong> a session that we held but the student missed is not refunded.</li>
+                    <li><strong>If we cancel:</strong> we offer a new time, or refund any session we do not hold.</li>
+                </ul>
+                <p>To cancel, email <a href="mailto:hello@learntav.com">hello@learntav.com</a>. We count from when you send the email, and send the refund within 14 days, the same way you paid where possible.</p>
 
                 <h2>6. Custom builds and consulting</h2>
                 <p>We scope and quote each project individually. The price, timeline, what we deliver and who owns it are whatever we agree with you in writing. Asking for a quote does not commit either of us.</p>
@@ -196,11 +204,14 @@ TERMS = '''
                 <p>As far as the law allows, LearnTAV is not responsible for indirect or consequential losses, or for lost data, profits or opportunities, that come from using our website, products or services.</p>
                 <p>Nothing in these terms takes away rights that the law says cannot be taken away, including your rights as a consumer.</p>
 
-                <h2>14. Changes to these terms</h2>
+                <h2>14. Which law applies</h2>
+                <p>The laws of Massachusetts, USA, apply to these terms. If you live somewhere else, you keep any consumer protections that your local law says cannot be taken away. If something goes wrong, please email us first so we can try to fix it.</p>
+
+                <h2>15. Changes to these terms</h2>
                 <p>We may update these terms, and we will change the date at the top when we do. The new terms apply from that date and do not change what you already paid for. If you keep using our products after that, the new terms apply to you.</p>
 
                 <h2>Contact</h2>
-                <p>Questions, or a problem to report? Email <a href="mailto:hello@learntav.com">hello@learntav.com</a>. Our <a href="../privacy/index.html">Privacy Policy</a> and <a href="../cookies/index.html">Cookie Policy</a> cover how this website handles information.</p>
+                <p>LearnTAV LLC. Questions, or a problem to report? Email <a href="mailto:hello@learntav.com">hello@learntav.com</a>. Our <a href="../privacy/index.html">Privacy Policy</a> and <a href="../cookies/index.html">Cookie Policy</a> cover how this website handles information.</p>
 '''
 
 page('legal/privacy/', 'Privacy Policy', 'How LearnTAV handles information collected through learntav.com.', 'Privacy Policy', 'What we collect through this website and how we use it.', PRIVACY, updated='December 29, 2026')
