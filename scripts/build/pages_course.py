@@ -21,6 +21,7 @@ FAQ = [
  ('Which path should I pick?', '<p>If you already use Claude, ChatGPT or Gemini, start with that one. The skills carry over, so there&rsquo;s no wrong choice. You can do more than one.</p>'),
  ('How do I get the certificate?', f'<p>Watch the two intro videos, all three videos in one path, and the final video. The certificate is {PRICE}. Payment isn&rsquo;t open yet, so nobody can be charged today.</p>'),
  ('Do I have to pay for the AI tools?', '<p>Claude, ChatGPT and Gemini all have free plans with limits. Some features need a paid plan, and the companies that run them set those prices. We aren&rsquo;t connected with them.</p>'),
+ ('Who made the videos?', '<p>LearnTAV made them with AI. The voice you hear is computer-generated, and the videos have captions.</p>'),
  ('Is there an age limit?', '<p>Our videos are for everyone. The AI tools have their own age rules, and Claude is for adults 18 and over. If you&rsquo;re under 18, check with a parent or guardian before you sign up for any of them.</p>'),
 ]
 
@@ -65,7 +66,7 @@ SEAL = '''<svg class="cert-seal" viewBox="0 0 120 120" aria-hidden="true" focusa
 def certificate(up, name='Your Name'):
     return f'''<div class="cert-wrap"><figure class="cert" aria-label="Sample LearnTAV certificate of achievement">
                     <div class="cert-side">
-                        <img src="{up}assets/images/logo-symbol.png" alt="" width="208" height="145">
+                        <img src="{up}assets/images/logo-symbol-large.png" alt="" width="520" height="357">
                         <p class="cert-brand">Learn<span>TAV</span></p>
                         <p class="cert-motto">Learning Takes a Village</p>
                     </div>
@@ -124,7 +125,7 @@ c += f'''
         <div class="container">
             <div class="section-head">
                 <h2 class="h2" id="start-title">Start here</h2>
-                <p class="lead">New videos are on the way. Each one appears here as soon as it&rsquo;s ready.</p>
+                <p class="lead">Watch the first video now. The rest will appear here as soon as they&rsquo;re ready.</p>
             </div>
             {lessons('intro', '../../', ' lessons-2')}
         </div>

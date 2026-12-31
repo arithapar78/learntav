@@ -86,7 +86,7 @@ home += f'''
         <div class="container">
             <div class="section-head">
                 <h2 class="h2" id="course-title">Vibe Coding 101: pick your AI, start building</h2>
-                <p class="lead">You describe what you want, check what the AI makes, and ask for changes until it works. Short videos show you how. The first ones are on the way.</p>
+                <p class="lead">You describe what you want, check what the AI makes, and ask for changes until it works. Short videos show you how. The first one is out now.</p>
             </div>
             <ul class="rows">
                 <li><a href="education/vibe-coding-101/index.html#path-claude"><strong>Claude</strong><span>Build an app beside your chat, write posts in your own voice, and use Claude as your editor.</span>{ICON['arrow']}</a></li>
