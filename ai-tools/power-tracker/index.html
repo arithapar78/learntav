@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="../../assets/css/modern.css?v=20261229">
     <link rel="stylesheet" href="../../assets/css/ecoprompt-download.css?v=20261229">
     <link rel="stylesheet" href="../../assets/css/ecoprompt-savings.css?v=20261229">
+    <link rel="stylesheet" href="../../assets/css/ecoprompt-water.css?v=20261231">
 </head>
 <body>
     <!-- Header + mobile menu injected by assets/js/layout.js -->
@@ -118,6 +119,43 @@
                 </article>
             </div>
             <p class="dl-note">Both are free, need no account, and shorten your prompts on your own computer. You can use both. Energy figures are estimates, not measurements.</p>
+        </div>
+    </section>
+
+    <!-- Same story and list as the About page in both apps (ecoprompt: extension/lib/whats-new.js) -->
+    <section class="features" id="water">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">AI uses water, but most of it goes to make electricity</h2>
+            </div>
+            <div class="eco-water">
+                <p>You ask an AI a question. In a big building somewhere, computers wake up to answer it. They don&rsquo;t drink water. They use electricity.</p>
+                <p>That electricity has to come from somewhere. Many power plants boil water into steam, and the steam spins a wheel that makes the power. Then the steam has to be cooled, and some of the water drifts away into the air. Dams lose water too, because the sun dries up their lakes.</p>
+                <p>So the longer the AI works, the more electricity it uses, and the more water is gone. The data center uses some water for cooling as well, but usually much less.</p>
+                <div class="eco-water-flow" role="img" aria-label="An average ChatGPT request in the US: about 11 milliliters of water to make the electricity, about 1 milliliter to cool the data center">
+                    <div><b>11 mL</b><span>to make the electricity</span></div>
+                    <div class="cool"><b>1 mL</b><span>cooling</span></div>
+                </div>
+                <p class="eco-water-note">An average ChatGPT request, from <a class="text-link" href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" target="_blank" rel="noopener noreferrer">OpenAI&rsquo;s own figures</a> (US, July 2026). A typical short question uses far less, about 1 mL in all.</p>
+                <p><strong>Think of a car.</strong> The length of your prompt is the weight of the keys. What counts is how far you drive. By our estimate, an answer with &ldquo;thinking&rdquo; turned on uses over 10 times the electricity of a short answer. That is why EcoPrompt now helps you skip the work you don&rsquo;t need.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="programs" id="whats-new">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What&rsquo;s new in EcoPrompt</h2>
+                <p class="section-description">In Chrome extension 10.4.0 and desktop app 0.4.7. All water figures are estimates.</p>
+            </div>
+            <ul class="eco-news">
+                <li><b>Thinking check</b>Easy question? EcoPrompt reminds you to turn thinking off. This saves the most.</li>
+                <li><b>Answers without AI</b>Sums and unit conversions are worked out on your computer.</li>
+                <li><b>Short answers</b>Simple questions now ask the AI to keep it brief. Change this under the prompt box.</li>
+                <li><b>Big job check</b>Before a video or a long AI job, a nudge to try a small draft first.</li>
+                <li><b>Right the first time</b>A hint when your prompt is missing a detail, such as a length.</li>
+                <li><b>Water saved</b>When you finish with an AI, see how much water you saved. It shows from 1 mL up.</li>
+            </ul>
         </div>
     </section>
 
