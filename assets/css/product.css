@@ -515,3 +515,26 @@ html:not(.js-enabled) .builder-steps { display: none; }
     .rows a { grid-template-columns: minmax(0, 1fr) 24px; gap: var(--space-1) var(--space-4); }
     .rows a span { grid-column: 1; grid-row: 2; }
 }
+
+/* ---------- Book Reviews page ---------- */
+.books { display: grid; gap: var(--space-10); }
+.books-photo { margin: 0; max-width: 440px; }
+.books-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-2xl); }
+.books-list { display: grid; gap: var(--space-8); margin-top: var(--space-6); }
+.books-list ul { margin: var(--space-3) 0 0; padding-left: 1.2em; list-style: disc; }
+.books-list li { margin-bottom: var(--space-2); }
+@media (min-width: 900px) {
+    .books { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+    .books-list { grid-template-columns: 1fr 1fr; }
+    .books-more { grid-column: 1 / -1; }
+}
+/* Six menu items: tighter header on tablets, so none wrap. */
+.nav-link { white-space: nowrap; }
+@media (min-width: 769px) and (max-width: 1024px) {
+    .nav .nav-menu { gap: var(--space-4); }
+    .nav .nav-link { font-size: var(--ui-size); }
+}
+@media (min-width: 769px) and (max-width: 960px) {
+    .nav-actions .btn-on-navy { display: none; }
+}
+@media (min-width: 769px) and (max-width: 820px) { .nav .nav-menu { gap: var(--space-2); } }

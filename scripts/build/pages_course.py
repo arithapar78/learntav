@@ -101,7 +101,7 @@ def certificate(up, name='Your Name'):
                     </div>
                 </figure></div>'''
 
-COURSE_CSS = '\n    <link rel="stylesheet" href="../../assets/css/course.css?v=202612312">'
+COURSE_CSS = '\n    <link rel="stylesheet" href="../../assets/css/course.css?v=202612313">'
 
 # ======================= COURSE =======================
 ld_course = '''{
@@ -180,7 +180,7 @@ c += f'''
         </div>
     </section>
 '''
-c += foot(2, '\n    <script src="../../assets/js/course.js?v=202612312"></script>')
+c += foot(2, '\n    <script src="../../assets/js/course.js?v=202612313"></script>')
 write('education/vibe-coding-101/index.html', c)
 
 # ======================= CERTIFICATE =======================
@@ -217,7 +217,7 @@ t += f'''
         </div>
     </section>
 '''
-t += foot(3, '\n    <script src="../../../assets/js/course.js?v=202612312"></script>')
+t += foot(3, '\n    <script src="../../../assets/js/course.js?v=202612313"></script>')
 write('education/vibe-coding-101/certificate/index.html', t)
 
 # ======================= PRICING =======================

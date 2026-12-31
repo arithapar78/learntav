@@ -151,6 +151,7 @@
               { label: 'EcoPrompt', desc: 'Chrome extension, Mac and Windows app', href: 'ai-tools/power-tracker/index.html' }
           ] },
         { label: 'About', href: 'about/index.html', match: /^about\// },
+        { label: 'Book Reviews', href: 'book-reviews/index.html', match: /^book-reviews\// },
         { label: 'Pricing', href: 'pricing/index.html', match: /^pricing\// }
     ];
 
@@ -288,6 +289,7 @@
             links: [
                 { label: 'About', href: 'about/index.html' },
                 { label: 'Team', href: 'about/team/index.html' },
+                { label: 'Book Reviews', href: 'book-reviews/index.html' },
                 { label: 'Our Approach', href: 'about/approach/index.html' },
                 { label: 'Contact', href: 'contact/index.html' }
             ]
