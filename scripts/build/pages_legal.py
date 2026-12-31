@@ -38,8 +38,8 @@ PRIVACY = '''
                 <p>This policy explains what LearnTAV collects through this website and what we do with it. It covers learntav.com only. Our products have their own policies: see the <a href="https://trophy-case-trophy-case.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer">Kleos privacy policy</a> and the <a href="../../ai-tools/power-tracker/privacy.html">EcoPrompt privacy policy</a>.</p>
 
                 <h2>1. What we collect</h2>
-                <h3>Enrollment inquiries</h3>
-                <p>When you send an enrollment inquiry for Vibe Coding 101, we collect what you enter: the student&rsquo;s name, email address, age range, group or private preference, prior coding experience, preferred start date, availability, time zone, optional project goals and questions, whether you&rsquo;d like an introductory conversation, and a confirmation that you understand the inquiry is not a booking. The form assigns a reference number. We do not ask for payment details on this website.</p>
+                <h3>Vibe Coding 101</h3>
+                <p>You can watch the course without an account. We don&rsquo;t collect which videos you watch. Your progress, the path you chose and the name you type on the certificate page stay in your browser. Certificate payment isn&rsquo;t open yet, so we don&rsquo;t ask for payment details. We will update this page before it opens.</p>
                 <h3>Messages and other forms</h3>
                 <p>If you email us, or use one of our contact, consulting or sign-up forms hosted by Google Forms, we receive the information you provide.</p>
                 <h3>Technical information</h3>
@@ -47,28 +47,28 @@ PRIVACY = '''
 
                 <h2>2. How we use it</h2>
                 <ul>
-                    <li>To reply to you, schedule sessions and share payment details after an inquiry</li>
-                    <li>To run our courses and consulting work</li>
+                    <li>To reply to you</li>
+                    <li>To run our consulting work and the requests you send us</li>
                     <li>To keep the website working</li>
                 </ul>
 
                 <h2>3. Who processes it</h2>
                 <p>We do not sell your personal information. We use these services to operate the website:</p>
                 <ul>
-                    <li><strong>Formspree</strong> receives enrollment inquiries and forwards them to our email inbox.</li>
+                    <li><strong>Formspree</strong> received course inquiries sent through our old sign-up form, which is now closed, and forwarded them to our email inbox.</li>
                     <li><strong>Google</strong> provides Google Forms (some sign-up and contact forms). The EcoPrompt pages also load EcoPrompt&rsquo;s combined savings numbers from our service on Google Cloud.</li>
                     <li>Our <strong>hosting provider</strong> serves the website.</li>
                 </ul>
                 <p>We may also disclose information when required by law.</p>
 
                 <h2>4. Storage on your device</h2>
-                <p>The website stores your light or dark display choice in your browser&rsquo;s local storage. We do not set cookies of our own. See the <a href="../cookies/index.html">Cookie Policy</a>.</p>
+                <p>The website stores your light or dark display choice, and your Vibe Coding 101 progress, in your browser&rsquo;s local storage. We do not set cookies of our own. See the <a href="../cookies/index.html">Cookie Policy</a>.</p>
 
                 <h2>5. How long we keep it</h2>
-                <p>We keep enrollment and contact information for as long as we need it to respond and run the program. You can ask us to delete your information at any time by emailing us.</p>
+                <p>We keep contact information, including past course inquiries, for as long as we need it to respond to you. You can ask us to delete your information at any time by emailing us.</p>
 
                 <h2>6. Young learners</h2>
-                <p>Our courses are open to learners of different ages, and the enrollment form asks for an age range. If you are enrolling a young learner, please have a parent or guardian submit the inquiry using their own email address. If you believe a child has given us personal information without a parent or guardian&rsquo;s knowledge, email us and we will delete it.</p>
+                <p>Anyone can watch our videos, and watching doesn&rsquo;t need any personal information. If you are under 18, please ask a parent or guardian to contact us for you. If you believe a child has given us personal information without a parent or guardian&rsquo;s knowledge, email us and we will delete it.</p>
 
                 <h2>7. Security</h2>
                 <p>We rely on reputable third-party services and encrypted connections. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.</p>
@@ -86,10 +86,10 @@ PRIVACY = '''
 COOKIES = '''
                 <h2>What we use</h2>
                 <p>This website does not set cookies of its own. It currently uses no analytics cookies and no advertising cookies.</p>
-                <p>It stores one item in your browser&rsquo;s local storage, named <code>theme</code>, to remember whether you chose light or dark display. It never leaves your device, and you can clear it in your browser settings.</p>
+                <p>It stores two items in your browser&rsquo;s local storage: <code>theme</code> remembers whether you chose light or dark display, and <code>vc101</code> remembers your Vibe Coding 101 path and the videos you watched. They never leave your device, and you can clear them in your browser settings.</p>
 
                 <h2>Third-party services</h2>
-                <p>Some pages link to services run by others, such as Google Forms, Formspree, the Chrome Web Store, Kleos, YouTube, Instagram and Facebook. When you visit those, they may set their own cookies under their own policies.</p>
+                <p>Some pages link to services run by others, such as Google Forms, the Chrome Web Store, Kleos, YouTube, Instagram and Facebook. When you visit those, they may set their own cookies under their own policies.</p>
 
                 <h2>Changes</h2>
                 <p>If we add analytics or any other cookie in the future, we will update this page first.</p>
@@ -107,7 +107,7 @@ TERMS = '''
                     <li>Kleos is for students and parents. Accounts, AI and STEAM Buddies are for ages 13 and up.</li>
                     <li>AI can be wrong, so check anything important.</li>
                     <li>If you are under 18, a parent or guardian needs to agree to these terms for you.</li>
-                    <li>Sending us an enrollment form is a question, not a booking or a payment.</li>
+                    <li>Vibe Coding 101 is free to watch. The certificate is optional and costs $1.99.</li>
                 </ul>
                 <p>This list is only a guide. The full terms below are what apply.</p>
 
@@ -157,20 +157,16 @@ TERMS = '''
 
                 <h2 id="courses">5. Courses</h2>
                 <ul>
-                    <li><strong>Inquiries are not bookings.</strong> Sending the enrollment form is an inquiry only. A place is not confirmed until we reply and agree the details with you.</li>
-                    <li><strong>Price and payment.</strong> Prices on this website are per student for the full course. This website does not take payments. We arrange payment with you directly.</li>
-                    <li><strong>Costs not included.</strong> Course prices do not include AI subscriptions, API credits, hosting, domains or other tools. Their providers set those prices.</li>
-                    <li><strong>Results vary.</strong> What a student finishes depends on the project and their progress. We do not guarantee a completed app or any other result.</li>
-                    <li><strong>Your project is yours.</strong> Students own the work they create in a course. Our lesson materials stay ours, and you may use them for your own learning.</li>
+                    <li><strong>Free to watch.</strong> Vibe Coding 101 is a set of online videos. You can watch them for free, for your own learning. Please don&rsquo;t copy, re-upload or sell them.</li>
+                    <li><strong>Videos can change.</strong> We may add, update or remove videos. AI tools change quickly, so what you see in a tool may differ from the video.</li>
+                    <li><strong>Other companies&rsquo; AI tools.</strong> The course covers Claude, ChatGPT and Gemini. We don&rsquo;t run them and they don&rsquo;t endorse us. Their own terms, prices and age limits apply when you use them.</li>
+                    <li><strong>The certificate.</strong> It shows that you finished the videos. It costs $1.99, once, and it&rsquo;s optional. It is not a degree, a license or school credit. Payment isn&rsquo;t open yet, so nobody is charged today.</li>
+                    <li><strong>Results vary.</strong> We do not guarantee a completed app or any other result.</li>
+                    <li><strong>Your project is yours.</strong> You own the work you create while learning.</li>
                 </ul>
-                <h3 id="refunds">Course refunds</h3>
-                <ul>
-                    <li><strong>Before the first session:</strong> cancel for any reason and get a full refund.</li>
-                    <li><strong>After the course starts:</strong> cancel at any time and get a refund for the sessions that have not been held yet. For example, if you cancel a four-session course after one session, we refund three quarters of the price.</li>
-                    <li><strong>Missed sessions:</strong> a session that we held but the student missed is not refunded.</li>
-                    <li><strong>If we cancel:</strong> we offer a new time, or refund any session we do not hold.</li>
-                </ul>
-                <p>To cancel, email <a href="mailto:hello@learntav.com">hello@learntav.com</a>. We count from when you send the email, and send the refund within 14 days, the same way you paid where possible.</p>
+                <h3 id="refunds">Certificate refunds</h3>
+                <p>Once payment opens, you can get a full refund for a certificate within 14 days of buying it, for any reason. Email <a href="mailto:hello@learntav.com">hello@learntav.com</a>, and we will send it back the same way you paid.</p>
+                <p>If you booked a course with us before December 31, 2026, the terms and refund policy from when you booked still apply to it.</p>
 
                 <h2>6. Custom builds and consulting</h2>
                 <p>We scope and quote each project individually. The price, timeline, what we deliver and who owns it are whatever we agree with you in writing. Asking for a quote does not commit either of us.</p>
@@ -214,7 +210,7 @@ TERMS = '''
                 <p>LearnTAV LLC. Questions, or a problem to report? Email <a href="mailto:hello@learntav.com">hello@learntav.com</a>. Our <a href="../privacy/index.html">Privacy Policy</a> and <a href="../cookies/index.html">Cookie Policy</a> cover how this website handles information.</p>
 '''
 
-page('legal/privacy/', 'Privacy Policy', 'How LearnTAV handles information collected through learntav.com.', 'Privacy Policy', 'What we collect through this website and how we use it.', PRIVACY, updated='December 29, 2026')
-page('legal/cookies/', 'Cookie Policy', 'LearnTAV does not set cookies of its own and currently uses no analytics or advertising cookies.', 'Cookie Policy', 'How this website uses cookies and browser storage.', COOKIES)
-page('legal/terms/', 'Terms of Service', 'Terms for using the LearnTAV website, EcoPrompt, Kleos, courses and consulting.', 'Terms of Service', 'The rules for using our website, EcoPrompt, Kleos, courses and consulting.', TERMS, updated='December 30, 2026')
+page('legal/privacy/', 'Privacy Policy', 'How LearnTAV handles information collected through learntav.com.', 'Privacy Policy', 'What we collect through this website and how we use it.', PRIVACY, updated='December 31, 2026')
+page('legal/cookies/', 'Cookie Policy', 'LearnTAV does not set cookies of its own and currently uses no analytics or advertising cookies.', 'Cookie Policy', 'How this website uses cookies and browser storage.', COOKIES, updated='December 31, 2026')
+page('legal/terms/', 'Terms of Service', 'Terms for using the LearnTAV website, EcoPrompt, Kleos, courses and consulting.', 'Terms of Service', 'The rules for using our website, EcoPrompt, Kleos, courses and consulting.', TERMS, updated='December 31, 2026')
 print('legal ok')

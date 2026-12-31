@@ -41,9 +41,9 @@ def head(title, desc, path, depth, ld=None, extra_head='', body_attrs=''):
 
 
     <!-- Shared layout: resolves theme pre-paint, renders header/footer -->
-    <script src="{up}assets/js/layout.js?v=20261229"></script>
-    <script src="{up}assets/js/site-config.js?v=20261229" defer></script>
-    <link rel="stylesheet" href="{up}assets/css/modern.css?v=20261229">{ldscript}{extra_head}
+    <script src="{up}assets/js/layout.js?v=20261231"></script>
+    <script src="{up}assets/js/site-config.js?v=20261231" defer></script>
+    <link rel="stylesheet" href="{up}assets/css/modern.css?v=20261231">{ldscript}{extra_head}
 </head>
 <body{body_attrs}>
     <!-- Header + mobile menu injected by assets/js/layout.js -->
@@ -72,7 +72,7 @@ def foot(depth, extra_scripts=''):
     </div>
     <script>LearnTAVLayout.mount();</script>
 
-    <script src="{up}assets/js/modern.js?v=20261229"></script>{extra_scripts}
+    <script src="{up}assets/js/modern.js?v=20261231"></script>{extra_scripts}
 </body>
 </html>
 '''
@@ -81,49 +81,6 @@ def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w').write(content)
-
-# ---------- shared fragments (identical text everywhere) ----------
-COST_NOTICE = f'''<div class="notice warn" role="note">{ICON['info']}<p><strong>Not included in the course price:</strong> external AI subscriptions, API credits, hosting, domains and other third-party tools. Some have free tiers and some cost money, and prices are set by those providers. Ask us before you enrol if you'd like help estimating what your project might need.</p></div>'''
-
-def price_card(kind, up):
-    g = kind == 'group'
-    label = 'Group' if g else 'Private'
-    total = '99' if g else '199'
-    key = 'group' if g else 'private'
-    tagline = ('Learn alongside other beginners and share ideas along the way.' if g else
-               'One-on-one pacing and project guidance, built around you.')
-    extras = ('<li><span data-cfg="pricing.group.size">Up to 5 students</span> per group</li>' if g else
-              '<li><strong>Personalized one-on-one pacing</strong></li><li><strong>Project guidance tailored to your goal</strong></li>')
-    return f'''<div class="price-card{'' if g else ' featured'}">
-                    <span class="pill{'' if g else ' pill-brand'} price-tag">{label} course</span>
-                    <p class="muted">{tagline}</p>
-                    <div class="price-amount"><span class="num" data-cfg="pricing.{key}.total">${total}</span><span class="per">per person · full course</span></div>
-                    <p class="price-note">Total for all four live one-hour (60-minute) sessions.</p>
-                    <ul class="tick-list">
-                        <li>4 live one-hour sessions</li>
-                        <li>Setup guidance</li>
-                        <li>Prompting fundamentals</li>
-                        <li>Building with AI</li>
-                        <li>Debugging &amp; deployment fundamentals</li>
-                        <li>A hands-on project</li>
-                        {extras}
-                    </ul>
-                    <a class="btn {'btn-outline' if g else 'btn-cta'} btn-lg" href="{up}enroll/index.html?plan={key}">Request a {label} spot</a>
-                </div>'''
-
-def offer(kind, up=''):
-    g = kind == 'group'
-    label, total = ('Group', '99') if g else ('Private', '199')
-    text = ('Learn alongside other beginners. <span data-cfg="pricing.group.size">Up to 5 students</span> per group.' if g
-            else 'One-on-one pacing, with project guidance built around you.')
-    return f'''<div class="offer">
-                    <div class="offer-top"><h3 class="h3">{label}</h3><span class="num" data-cfg="pricing.{kind}.total">${total}</span></div>
-                    <p>{text}</p>
-                    <a class="btn {'btn-outline' if g else 'btn-cta'} btn-lg" href="{up}enroll/index.html?plan={kind}">Request a {label.lower()} spot</a>
-                </div>'''
-
-COMPLETION = 'Whether you finish a deployed app depends on your project&rsquo;s scope and how your learning progresses. We&rsquo;ll help you choose a project that fits the four hours.'
-
 
 # ---------- products ----------
 def load_products():
