@@ -139,7 +139,7 @@ e += f'''
                         {COST_NOTICE}
                         <div class="check"><input type="checkbox" id="f-ack" name="ack" required aria-describedby="err-ack"><label for="f-ack">I understand this is an enrollment <strong>inquiry</strong>, not a confirmed booking or payment, and that third-party tool costs aren&rsquo;t included. <span class="req" aria-hidden="true">*</span></label></div>
                         <span class="field-error" id="err-ack" hidden></span>
-                        <p class="small muted">We use your details only to reply about this inquiry. See our <a class="link-arrow" style="min-height:0; display:inline" href="../legal/privacy/index.html">privacy policy</a>. We never ask for card or payment details here.</p>
+                        <p class="small muted">We use your details only to reply about this inquiry. See our <a class="link-arrow" style="min-height:0; display:inline" href="../legal/privacy/index.html">privacy policy</a> and <a class="link-arrow" style="min-height:0; display:inline" href="../legal/terms/index.html#courses">terms of service</a>. We never ask for card or payment details here.</p>
                         <button class="btn btn-cta btn-lg" type="submit" id="submitBtn">Send enrollment inquiry</button>
                         </div>
                     </fieldset>

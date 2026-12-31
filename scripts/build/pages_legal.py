@@ -5,9 +5,12 @@ from lib import *
 
 UPDATED = 'November 11, 2026'
 
+# Underline links in the text, and keep linked headings clear of the fixed header.
+STYLE = '\n    <style>.legal-content a { text-decoration: underline; } .legal-content h2[id] { scroll-margin-top: 6rem; }</style>'
+
 
 def page(path, title, desc, h1, sub, body, updated=UPDATED):
-    h = head(f'{title} | LearnTAV', desc, path, 2)
+    h = head(f'{title} | LearnTAV', desc, path, 2, extra_head=STYLE)
     h += f'''
     <section class="page-header">
         <div class="container">
@@ -96,45 +99,122 @@ COOKIES = '''
 '''
 
 TERMS = '''
-                <p>By using this website or our services you agree to these terms.</p>
+                <p>These are the rules for using LearnTAV&rsquo;s website, products, courses and services, in plain words. LearnTAV is run by LearnTAV LLC (&ldquo;LearnTAV&rdquo;, &ldquo;we&rdquo; or &ldquo;us&rdquo;). By using anything listed here, you agree to these terms. If you do not agree, please do not use them.</p>
 
-                <h2>1. What we offer</h2>
+                <h2>The short version</h2>
                 <ul>
-                    <li><strong>Education:</strong> live courses such as Vibe Coding 101</li>
-                    <li><strong>Custom builds and consulting:</strong> scoped and quoted individually</li>
-                    <li><strong>Products:</strong> Kleos and EcoPrompt, which have their own privacy policies and are provided as-is</li>
-                    <li><strong>Free content:</strong> guides, articles and resources</li>
+                    <li>EcoPrompt is free, and its energy and water numbers are estimates.</li>
+                    <li>Kleos is for students and parents. Accounts, AI and STEAM Buddies are for ages 13 and up.</li>
+                    <li>AI can be wrong, so check anything important.</li>
+                    <li>If you are under 18, a parent or guardian needs to agree to these terms for you.</li>
+                    <li>Sending us an enrollment form is a question, not a booking or a payment.</li>
                 </ul>
+                <p>This list is only a guide. The full terms below are what apply.</p>
 
-                <h2>2. Enrollment inquiries are not bookings</h2>
-                <p>Submitting the enrollment form is an inquiry only. A place is not confirmed until we reply and agree details with you. This website does not take payments. We arrange payment with you directly after we have been in touch. Pricing shown on the website is per student for the full four-session course.</p>
+                <h2>1. What these terms cover</h2>
+                <ul>
+                    <li>This website, learntav.com, and its free guides, articles and resources</li>
+                    <li><strong>EcoPrompt</strong>, the Chrome extension and the desktop app</li>
+                    <li><strong>Kleos</strong>, the achievement app, including Scout and STEAM Buddies</li>
+                    <li><strong>Courses</strong>, such as Vibe Coding 101</li>
+                    <li><strong>Custom builds and consulting</strong></li>
+                    <li>Anything else we release that links to these terms</li>
+                </ul>
+                <p>Kleos also has its own <a href="https://trophy-case-trophy-case.vercel.app/terms.html" target="_blank" rel="noopener noreferrer">Kleos terms</a>. If they say something different from this page about Kleos, the Kleos terms apply. If we sign a written agreement with you for a project, that agreement comes first for that project.</p>
 
-                <h2>3. Costs not included</h2>
-                <p>Course prices do not include third-party AI subscriptions, API credits, hosting, domains or other tools. Those are set by their providers.</p>
+                <h2>2. Age and parents</h2>
+                <p>If you are under 18, go through these terms with a parent or guardian, who must agree to them for you. Any payment must be made by an adult.</p>
+                <p>If you are a parent or guardian and you let a child use our products or join a course, you agree to these terms for them and are responsible for how they use them.</p>
 
-                <h2>4. Results vary</h2>
-                <p>What a student completes in a course depends on the project scope and the student&rsquo;s progress. We do not guarantee specific results, outcomes or a completed application.</p>
+                <h2 id="ecoprompt">3. EcoPrompt</h2>
+                <ul>
+                    <li><strong>Using it.</strong> EcoPrompt is free. You may install and use it for personal, school or work use. You may not sell it or pass off a copy as your own.</li>
+                    <li><strong>Numbers are estimates.</strong> Energy, water, carbon and token figures come from simple models. They are not measurements, so do not rely on them for billing, official reports or environmental claims.</li>
+                    <li><strong>Check shortened prompts.</strong> The optimizer removes and replaces words. It can change what you meant, so read the result before you use it. You are responsible for what you send to an AI tool.</li>
+                    <li><strong>Other companies&rsquo; AI tools.</strong> EcoPrompt works alongside AI tools we do not run. Their own terms apply when you use them, and mentioning them does not mean they endorse us.</li>
+                    <li><strong>Your computer.</strong> Get EcoPrompt only from the Chrome Web Store or the links on this website. You can uninstall it at any time.</li>
+                </ul>
+                <p>The <a href="../../ai-tools/power-tracker/privacy.html">EcoPrompt privacy policy</a> explains what it collects.</p>
 
-                <h2>5. Acceptable use</h2>
-                <p>Please do not break the law, harass others, attempt to access our systems without permission, or copy and resell our content without permission.</p>
+                <h2 id="kleos">4. Kleos</h2>
+                <ul>
+                    <li><strong>Who can use it.</strong> Anyone can save achievements on their own device. Accounts, AI features and STEAM Buddies are only for people 13 and older.</li>
+                    <li><strong>Keep a backup.</strong> Your achievements are stored on your device, not with us. If you lose the device or clear the browser, we cannot get them back.</li>
+                    <li><strong>No college promises.</strong> Rankings, r&eacute;sum&eacute; help, essay feedback and college lists are ideas and estimates. Kleos is not a college counselor and cannot promise admission, a job or an award. Check deadlines and requirements with the school.</li>
+                    <li><strong>Be truthful.</strong> You are responsible for making sure that what you put in a r&eacute;sum&eacute; or application is accurate and is your own work.</li>
+                </ul>
+                <h3>STEAM Buddies</h3>
+                <ul>
+                    <li>Be kind and honest. No bullying, sexual content, pressure or anything illegal.</li>
+                    <li>Keep the conversation in the app. Do not ask for or share contact details, addresses, photos or a place to meet.</li>
+                    <li>An adult reads messages before they are delivered, and can end a chat or remove someone who breaks the rules. No review catches everything, so tell us at <a href="mailto:hello@learntav.com">hello@learntav.com</a> if something feels wrong.</li>
+                    <li>Buddies are volunteers sharing their own experience. They are not teachers, counselors or therapists.</li>
+                    <li>Nobody watches chats around the clock. If someone is in danger, call your local emergency number.</li>
+                </ul>
+                <h3>Paid plans</h3>
+                <p>STEAM Buddies has optional paid plans. If you buy one, you see the price before you pay, and it renews every month until you cancel. You can cancel at any time in Settings or by emailing us, and you keep the plan until the end of the month you paid for. The <a href="https://trophy-case-trophy-case.vercel.app/terms.html" target="_blank" rel="noopener noreferrer">Kleos terms</a> list the current prices, say whether payment is open yet, and give the full details.</p>
+                <p>The <a href="https://trophy-case-trophy-case.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer">Kleos privacy policy</a> explains what is stored and who can see it.</p>
 
-                <h2>6. Intellectual property</h2>
-                <p>The website content, including text, graphics and logos, belongs to LearnTAV or its licensors. You may view it for personal or business use.</p>
+                <h2 id="courses">5. Courses</h2>
+                <ul>
+                    <li><strong>Inquiries are not bookings.</strong> Sending the enrollment form is an inquiry only. A place is not confirmed until we reply and agree the details with you.</li>
+                    <li><strong>Price and payment.</strong> Prices on this website are per student for the full course. This website does not take payments. We arrange payment with you directly.</li>
+                    <li><strong>Costs not included.</strong> Course prices do not include AI subscriptions, API credits, hosting, domains or other tools. Their providers set those prices.</li>
+                    <li><strong>Results vary.</strong> What a student finishes depends on the project and their progress. We do not guarantee a completed app or any other result.</li>
+                    <li><strong>Your project is yours.</strong> Students own the work they create in a course. Our lesson materials stay ours, and you may use them for your own learning.</li>
+                </ul>
+                <h3 id="refunds">Course refunds</h3>
+                <ul>
+                    <li><strong>Before the first session:</strong> cancel for any reason and get a full refund.</li>
+                    <li><strong>After the course starts:</strong> cancel at any time and get a refund for the sessions that have not been held yet. For example, if you cancel a four-session course after one session, we refund three quarters of the price.</li>
+                    <li><strong>Missed sessions:</strong> a session that we held but the student missed is not refunded.</li>
+                    <li><strong>If we cancel:</strong> we offer a new time, or refund any session we do not hold.</li>
+                </ul>
+                <p>To cancel, email <a href="mailto:hello@learntav.com">hello@learntav.com</a>. We count from when you send the email, and send the refund within 14 days, the same way you paid where possible.</p>
 
-                <h2>7. Disclaimers</h2>
-                <p>The website and products are provided &ldquo;as is&rdquo; without warranties. Estimates, such as the energy figures shown by EcoPrompt, are approximations, and AI tools can make mistakes.</p>
+                <h2>6. Custom builds and consulting</h2>
+                <p>We scope and quote each project individually. The price, timeline, what we deliver and who owns it are whatever we agree with you in writing. Asking for a quote does not commit either of us.</p>
 
-                <h2>8. Limitation of liability</h2>
-                <p>To the extent permitted by law, LearnTAV is not liable for indirect or consequential damages arising from use of the website or products.</p>
+                <h2>7. AI features</h2>
+                <p>Some of our products and courses use AI. AI can be wrong, out of date or biased, and its answers are not professional advice of any kind. Check anything important before you act on it.</p>
 
-                <h2>9. Changes</h2>
-                <p>We may update these terms and will change the date above when we do.</p>
+                <h2>8. Your content</h2>
+                <p>What you write, upload or create stays yours. You let us use it only as needed to run the feature or service you asked for. Please share only things you have the right to share.</p>
+
+                <h2>9. Rules for everyone</h2>
+                <p>When you use anything we make, please do not:</p>
+                <ul>
+                    <li>break the law or harm, harass or impersonate anyone</li>
+                    <li>try to get into our systems or another person&rsquo;s account without permission</li>
+                    <li>send spam, spread malware, or run scripts that overload our services</li>
+                    <li>copy and resell our products or content without permission</li>
+                </ul>
+                <p>If you break these terms, we may limit or end your access. You can stop using our products at any time.</p>
+
+                <h2>10. What belongs to us</h2>
+                <p>The LearnTAV, EcoPrompt and Kleos names, logos, software, text and graphics belong to LearnTAV or its licensors. These terms let you use them as described here, but do not transfer ownership to you. Parts made by others, such as fonts, stay under their own licenses.</p>
+
+                <h2>11. Other companies&rsquo; services</h2>
+                <p>Our products and website link to or rely on services run by others, such as Google, GitHub, Anthropic and Stripe. Their own terms apply to those services, and we do not control them.</p>
+
+                <h2>12. No guarantees</h2>
+                <p>We work to keep everything running and correct, but as far as the law allows, we provide our website, products and content &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranties of any kind. This includes any implied warranties of merchantability, fitness for a particular purpose and non-infringement. Our products may change, stop or contain mistakes.</p>
+
+                <h2>13. Limits on our responsibility</h2>
+                <p>As far as the law allows, LearnTAV is not responsible for indirect or consequential losses, or for lost data, profits or opportunities, that come from using our website, products or services.</p>
+                <p>Nothing in these terms takes away rights that the law says cannot be taken away, including your rights as a consumer.</p>
+
+                <h2>14. Which law applies</h2>
+                <p>The laws of Massachusetts, USA, apply to these terms. If you live somewhere else, you keep any consumer protections that your local law says cannot be taken away. If something goes wrong, please email us first so we can try to fix it.</p>
+
+                <h2>15. Changes to these terms</h2>
+                <p>We may update these terms, and we will change the date at the top when we do. The new terms apply from that date and do not change what you already paid for. If you keep using our products after that, the new terms apply to you.</p>
 
                 <h2>Contact</h2>
-                <p>Email <a href="mailto:hello@learntav.com">hello@learntav.com</a>.</p>
+                <p>LearnTAV LLC. Questions, or a problem to report? Email <a href="mailto:hello@learntav.com">hello@learntav.com</a>. Our <a href="../privacy/index.html">Privacy Policy</a> and <a href="../cookies/index.html">Cookie Policy</a> cover how this website handles information.</p>
 '''
 
 page('legal/privacy/', 'Privacy Policy', 'How LearnTAV handles information collected through learntav.com.', 'Privacy Policy', 'What we collect through this website and how we use it.', PRIVACY, updated='December 29, 2026')
 page('legal/cookies/', 'Cookie Policy', 'LearnTAV does not set cookies of its own and currently uses no analytics or advertising cookies.', 'Cookie Policy', 'How this website uses cookies and browser storage.', COOKIES)
-page('legal/terms/', 'Terms of Service', 'Terms for using the LearnTAV website, courses and products.', 'Terms of Service', 'Terms for using LearnTAV services.', TERMS)
+page('legal/terms/', 'Terms of Service', 'Terms for using the LearnTAV website, EcoPrompt, Kleos, courses and consulting.', 'Terms of Service', 'The rules for using our website, EcoPrompt, Kleos, courses and consulting.', TERMS, updated='December 30, 2026')
 print('legal ok')

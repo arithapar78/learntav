@@ -215,7 +215,7 @@ def kleos():
             <ul class="facts">
                 {''.join(f'<li ><strong>{t}</strong>{d}</li>' for t, d in PRIVACY)}
             </ul>
-            <p class="small muted" style="max-width: 760px; margin-top: var(--space-6)">No app can promise perfect privacy or security. Read the full <a class="link-arrow" style="min-height:0;display:inline" href="https://trophy-case-trophy-case.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer">Kleos privacy policy</a> for details.</p>
+            <p class="small muted" style="max-width: 760px; margin-top: var(--space-6)">No app can promise perfect privacy or security. Read the full <a class="link-arrow" style="min-height:0;display:inline" href="https://trophy-case-trophy-case.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer">Kleos privacy policy</a> for details, and our <a class="link-arrow" style="min-height:0;display:inline" href="../../legal/terms/index.html#kleos">terms of service</a> for the rules.</p>
         </div>
     </section>
 
