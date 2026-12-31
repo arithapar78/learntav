@@ -329,3 +329,6 @@ This active context provides clear direction for continued development while mai
 - New page `ai-tools/power-tracker/desktop/index.html` and a "Desktop app" download section on the main EcoPrompt page (`ai-tools/power-tracker/index.html`).
 - Both use shared `assets/js/ecoprompt-download.js` and `assets/css/ecoprompt-download.css`. One switch, `COMING_SOON` (top of the JS file), shows "Coming soon" (no network) or the real download buttons. It is now `false`: release `desktop-v0.1.0` is published on GitHub (`arithapar78/ecoprompt`) and the download buttons are live. SHA-256 comes from each release asset's `digest` field (SHA256SUMS.txt can't be read cross-origin from the browser).
 
+
+### Update 2026-12-31: "Coming soon" state removed
+- The desktop app is out, so the `COMING_SOON` switch and its hidden box were removed. The download section always shows the real buttons.
