@@ -1,5 +1,6 @@
 // The savings panel at the top of the EcoPrompt page: all-time combined totals, loaded
-// by ecoprompt-stats.js. If they can't be loaded, or are still zero, the panel hides and the
+// by ecoprompt-stats.js. Tokens only: the electricity and water estimates are on the analytics
+// page. If they can't be loaded, or are still zero, the panel hides and the
 // page starts with the side-by-side panel.
 //
 // Load both scripts right after the panel: it un-hides it before the first paint, so the page
@@ -14,8 +15,7 @@
 
     function render(t) {
         var saved = t.tokensSaved, original = t.originalTokens;
-        var wh = t.estimatedEnergyWhSaved, ml = t.estimatedWaterMlSaved;
-        [saved, original, t.prompts, wh, ml].forEach(function (n) {
+        [saved, original, t.prompts].forEach(function (n) {
             if (typeof n !== 'number' || !(n > 0)) throw new Error('no totals');
         });
         var cut = Math.min(100, Math.max(1, Math.round(saved / original * 100)));
@@ -26,10 +26,6 @@
         $('kept').textContent = (100 - cut) + '% kept';
         $('cut').textContent = cut + '% cut';
         $('prompts').textContent = t.prompts.toLocaleString('en-US');
-        $('energy').textContent = S.amount(wh, 'Wh', 'kWh');
-        $('energy-note').textContent = 'of electricity saved, like ' + S.bulbTime(wh) + ' of LED light';
-        $('water').textContent = S.amount(ml, 'mL', 'L');
-        $('water-note').textContent = ml >= S.ML_PER_CUP ? 'of water saved, about ' + S.count(S.short(ml / S.ML_PER_CUP), 'cup') : 'of water saved';
         $('goal').textContent = Math.floor(saved / goal * 100) + '% of the way to ' + goal.toLocaleString('en-US') + ' tokens';
         S.drawPlant($('plant'), saved / goal);
     }
