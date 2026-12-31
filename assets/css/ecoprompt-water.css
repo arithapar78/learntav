@@ -1,0 +1,13 @@
+/* "Why AI uses water" and "What's new" on the EcoPrompt page and the About page. */
+.eco-water { max-width: 760px; }
+.eco-water p { margin: 0 0 var(--space-5); font-size: var(--font-size-lg); line-height: 1.7; color: var(--text-secondary); }
+.eco-water strong { color: var(--text-primary); }
+.eco-water .eco-water-note { font-size: var(--font-size-sm); }
+.eco-water-flow { display: flex; gap: 4px; margin: var(--space-6) 0 var(--space-3); }
+.eco-water-flow div { display: flex; flex-direction: column; flex: 11; min-width: 76px; padding: 14px 16px; border-radius: 20px 4px 20px 4px; background: #123a2b; color: #f1f7ee; }
+.eco-water-flow .cool { flex: 1; background: #cfe5d3; color: #10261d; }
+.eco-water-flow b { font-size: var(--font-size-xl); white-space: nowrap; }
+.eco-water-flow span { font-size: var(--font-size-sm); }
+.eco-news { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+.eco-news li { padding-left: var(--space-4); border-left: 3px solid #22b866; color: var(--text-secondary); }
+.eco-news b { display: block; color: var(--text-primary); }
