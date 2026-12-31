@@ -167,7 +167,7 @@ home += f'''
         </div>
     </section>
 '''
-home += foot(0, '\n    <script src="assets/js/builder.js?v=20261231"></script>')
+home += foot(0, '\n    <script src="assets/js/builder.js?v=202612312"></script>')
 write('index.html', home)
 
 print('home ok')

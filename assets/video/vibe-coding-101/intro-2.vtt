@@ -1,82 +1,88 @@
 WEBVTT
 
-00:00.900 --> 00:04.662
-Welcome back. What can you really build with vibe coding?
+00:00.900 --> 00:05.070
+Welcome back! So, what can you really build with vibe coding?
 
-00:04.962 --> 00:06.728
-Here are two real products.
+00:05.220 --> 00:07.770
+Well, let me show you two real products.
 
-00:07.278 --> 00:10.884
-This is EcoPrompt. You give it a long prompt,
+00:07.920 --> 00:11.020
+This one is EcoPrompt. You give it a long prompt,
 
-00:10.884 --> 00:14.249
-and it cuts the words the AI doesn't need.
+00:11.040 --> 00:13.930
+and it cuts out the words the AI doesn't need.
 
-00:14.549 --> 00:18.478
-It also estimates the electricity and water you saved. It
+00:14.080 --> 00:19.100
+It also estimates the electricity and water you saved. You can use it in Chrome,
 
-00:18.478 --> 00:21.787
-works in Chrome, and as an app on your computer.
+00:19.120 --> 00:21.350
+or as an app on your computer.
 
-00:22.337 --> 00:26.124
-And this is Kleos. Students snap a photo of an award
+00:21.500 --> 00:27.160
+And this one is Kleos. Students snap a photo of an award, or a project,
 
-00:26.124 --> 00:29.548
-or a project, and every win stays in one place.
+00:27.180 --> 00:29.510
+and every win stays in one place.
 
-00:29.848 --> 00:35.560
-Then Scout, its AI coach, helps them see which wins matter most for their goal.
+00:29.660 --> 00:32.040
+Then there's Scout, its AI coach,
 
-00:36.110 --> 00:39.443
-Both were built by a student who took Vibe
+00:32.060 --> 00:35.730
+who helps them see which wins matter most for their goal.
 
-00:39.443 --> 00:43.570
-Coding 101, using Claude, ChatGPT, and Gemini alike.
+00:35.880 --> 00:40.580
+And here's the good part. Both were built by a student who took Vibe Coding 101,
 
-00:44.120 --> 00:49.543
-Now, here's the real point. Vibe coding isn't about relying on one AI.
+00:40.600 --> 00:43.770
+using Claude, ChatGPT, and Gemini.
 
-00:49.843 --> 00:52.496
-You wouldn't build a house with only a hammer.
+00:43.920 --> 00:49.370
+Which brings me to the real point. Vibe coding isn't about relying on just one AI.
 
-00:52.796 --> 00:57.141
+00:49.520 --> 00:52.410
+I mean, you wouldn't build a house with only a hammer, would you?
+
+00:52.560 --> 00:56.250
 Claude is strong at code, and at long, careful writing.
 
-00:57.441 --> 01:01.963
+00:56.400 --> 01:00.730
 ChatGPT is a great all-rounder, and it's good with images.
 
-01:02.263 --> 01:05.496
-Gemini works with your Google apps, and it can make video.
+01:00.880 --> 01:04.570
+And Gemini works with your Google apps, and it can make video.
 
-01:05.796 --> 01:11.827
-So use each one for what it does best. And when one gets stuck, ask another.
+01:04.720 --> 01:10.020
+So use each one for what it does best. And when one gets stuck, just ask another.
 
-01:12.377 --> 01:18.318
-Whichever one you use, a good prompt has four parts. The goal: what are you making?
+01:10.170 --> 01:15.430
+Whichever one you use, a good prompt has four parts. First, the goal.
 
-01:18.618 --> 01:20.869
-The context: who is it for?
+01:15.450 --> 01:16.580
+What are you making?
 
-01:21.169 --> 01:25.252
-The format: a web page, a list, or a script?
+01:16.730 --> 01:19.220
+Then the context. Who is it for?
 
-01:25.552 --> 01:28.657
-And the limits: how long, and what to leave out.
+01:19.370 --> 01:23.460
+Then the format. Is it a web page, a list, a script?
 
-01:29.207 --> 01:33.011
-Three habits keep you safe. Check the facts, because
+01:23.610 --> 01:28.800
+And last, the limits. How long should it be, and what should it leave out?
 
-01:33.011 --> 01:35.718
-AI can sound sure and still be wrong.
+01:28.950 --> 01:33.010
+Oh, and three habits to keep you safe. Check the facts,
 
-01:36.018 --> 01:39.176
-Never paste in passwords or private details.
+01:33.030 --> 01:36.500
+because AI can sound very sure, and still be wrong.
 
-01:39.476 --> 01:45.596
+01:36.650 --> 01:39.540
+Never paste in passwords, or private details.
+
+01:39.690 --> 01:45.360
 And follow each tool's age rules. If you're under eighteen, ask a parent first.
 
-01:46.146 --> 01:51.319
-Now choose where to start: Claude, ChatGPT, or Gemini.
+01:45.510 --> 01:50.240
+So, where will you start? Claude, ChatGPT, or Gemini?
 
-01:51.619 --> 01:56.173
-Then come back and try the others. Your first build is waiting.
+01:50.390 --> 01:55.249
+Pick one, and then come back and try the others. Your first build is waiting.

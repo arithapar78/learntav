@@ -3,13 +3,22 @@
 
 Lessons live in data/vibe-coding-101.json. To add a video: put the .mp4, .jpg
 (poster) and .vtt (captions) in assets/video/vibe-coding-101/ under the lesson
-id, set "video": true and "length": "1:20", then run build_all.py."""
+id, set "video": true and "length": "1:20", then run build_all.py. "links" names the
+products the video uses, from LINKS below. When you replace a video, change VIDEO_V."""
 from lib import *
 
 with open(os.path.join(ROOT, 'data', 'vibe-coding-101.json')) as f:
     GROUPS = {g['id']: g for g in json.load(f)['groups']}
 PATHS = ['claude', 'chatgpt', 'gemini']
 PRICE = '$1.99'
+VIDEO_V = '?v=2'  # makes browsers fetch replaced videos again
+LINKS = {  # product: [(link text, address)]; a '~' is this site's own folder
+ 'ecoprompt': [('EcoPrompt for Chrome', 'https://chromewebstore.google.com/detail/ecoprompt/plmljdpofjiehkgfchbadaidahedooid'), ('EcoPrompt for Mac, Windows or Linux', '~ai-tools/power-tracker/index.html#download')],
+ 'kleos': [('Kleos app', 'https://trophy-case-trophy-case.vercel.app')],
+ 'claude': [('Claude', 'https://claude.ai')],
+ 'chatgpt': [('ChatGPT', 'https://chatgpt.com')],
+ 'gemini': [('Gemini', 'https://gemini.google.com')],
+}
 PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>'
 
 def faq(items):
@@ -26,13 +35,20 @@ FAQ = [
 ]
 
 # ---------- lesson card ----------
+def product_links(l, up):
+    items = ''.join(f'<li><a class="text-link" href="{a.replace("~", up)}">{t}</a></li>' if a[0] == '~' else
+                    f'<li><a class="text-link" href="{a}" target="_blank" rel="noopener noreferrer">{t}</a></li>'
+                    for k in l.get('links', []) for t, a in LINKS[k])
+    return f'''
+                        <div class="lesson-links"><h4>Links to products used in this video</h4><ul>{items}</ul></div>''' if items else ''
+
 def lesson(l, n, group, up):
     lid = l['id']
     base = f'{up}assets/video/vibe-coding-101/{lid}'
     if l.get('video'):
-        frame = f'''<video class="lesson-frame" controls preload="none" playsinline poster="{base}.jpg" aria-label="{l['title']}">
-                            <source src="{base}.mp4" type="video/mp4">
-                            <track kind="captions" src="{base}.vtt" srclang="en" label="English">
+        frame = f'''<video class="lesson-frame" controls preload="none" playsinline poster="{base}.jpg{VIDEO_V}" aria-label="{l['title']}">
+                            <source src="{base}.mp4{VIDEO_V}" type="video/mp4">
+                            <track kind="captions" src="{base}.vtt{VIDEO_V}" srclang="en" label="English">
                         </video>'''
         foot_ = f'<p class="lesson-meta"><span>{l["length"]}</span><button type="button" class="lesson-done" data-done="{lid}" aria-pressed="false">Mark as watched</button></p>'
     else:
@@ -42,7 +58,7 @@ def lesson(l, n, group, up):
     return f'''<li class="lesson lesson-{group}" id="{lid}" data-lesson="{lid}">
                         {frame}
                         {skill}<h3 class="h3">{l['title']}</h3>
-                        <p>{l['blurb']}</p>{foot_}
+                        <p>{l['blurb']}</p>{foot_}{product_links(l, up)}
                     </li>'''
 
 def lessons(group, up, extra=''):
@@ -85,7 +101,7 @@ def certificate(up, name='Your Name'):
                     </div>
                 </figure></div>'''
 
-COURSE_CSS = '\n    <link rel="stylesheet" href="../../assets/css/course.css?v=20261231">'
+COURSE_CSS = '\n    <link rel="stylesheet" href="../../assets/css/course.css?v=202612312">'
 
 # ======================= COURSE =======================
 ld_course = '''{
@@ -125,7 +141,7 @@ c += f'''
         <div class="container">
             <div class="section-head">
                 <h2 class="h2" id="start-title">Start here</h2>
-                <p class="lead">Watch the first video now. The rest will appear here as soon as they&rsquo;re ready.</p>
+                <p class="lead">Watch these two first. They&rsquo;re under two minutes each.</p>
             </div>
             {lessons('intro', '../../', ' lessons-2')}
         </div>
@@ -164,7 +180,7 @@ c += f'''
         </div>
     </section>
 '''
-c += foot(2, '\n    <script src="../../assets/js/course.js?v=20261231"></script>')
+c += foot(2, '\n    <script src="../../assets/js/course.js?v=202612312"></script>')
 write('education/vibe-coding-101/index.html', c)
 
 # ======================= CERTIFICATE =======================
@@ -201,7 +217,7 @@ t += f'''
         </div>
     </section>
 '''
-t += foot(3, '\n    <script src="../../../assets/js/course.js?v=20261231"></script>')
+t += foot(3, '\n    <script src="../../../assets/js/course.js?v=202612312"></script>')
 write('education/vibe-coding-101/certificate/index.html', t)
 
 # ======================= PRICING =======================

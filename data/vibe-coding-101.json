@@ -1,21 +1,21 @@
 {
   "groups": [
     { "id": "intro", "name": "Start here", "lessons": [
-      { "id": "intro-1", "title": "What is Vibe Coding 101?", "blurb": "What vibe coding means, what you can make with it, and how this course works.", "video": true, "length": "1:47" },
-      { "id": "intro-2", "title": "Build with more than one AI", "blurb": "Two real products built this way, what each AI is best at, and a prompt recipe that works in all of them.", "video": true, "length": "1:58" } ] },
+      { "id": "intro-1", "title": "What is Vibe Coding 101?", "blurb": "What vibe coding means, what you can make with it, and how this course works.", "video": true, "length": "1:43", "links": ["ecoprompt", "claude", "chatgpt", "gemini"] },
+      { "id": "intro-2", "title": "Build with more than one AI", "blurb": "Two real products built this way, what each AI is best at, and a prompt recipe that works in all of them.", "video": true, "length": "1:56", "links": ["ecoprompt", "kleos", "claude", "chatgpt", "gemini"] } ] },
     { "id": "claude", "name": "Claude", "lessons": [
-      { "id": "claude-code", "skill": "Coding", "title": "Build your first app", "blurb": "Make a small working app beside your chat, then fix it one change at a time.", "video": null },
-      { "id": "claude-social", "skill": "Social media", "title": "Posts that sound like you", "blurb": "Teach Claude your voice, then turn one idea into a week of posts.", "video": null },
-      { "id": "claude-content", "skill": "Content", "title": "Make great content", "blurb": "Outline, draft and polish scripts and newsletters, with Claude as your editor.", "video": null } ] },
+      { "id": "claude-code", "skill": "Coding", "title": "Build your first app", "blurb": "Make a small working app beside your chat, then fix it one change at a time.", "video": true, "length": "1:40", "links": ["ecoprompt", "claude"] },
+      { "id": "claude-social", "skill": "Social media", "title": "Posts that sound like you", "blurb": "Teach Claude your voice, then turn one idea into a week of posts.", "video": true, "length": "1:18", "links": ["claude"] },
+      { "id": "claude-content", "skill": "Content", "title": "Make great content", "blurb": "Outline, draft and polish scripts and newsletters, with Claude as your editor.", "video": true, "length": "1:17", "links": ["claude"] } ] },
     { "id": "chatgpt", "name": "ChatGPT", "lessons": [
-      { "id": "chatgpt-code", "skill": "Coding", "title": "Build your first web page", "blurb": "Get a working page in one file, open it on your computer, and improve it.", "video": null },
-      { "id": "chatgpt-social", "skill": "Social media", "title": "Plan a month of posts", "blurb": "Pick three themes, build a simple calendar, and write better first lines.", "video": null },
-      { "id": "chatgpt-content", "skill": "Content", "title": "Images and content", "blurb": "Describe pictures clearly, change them by asking, and turn one piece into many.", "video": null } ] },
+      { "id": "chatgpt-code", "skill": "Coding", "title": "Build your first web page", "blurb": "Get a working page in one file, open it on your computer, and improve it.", "video": true, "length": "1:35", "links": ["ecoprompt", "chatgpt"] },
+      { "id": "chatgpt-social", "skill": "Social media", "title": "Plan a month of posts", "blurb": "Pick three themes, build a simple calendar, and write better first lines.", "video": true, "length": "1:18", "links": ["chatgpt"] },
+      { "id": "chatgpt-content", "skill": "Content", "title": "Images and content", "blurb": "Describe pictures clearly, change them by asking, and turn one piece into many.", "video": true, "length": "1:21", "links": ["chatgpt"] } ] },
     { "id": "gemini", "name": "Gemini", "lessons": [
-      { "id": "gemini-code", "skill": "Coding", "title": "Build with Canvas", "blurb": "Build a small app you can see and click, then try to break it.", "video": null },
-      { "id": "gemini-social", "skill": "Social media", "title": "Social posts and Skills", "blurb": "Save your best instructions once, and check facts before you post.", "video": null },
-      { "id": "gemini-content", "skill": "Content", "title": "Images and video", "blurb": "Plan your shots first, then create images and short clips that match.", "video": null } ] },
+      { "id": "gemini-code", "skill": "Coding", "title": "Build with Canvas", "blurb": "Build a small app you can see and click, then try to break it.", "video": true, "length": "1:18", "links": ["ecoprompt", "gemini"] },
+      { "id": "gemini-social", "skill": "Social media", "title": "Social posts and Skills", "blurb": "Save your best instructions once, and check facts before you post.", "video": true, "length": "1:13", "links": ["gemini"] },
+      { "id": "gemini-content", "skill": "Content", "title": "Images and video", "blurb": "Plan your shots first, then create images and short clips that match.", "video": true, "length": "1:12", "links": ["gemini"] } ] },
     { "id": "final", "name": "Finish", "lessons": [
-      { "id": "final", "title": "Put it all together", "blurb": "Plan one real project that uses all three skills. Then claim your certificate.", "video": null } ] }
+      { "id": "final", "title": "Put it all together", "blurb": "Plan one real project that uses all three skills. Then claim your certificate.", "video": true, "length": "1:27", "links": ["kleos"] } ] }
   ]
 }
