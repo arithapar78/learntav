@@ -38,6 +38,12 @@
     .eco-shot-narrow { max-width: 360px; margin: 0 auto; }
 }
 
+/* The extension's panel on a chat page */
+.eco-scene { margin: 0 0 var(--space-12); }
+.eco-scene img { display: block; width: 100%; height: auto; border-radius: 44px 6px 44px 6px; box-shadow: var(--shadow-card); }
+.eco-scene figcaption { margin-top: var(--space-3); font-size: var(--font-size-sm); color: var(--text-secondary); }
+@media (max-width: 800px) { .eco-scene img { border-radius: 24px 4px 24px 4px; } }
+
 /* Chrome extension vs desktop app. Leaf corners, like the savings panel above it. */
 .eco-choose { padding: calc(72px + var(--space-12)) 0 var(--space-12); }
 /* The savings panel already clears the fixed site header. */

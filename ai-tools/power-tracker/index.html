@@ -24,7 +24,7 @@
     <script src="../../assets/js/layout.js?v=20261229"></script>
 
     <link rel="stylesheet" href="../../assets/css/modern.css?v=20261229">
-    <link rel="stylesheet" href="../../assets/css/ecoprompt-download.css?v=20261229">
+    <link rel="stylesheet" href="../../assets/css/ecoprompt-download.css?v=20261231">
     <link rel="stylesheet" href="../../assets/css/ecoprompt-savings.css?v=20261229">
 </head>
 <body>
@@ -62,8 +62,7 @@
     <script src="../../assets/js/ecoprompt-savings.js?v=20261230"></script>
 
     <!-- Chrome extension or desktop app, side by side. The extension facts describe the version in
-         the Chrome Web Store (10.3.0). The download further down is 10.3.2, with the newer prompt optimizer.
-         Once the store has 10.3.2, remove the #newest block. -->
+         the Chrome Web Store. -->
     <section class="eco-choose" id="compare">
         <div class="container">
             <div class="section-header">
@@ -121,7 +120,7 @@
         </div>
     </section>
 
-    <!-- Desktop app. Screenshots: 0.4.1, sample prompt -->
+    <!-- Desktop app. Screenshots: 0.4.5, sample prompt -->
     <section class="programs" id="desktop">
         <div class="container">
             <div class="section-header">
@@ -130,11 +129,11 @@
             <div id="screenshots">
             <div class="eco-shots">
                 <figure class="eco-shot">
-                    <img src="../../assets/images/ecoprompt/desktop-optimizer.webp" width="1040" height="624" alt="EcoPrompt Desktop shortening a prompt about solar panels from 42 tokens to 23." decoding="async">
+                    <img src="../../assets/images/ecoprompt/desktop-optimizer.webp?v=20261231" width="1040" height="624" alt="EcoPrompt Desktop shortening a prompt about solar panels from 42 tokens to 19." decoding="async">
                     <figcaption>The main window. The solid bar is what was kept, the striped part is what was cut.</figcaption>
                 </figure>
                 <figure class="eco-shot eco-shot-narrow">
-                    <img src="../../assets/images/ecoprompt/widget.webp" width="392" height="392" alt="The floating widget with the same prompt, showing 19 fewer tokens and Copy and Insert buttons." decoding="async">
+                    <img src="../../assets/images/ecoprompt/widget.webp?v=20261231" width="392" height="496" alt="The floating widget with the same prompt, showing 23 fewer tokens and Copy and Insert buttons." decoding="async">
                     <figcaption>The floating widget, next to the box you are typing in.</figcaption>
                 </figure>
             </div>
@@ -295,6 +294,14 @@
             <div class="section-header">
                 <h2 class="section-title">Set up the extension in three steps</h2>
             </div>
+            <!-- Real extension 10.3.4 on a sample chat page. The green side of the wide picture is drawn. -->
+            <figure class="eco-scene">
+                <picture>
+                    <source media="(max-width: 700px)" srcset="../../assets/images/ecoprompt/extension-widget-phone.webp" width="1000" height="1460">
+                    <img src="../../assets/images/ecoprompt/extension-widget.webp" width="2560" height="1520" alt="The EcoPrompt panel open above a chat box in Chrome. It shortens a question about solar panels from 37 tokens to 19 and offers Copy and Insert buttons." loading="lazy" decoding="async">
+                </picture>
+                <figcaption>The extension&rsquo;s button opens this panel next to the box you are typing in. Sample prompt: savings depend on how you write. Token, electricity and water figures are estimates.</figcaption>
+            </figure>
             <div class="features-grid eco-three">
                 <div class="feature">
                     <div class="feature-icon">1</div>
@@ -312,25 +319,6 @@
                     <p class="feature-description">Browse as usual. Click the EcoPrompt icon to see your energy estimates, or to paste a prompt and make it shorter.</p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Newest build, ahead of the Chrome Web Store -->
-    <section class="programs" id="newest">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Version 10.3.2</span>
-                <h2 class="section-title">Get the newest prompt optimizer first</h2>
-                <p class="section-description">10.3.2 cuts more small words, swaps long phrases for short ones, and fixes common spelling mistakes. It isn&rsquo;t in the Chrome Web Store yet, so you add it by hand. Prefer the easy way? Use the store version, and Chrome will update it once the new one is approved.</p>
-                <p style="margin-top: var(--space-6)"><a class="btn btn-primary btn-lg" href="../../downloads/ecoprompt-extension-10.3.2.zip" download>Download EcoPrompt 10.3.2 (.zip)</a></p>
-            </div>
-            <ol style="list-style: decimal; max-width: 640px; margin: 0 auto; line-height: 1.8; padding-left: var(--space-6)">
-                <li>Unzip the file and keep the <code>extension</code> folder somewhere it can stay.</li>
-                <li>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>, top right.</li>
-                <li>Click <strong>Load unpacked</strong> and pick the <code>extension</code> folder.</li>
-                <li>If you also have the store version, switch that one off so you don&rsquo;t see two buttons.</li>
-            </ol>
-            <p class="dl-note">A version added by hand does not update itself. SHA-256: <code style="word-break: break-all">acad8a6f4d403491447c6c9ba40875407858b7e5b5ea19cdcae94d63281fb6f7</code></p>
         </div>
     </section>
 
