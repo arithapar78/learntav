@@ -1,16 +1,11 @@
 // EcoPrompt Desktop download buttons. Used by the EcoPrompt page
 // (ai-tools/power-tracker/).
 //
-// Expects this markup on the page: #dl-live (with #dl-grid > .dl-card[data-os])
-// and #dl-soon; #dl-lead is optional. See ai-tools/power-tracker/index.html.
+// Expects this markup on the page: #dl-grid > .dl-card[data-os]. See ai-tools/power-tracker/index.html.
 (function () {
     'use strict';
 
     // ── Edit here ───────────────────────────────────────────────────────
-    // true  = show "Coming soon" and make NO network request.
-    // false = show download buttons, upgraded from the latest published release.
-    // Flip to false only after the first desktop release is PUBLISHED (not a draft).
-    var COMING_SOON = false;
     var REPO = 'arithapar78/ecoprompt';
     var TAG_PREFIX = 'desktop-v';   // release tags look like desktop-v0.1.0
     // ────────────────────────────────────────────────────────────────────
@@ -29,15 +24,7 @@
         return (bytes / 1048576).toFixed(1) + ' MB';
     }
 
-    // 1. Soon, or live.
-    if (COMING_SOON) {
-        $('#dl-live').hidden = true;
-        $('#dl-soon').hidden = false;
-        $('#dl-lead').textContent = 'Mac and Windows installers are on the way.';
-        return;
-    }
-
-    // 2. Feature the visitor's OS. The other one stays, smaller, underneath.
+    // 1. Feature the visitor's OS. The other one stays, smaller, underneath.
     var os = detectOS();
     if (os) {
         $('#dl-grid').classList.add('has-featured');
@@ -47,7 +34,7 @@
         });
     }
 
-    // 3. Upgrade the fallback links to direct downloads. Any failure leaves the
+    // 2. Upgrade the fallback links to direct downloads. Any failure leaves the
     //    working "Latest release on GitHub" links in place.
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, 8000) : null;
