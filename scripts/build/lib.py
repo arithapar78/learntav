@@ -41,9 +41,9 @@ def head(title, desc, path, depth, ld=None, extra_head='', body_attrs=''):
 
 
     <!-- Shared layout: resolves theme pre-paint, renders header/footer -->
-    <script src="{up}assets/js/layout.js?v=202612312"></script>
-    <script src="{up}assets/js/site-config.js?v=202612312" defer></script>
-    <link rel="stylesheet" href="{up}assets/css/modern.css?v=202612312">{ldscript}{extra_head}
+    <script src="{up}assets/js/layout.js?v=202612313"></script>
+    <script src="{up}assets/js/site-config.js?v=202612313" defer></script>
+    <link rel="stylesheet" href="{up}assets/css/modern.css?v=202612313">{ldscript}{extra_head}
 </head>
 <body{body_attrs}>
     <!-- Header + mobile menu injected by assets/js/layout.js -->
@@ -72,7 +72,7 @@ def foot(depth, extra_scripts=''):
     </div>
     <script>LearnTAVLayout.mount();</script>
 
-    <script src="{up}assets/js/modern.js?v=202612312"></script>{extra_scripts}
+    <script src="{up}assets/js/modern.js?v=202612313"></script>{extra_scripts}
 </body>
 </html>
 '''
