@@ -1,7 +1,7 @@
 /* Vibe Coding 101: path tabs, watched videos, certificate preview.
    Watched videos and the chosen path are saved in this browser only.
-   The one thing that leaves it: "someone started", "someone tried the Claude
-   path" and "someone finished", once each, with no name or ID. */
+   The one thing that leaves it: "someone started" and "someone completed
+   the Claude path", once each, with no name or ID. */
 (function () {
     'use strict';
     var KEY = 'vc101';
@@ -18,9 +18,7 @@
     function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* same */ } }
     function has(id) { return state.watched.indexOf(id) > -1; }
     function finishedPath() {
-        return [state.path].concat(Object.keys(PATHS)).filter(function (p) {
-            return SKILLS.every(function (s) { return has(p + '-' + s); });
-        })[0];
+        return [state.path].concat(Object.keys(PATHS)).filter(pathDone)[0];
     }
 
     /* ---------- anonymous count (database: scripts/supabase/course-counts.sql) ---------- */
@@ -37,21 +35,18 @@
             credentials: 'omit',
             referrerPolicy: 'no-referrer',
             headers: { 'Content-Type': 'application/json', apikey: counter.key },
-            body: JSON.stringify({ p_event: event, p_path: path || 'none' })
+            body: JSON.stringify({ p_course: window.LearnTAVConfig.course.slug, p_event: event, p_path: path || 'none' })
         }).then(function (r) {
             // Remember only what arrived, so a failed one is tried again next time.
             if (r.ok) { state.counted[id] = true; save(); }
         }).catch(function () { /* offline: try again next time */ }).then(function () { sending[id] = false; });
     }
-    function countLesson(id) {
-        count('started');
-        var p = id.split('-')[0];
-        if (PATHS[p]) count('path', p);
-    }
+    function pathDone(p) { return SKILLS.every(function (s) { return has(p + '-' + s); }); }
     function countProgress() {
-        state.watched.forEach(countLesson);
-        var p = finishedPath();
-        if (p && has('intro-1') && has('intro-2') && has('final')) count('finished');
+        if (state.watched.length) count('started');
+        if (has('intro-1') && has('intro-2') && has('final')) {
+            Object.keys(PATHS).filter(pathDone).forEach(function (p) { count('completed', p); });
+        }
     }
     countProgress();
 
@@ -115,7 +110,7 @@
     document.querySelectorAll('.lesson video').forEach(function (v) {
         v.addEventListener('ended', function () { mark(v.closest('[data-lesson]').dataset.lesson, true); });
         v.addEventListener('play', function () {
-            countLesson(v.closest('[data-lesson]').dataset.lesson);
+            count('started');
             document.querySelectorAll('.lesson video').forEach(function (o) { if (o !== v) o.pause(); });
         });
     });

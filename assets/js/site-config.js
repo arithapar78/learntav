@@ -26,7 +26,7 @@
             // Supabase project that keeps the anonymous course counts. The key is
             // the publishable one, safe to show: it can only add 1 to a count.
             // Leave both empty to turn counting off.
-            counter: { url: '', key: '' }
+            counter: { url: 'https://tuadrdnikhtpwsozrqov.supabase.co', key: 'sb_publishable_ZF6MQWNrQH08wDXWAUrmpw_mn2rgko5' }
         }
     };
 

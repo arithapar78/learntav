@@ -55,16 +55,16 @@ const ok = (c, m) => { if (c) { pass++; console.log('  ✓', m); } else { fail++
   {
     const site = await chromium.launch({ args: ['--host-resolver-rules=MAP www.learntav.com 127.0.0.1'] }), LIVE = COURSE.replace('localhost', 'www.learntav.com');
     c = await site.newContext(); p = await c.newPage(); let sent = [], up = true;
-    await c.route('**/site-config.js*', r => r.fulfill({ contentType: 'text/javascript', body: "window.LearnTAVConfig={course:{counter:{url:'https://counter.test',key:'k'}}}" }));
+    await c.route('**/site-config.js*', r => r.fulfill({ contentType: 'text/javascript', body: "window.LearnTAVConfig={course:{slug:'vibe-coding-101',counter:{url:'https://counter.test',key:'k'}}}" }));
     await c.route('https://counter.test/**', r => { if (r.request().method() === 'POST') sent.push(r.request().postData()); return r.fulfill({ status: up ? 204 : 500, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' } }); });
     const play = id => p.evaluate(i => document.querySelector(`#${i} video`).dispatchEvent(new Event('play')), id).then(() => p.waitForTimeout(150));
     const end = id => p.evaluate(i => document.querySelector(`#${i} video`).dispatchEvent(new Event('ended')), id).then(() => p.waitForTimeout(100));
     await p.goto(LIVE); await p.waitForTimeout(150); ok(sent.length === 0, 'just opening the page counts nobody');
     up = false; await play('intro-1'); ok(sent.length === 1, 'pressing play counts a start'); up = true;
     sent = []; await play('intro-1'); await play('intro-2'); await p.reload(); await play('intro-1');
-    ok(sent.join() === '{"p_event":"started","p_path":"none"}', 'a failed count is retried, then counted once');
+    ok(sent.join() === '{"p_course":"vibe-coding-101","p_event":"started","p_path":"none"}', 'a failed count is retried, then counted once');
     sent = []; for (const id of ['intro-1', 'intro-2', 'gemini-code', 'gemini-social', 'gemini-content', 'final']) await end(id);
-    ok(sent.join('|') === '{"p_event":"path","p_path":"gemini"}|{"p_event":"finished","p_path":"none"}', 'path and finish counted once, with nothing else sent');
+    ok(sent.join('|') === '{"p_course":"vibe-coding-101","p_event":"completed","p_path":"gemini"}', 'completion counted once with its path, and nothing else sent');
     await site.close();
     ({ c, p } = await fresh()); sent = []; await c.route('**/count_course', r => { sent.push(1); r.abort(); }); await p.goto(COURSE); await play('intro-1'); ok(sent.length === 0, 'test copies of the site are not counted'); await c.close();
   }
