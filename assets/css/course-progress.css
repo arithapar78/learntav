@@ -1,0 +1,48 @@
+/* Vibe Coding 101 progress: the village at night. Each path has one light color. */
+.village, .village-below { --claude: #F0C265; --chatgpt: #2BE3CE; --gemini: #9CC0FF; }
+.village { background: var(--brand-900); color: #fff; padding-top: calc(72px + var(--space-12)); overflow: hidden; }
+.village-top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); }
+.village h1 { color: #fff; font: 700 clamp(2.25rem, 5vw, 3.75rem)/1.05 var(--font-display); letter-spacing: -.02em; }
+.village-lead { color: var(--text-on-dark-muted); font-size: 1.25rem; margin-top: var(--space-4); max-width: 30ch; }
+.village-count { display: grid; justify-items: end; color: var(--text-on-dark-muted); font-size: 1.25rem; margin: 0; }
+.village-number { color: #fff; font: 800 clamp(6rem, 15vw, 11rem)/.85 var(--font-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+#scene { display: block; width: 100%; height: auto; margin-top: var(--space-6); }
+.v-star { fill: #C9D8F7; }
+.v-moon { fill: #EDF4FF; }
+.v-hill { fill: #00194F; }
+.v-ground { fill: var(--surface-page); }
+.v-house { fill: #0B3494; }
+.v-house.b { fill: #00277A; }
+.v-house.c { fill: #174AB5; }
+.v-roof { fill: #6E93DC; }
+.v-door { fill: #001146; }
+.v-tree { fill: #00594F; }
+.v-win { fill: #001146; }
+.v-lit, .v-glow { animation: v-on .6s ease-out backwards; animation-delay: calc(var(--i) * 1.4s + 250ms); }
+.v-lit.claude { fill: var(--claude); } .v-lit.chatgpt { fill: var(--chatgpt); } .v-lit.gemini { fill: var(--gemini); }
+.v-glow-claude stop { stop-color: var(--claude); } .v-glow-chatgpt stop { stop-color: var(--chatgpt); } .v-glow-gemini stop { stop-color: var(--gemini); }
+@keyframes v-on { from { opacity: 0; } }
+
+.village-below { padding-top: var(--space-6); }
+.village-caption { font: 700 1.375rem/1.35 var(--font-display); color: var(--text-primary); text-align: center; max-width: none; margin-bottom: var(--space-16); min-height: 1.35em; }
+.vp-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+.vp-rows { list-style: none; display: grid; gap: var(--space-5); margin-top: var(--space-8); }
+.vp-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 3.5rem; align-items: center; gap: var(--space-4); font-size: 1.125rem; }
+.vp-row strong { font: 700 1.75rem/1 var(--font-display); text-align: right; font-variant-numeric: tabular-nums; }
+.vp-track { height: 28px; border: 2px solid var(--border-strong); border-radius: 4px; padding: 4px; }
+/* Deeper shades on the white page, so the bars stay easy to see. */
+[data-theme="light"] .vp-rows { --claude: #D9951A; --chatgpt: #00A596; --gemini: #2A6BEE; }
+.vp-bar { display: block; height: 100%; width: 0; border-radius: 2px; transition: width .8s cubic-bezier(.2, .8, .2, 1); }
+.vp-claude .vp-bar { background: var(--claude); } .vp-chatgpt .vp-bar { background: var(--chatgpt); } .vp-gemini .vp-bar { background: var(--gemini); }
+.vp-started { font: 800 4.5rem/1 var(--font-display); color: var(--text-accent); margin: var(--space-6) 0 var(--space-3); font-variant-numeric: tabular-nums; }
+.vp-start .btn { margin-top: var(--space-6); }
+.vp-note { max-width: 75ch; margin-top: var(--space-16); }
+
+@media (max-width: 760px) {
+    .village { padding-top: calc(72px + var(--space-8)); }
+    .village-top { display: grid; gap: var(--space-6); }
+    .village-count { justify-items: start; }
+    .vp-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
+    .vp-row { grid-template-columns: 7.5rem minmax(0, 1fr) 2.5rem; gap: var(--space-3); }
+}
+@media (prefers-reduced-motion: reduce) { .v-lit, .v-glow { animation: none; } .vp-bar { transition: none; } }

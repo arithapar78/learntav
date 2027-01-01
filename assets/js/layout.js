@@ -272,6 +272,7 @@
                 { label: 'Vibe Coding 101', href: 'education/vibe-coding-101/index.html' },
                 { label: 'Pricing', href: 'pricing/index.html' },
                 { label: 'Certificate', href: 'education/vibe-coding-101/certificate/index.html' },
+                { label: 'Course Progress', href: 'education/vibe-coding-101/progress/index.html' },
                 { label: 'Learning Paths', href: 'education/paths/index.html' }
             ]
         },

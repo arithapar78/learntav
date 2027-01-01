@@ -37,3 +37,21 @@ create or replace view public.course_totals with (security_invoker = true) as
   group by course, event, path, paid
   order by course, event, path, paid;
 revoke all on public.course_totals from anon, authenticated;
+
+-- What the public progress page may read: totals only, no dates and no paid/free.
+create or replace function public.course_progress(p_course text)
+returns json
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select json_build_object(
+    'started', coalesce(sum(total) filter (where event = 'started'), 0),
+    'claude',  coalesce(sum(total) filter (where event = 'completed' and path = 'claude'), 0),
+    'chatgpt', coalesce(sum(total) filter (where event = 'completed' and path = 'chatgpt'), 0),
+    'gemini',  coalesce(sum(total) filter (where event = 'completed' and path = 'gemini'), 0))
+  from public.course_counts where course = p_course;
+$$;
+revoke all on function public.course_progress(text) from public;
+grant execute on function public.course_progress(text) to anon, authenticated;
