@@ -22,7 +22,11 @@
             certificatePrice: 1.99,
             // Certificate payment is a placeholder. Flip only when a verified
             // checkout exists and the terms and privacy pages say so.
-            paymentEnabled: false
+            paymentEnabled: false,
+            // Supabase project that keeps the anonymous course counts. The key is
+            // the publishable one, safe to show: it can only add 1 to a count.
+            // Leave both empty to turn counting off.
+            counter: { url: '', key: '' }
         }
     };
 

@@ -39,11 +39,11 @@ PRIVACY = '''
 
                 <h2>1. What we collect</h2>
                 <h3>Vibe Coding 101</h3>
-                <p>You can watch the course without an account. We don&rsquo;t collect which videos you watch. Your progress, the path you chose and the name you type on the certificate page stay in your browser. Certificate payment isn&rsquo;t open yet, so we don&rsquo;t ask for payment details. We will update this page before it opens.</p>
+                <p>You can watch the course without an account. We count how many people start the course, try each AI path and finish. Each count is a plain tally for the day: it has no name, no ID and nothing that links it to you. We don&rsquo;t collect which videos you watch. Your progress, the path you chose and the name you type on the certificate page stay in your browser. Certificate payment isn&rsquo;t open yet, so we don&rsquo;t ask for payment details. We will update this page before it opens.</p>
                 <h3>Messages and other forms</h3>
                 <p>If you email us, or use one of our contact, consulting or sign-up forms hosted by Google Forms, we receive the information you provide.</p>
                 <h3>Technical information</h3>
-                <p>Like any website, our hosting provider and the third-party services below may process technical data such as your IP address and browser type when your device connects. We do not currently use analytics or advertising trackers on this website.</p>
+                <p>Like any website, our hosting provider and the third-party services below may process technical data such as your IP address and browser type when your device connects. Apart from the Vibe Coding 101 counts above, we do not use analytics, and we do not use advertising trackers.</p>
 
                 <h2>2. How we use it</h2>
                 <ul>
@@ -57,6 +57,7 @@ PRIVACY = '''
                 <ul>
                     <li><strong>Formspree</strong> received course inquiries sent through our old sign-up form, which is now closed, and forwarded them to our email inbox.</li>
                     <li><strong>Google</strong> provides Google Forms (some sign-up and contact forms). The EcoPrompt pages also load EcoPrompt&rsquo;s combined savings numbers from our service on Google Cloud.</li>
+                    <li><strong>Supabase</strong> stores the Vibe Coding 101 counts. Like any online service, it can see your IP address when your browser sends a count. We don&rsquo;t save it with the count.</li>
                     <li>Our <strong>hosting provider</strong> serves the website.</li>
                 </ul>
                 <p>We may also disclose information when required by law.</p>
@@ -86,7 +87,7 @@ PRIVACY = '''
 COOKIES = '''
                 <h2>What we use</h2>
                 <p>This website does not set cookies of its own. It currently uses no analytics cookies and no advertising cookies.</p>
-                <p>It stores two items in your browser&rsquo;s local storage: <code>theme</code> remembers whether you chose light or dark display, and <code>vc101</code> remembers your Vibe Coding 101 path and the videos you watched. They never leave your device, and you can clear them in your browser settings.</p>
+                <p>It stores two items in your browser&rsquo;s local storage: <code>theme</code> remembers whether you chose light or dark display, and <code>vc101</code> remembers your Vibe Coding 101 path, the videos you watched, and whether this browser has been counted. These items stay on your device. When you start the course, try a path or finish, your browser adds one to an anonymous count, as the <a href="../privacy/index.html">Privacy Policy</a> explains. You can clear them in your browser settings.</p>
 
                 <h2>Third-party services</h2>
                 <p>Some pages link to services run by others, such as Google Forms, the Chrome Web Store, Kleos, YouTube, Instagram and Facebook. When you visit those, they may set their own cookies under their own policies.</p>
@@ -210,7 +211,7 @@ TERMS = '''
                 <p>LearnTAV LLC. Questions, or a problem to report? Email <a href="mailto:hello@learntav.com">hello@learntav.com</a>. Our <a href="../privacy/index.html">Privacy Policy</a> and <a href="../cookies/index.html">Cookie Policy</a> cover how this website handles information.</p>
 '''
 
-page('legal/privacy/', 'Privacy Policy', 'How LearnTAV handles information collected through learntav.com.', 'Privacy Policy', 'What we collect through this website and how we use it.', PRIVACY, updated='December 31, 2026')
-page('legal/cookies/', 'Cookie Policy', 'LearnTAV does not set cookies of its own and currently uses no analytics or advertising cookies.', 'Cookie Policy', 'How this website uses cookies and browser storage.', COOKIES, updated='December 31, 2026')
+page('legal/privacy/', 'Privacy Policy', 'How LearnTAV handles information collected through learntav.com.', 'Privacy Policy', 'What we collect through this website and how we use it.', PRIVACY, updated='January 1, 2027')
+page('legal/cookies/', 'Cookie Policy', 'LearnTAV does not set cookies of its own and currently uses no analytics or advertising cookies.', 'Cookie Policy', 'How this website uses cookies and browser storage.', COOKIES, updated='January 1, 2027')
 page('legal/terms/', 'Terms of Service', 'Terms for using the LearnTAV website, EcoPrompt, Kleos, courses and consulting.', 'Terms of Service', 'The rules for using our website, EcoPrompt, Kleos, courses and consulting.', TERMS, updated='December 31, 2026')
 print('legal ok')

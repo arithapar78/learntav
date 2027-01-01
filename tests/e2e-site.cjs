@@ -51,5 +51,23 @@ const ok = (c, m) => { if (c) { pass++; console.log('  ✓', m); } else { fail++
   ok(out.length === 0, 'no outside requests on course pages'); ok((await c.cookies()).length === 0, 'no cookies set'); await c.close();
   c = await b.newContext({ javaScriptEnabled: false }); p = await c.newPage(); await p.goto(COURSE); ok(await p.locator('.path-panel:visible').count() === 3, 'all paths visible without JavaScript'); await c.close();
 
+  console.log('4. anonymous count');
+  {
+    const site = await chromium.launch({ args: ['--host-resolver-rules=MAP www.learntav.com 127.0.0.1'] }), LIVE = COURSE.replace('localhost', 'www.learntav.com');
+    c = await site.newContext(); p = await c.newPage(); let sent = [], up = true;
+    await c.route('**/site-config.js*', r => r.fulfill({ contentType: 'text/javascript', body: "window.LearnTAVConfig={course:{counter:{url:'https://counter.test',key:'k'}}}" }));
+    await c.route('https://counter.test/**', r => { if (r.request().method() === 'POST') sent.push(r.request().postData()); return r.fulfill({ status: up ? 204 : 500, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' } }); });
+    const play = id => p.evaluate(i => document.querySelector(`#${i} video`).dispatchEvent(new Event('play')), id).then(() => p.waitForTimeout(150));
+    const end = id => p.evaluate(i => document.querySelector(`#${i} video`).dispatchEvent(new Event('ended')), id).then(() => p.waitForTimeout(100));
+    await p.goto(LIVE); await p.waitForTimeout(150); ok(sent.length === 0, 'just opening the page counts nobody');
+    up = false; await play('intro-1'); ok(sent.length === 1, 'pressing play counts a start'); up = true;
+    sent = []; await play('intro-1'); await play('intro-2'); await p.reload(); await play('intro-1');
+    ok(sent.join() === '{"p_event":"started","p_path":"none"}', 'a failed count is retried, then counted once');
+    sent = []; for (const id of ['intro-1', 'intro-2', 'gemini-code', 'gemini-social', 'gemini-content', 'final']) await end(id);
+    ok(sent.join('|') === '{"p_event":"path","p_path":"gemini"}|{"p_event":"finished","p_path":"none"}', 'path and finish counted once, with nothing else sent');
+    await site.close();
+    ({ c, p } = await fresh()); sent = []; await c.route('**/count_course', r => { sent.push(1); r.abort(); }); await p.goto(COURSE); await play('intro-1'); ok(sent.length === 0, 'test copies of the site are not counted'); await c.close();
+  }
+
   await b.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error('ERR', e); process.exit(2); });

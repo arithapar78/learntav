@@ -180,7 +180,7 @@ c += f'''
         </div>
     </section>
 '''
-c += foot(2, '\n    <script src="../../assets/js/course.js?v=202612313"></script>')
+c += foot(2, '\n    <script src="../../assets/js/course.js?v=202701011" defer></script>')
 write('education/vibe-coding-101/index.html', c)
 
 # ======================= CERTIFICATE =======================
@@ -217,7 +217,7 @@ t += f'''
         </div>
     </section>
 '''
-t += foot(3, '\n    <script src="../../../assets/js/course.js?v=202612313"></script>')
+t += foot(3, '\n    <script src="../../../assets/js/course.js?v=202701011" defer></script>')
 write('education/vibe-coding-101/certificate/index.html', t)
 
 # ======================= PRICING =======================
