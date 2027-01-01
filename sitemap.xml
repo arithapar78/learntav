@@ -79,6 +79,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://learntav.com/education/vibe-coding-101/progress/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://learntav.com/education/vibe-coding-101/certificate/</loc>
     <lastmod>2026-08-11</lastmod>
     <changefreq>monthly</changefreq>

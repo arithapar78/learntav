@@ -166,7 +166,7 @@ c += f'''
             <div>
                 {certificate('../../')}
                 <p class="cert-caption">Finish the intro, one full path and the final video to earn a certificate with your name on it, for {PRICE}.</p>
-                <a class="btn btn-primary btn-lg" href="certificate/index.html">See the certificate</a>
+                <div class="btn-row"><a class="btn btn-primary btn-lg" href="certificate/index.html">See the certificate</a><a class="btn btn-outline btn-lg" href="progress/index.html">See who&rsquo;s finished so far</a></div>
             </div>
         </div>
     </section>

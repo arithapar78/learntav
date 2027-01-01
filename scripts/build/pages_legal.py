@@ -39,7 +39,7 @@ PRIVACY = '''
 
                 <h2>1. What we collect</h2>
                 <h3>Vibe Coding 101</h3>
-                <p>You can watch the course without an account. We count how many people start the course and how many complete each AI path. When certificates open, we will also count how many completions were paid. Each count is a plain tally for the day: it has no name, no ID and nothing that links it to you. We don&rsquo;t collect which videos you watch. Your progress, the path you chose and the name you type on the certificate page stay in your browser. Certificate payment isn&rsquo;t open yet, so we don&rsquo;t ask for payment details. We will update this page before it opens.</p>
+                <p>You can watch the course without an account. We count how many people start the course and how many complete each AI path. When certificates open, we will also count how many completions were paid. The totals, without dates or payments, are public on our <a href="../../education/vibe-coding-101/progress/index.html">course progress page</a>. Each count is a plain tally for the day: it has no name, no ID and nothing that links it to you. We don&rsquo;t collect which videos you watch. Your progress, the path you chose and the name you type on the certificate page stay in your browser. Certificate payment isn&rsquo;t open yet, so we don&rsquo;t ask for payment details. We will update this page before it opens.</p>
                 <h3>Messages and other forms</h3>
                 <p>If you email us, or use one of our contact, consulting or sign-up forms hosted by Google Forms, we receive the information you provide.</p>
                 <h3>Technical information</h3>

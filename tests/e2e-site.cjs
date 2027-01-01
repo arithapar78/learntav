@@ -69,5 +69,20 @@ const ok = (c, m) => { if (c) { pass++; console.log('  ✓', m); } else { fail++
     ({ c, p } = await fresh()); sent = []; await c.route('**/count_course', r => { sent.push(1); r.abort(); }); await p.goto(COURSE); await play('intro-1'); ok(sent.length === 0, 'test copies of the site are not counted'); await c.close();
   }
 
+  console.log('5. progress page');
+  for (const [name, totals, width, caption, windows] of [
+    ['zero', [1, 0, 0, 0], 1280, 'Every window is dark', '0 of 10'], ['one', [3, 0, 1, 0], 390, '9 more completions', '1 of 10'],
+    ['nine', [30, 4, 3, 2], 390, 'One more completion', '9 of 10'], ['3,000', [9000, 2000, 1000, 0], 1280, '2,000 more completions', '60 of 100']]) {
+    c = await b.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' }); p = await c.newPage();
+    const [started, claude, chatgpt, gemini] = totals;
+    await c.route('**/course_progress', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: JSON.stringify({ started, claude, chatgpt, gemini }) }));
+    await p.goto(COURSE + 'progress/'); await p.waitForFunction(() => !/Loading/.test(document.getElementById('caption').textContent));
+    ok((await p.innerText('#caption')).startsWith(caption) && await p.innerText('#total') === (claude + chatgpt + gemini).toLocaleString('en-US'), name + ': right total and caption');
+    ok((await p.getAttribute('#scene', 'aria-label')).includes(windows) && await p.locator('.v-lit').count() === +windows.split(' ')[0], name + ': ' + windows + ' windows lit');
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ': fits the screen'); await c.close();
+  }
+  c = await b.newContext(); p = await c.newPage(); await c.route('**/course_progress', r => r.abort()); await p.goto(COURSE + 'progress/'); await p.waitForTimeout(200);
+  ok(/couldn/.test(await p.innerText('#caption')) && !/\d/.test(await p.innerText('#total')), 'no made-up number when loading fails'); await c.close();
+
   await b.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error('ERR', e); process.exit(2); });
